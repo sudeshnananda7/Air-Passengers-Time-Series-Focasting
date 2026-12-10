@@ -1,0 +1,32 @@
+\doxysection{Arima.\+py}
+\hypertarget{_arima_8py_source}{}\label{_arima_8py_source}\mbox{\hyperlink{_arima_8py}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{_arima_8py_source_l00001}\mbox{\hyperlink{namespace_arima}{00001}}\ }
+\DoxyCodeLine{\Hypertarget{_arima_8py_source_l00005}00005\ }
+\DoxyCodeLine{\Hypertarget{_arima_8py_source_l00006}00006\ }
+\DoxyCodeLine{\Hypertarget{_arima_8py_source_l00007}00007\ \textcolor{keyword}{import}\ pandas\ \textcolor{keyword}{as}\ pd}
+\DoxyCodeLine{\Hypertarget{_arima_8py_source_l00008}00008\ }
+\DoxyCodeLine{\Hypertarget{_arima_8py_source_l00009}00009\ }
+\DoxyCodeLine{\Hypertarget{_arima_8py_source_l00010}00010\ \textcolor{keyword}{from}\ statsmodels.tsa.arima.model\ \textcolor{keyword}{import}\ ARIMA}
+\DoxyCodeLine{\Hypertarget{_arima_8py_source_l00011}00011\ }
+\DoxyCodeLine{\Hypertarget{_arima_8py_source_l00012}00012\ }
+\DoxyCodeLine{\Hypertarget{_arima_8py_source_l00013}00013\ \textcolor{keyword}{import}\ matplotlib.pyplot\ \textcolor{keyword}{as}\ plt}
+\DoxyCodeLine{\Hypertarget{_arima_8py_source_l00014}00014\ }
+\DoxyCodeLine{\Hypertarget{_arima_8py_source_l00015}00015\ }
+\DoxyCodeLine{\Hypertarget{_arima_8py_source_l00016}\mbox{\hyperlink{namespace_arima_a9ddbfd5e8da703817ab1338a9cdb64b3}{00016}}\ data\ =\ pd.read\_csv(\textcolor{stringliteral}{'AirPassengers.csv'},\ index\_col=\textcolor{stringliteral}{'Month'},\ parse\_dates=\textcolor{keyword}{True})}
+\DoxyCodeLine{\Hypertarget{_arima_8py_source_l00017}\mbox{\hyperlink{namespace_arima_a7fd361a244b9b296df9ff74509ea3f35}{00017}}\ ts\ =\ data[\textcolor{stringliteral}{'\#Passengers'}]}
+\DoxyCodeLine{\Hypertarget{_arima_8py_source_l00018}00018\ }
+\DoxyCodeLine{\Hypertarget{_arima_8py_source_l00019}00019\ }
+\DoxyCodeLine{\Hypertarget{_arima_8py_source_l00020}\mbox{\hyperlink{namespace_arima_a3b55e0ba72ebe3896bee3dc7340248d0}{00020}}\ model\ =\ ARIMA(ts,\ order=(1,1,1))}
+\DoxyCodeLine{\Hypertarget{_arima_8py_source_l00021}\mbox{\hyperlink{namespace_arima_a321f4dcff7bda8ed3038a9a90ce464ae}{00021}}\ results\ =\ model.fit()}
+\DoxyCodeLine{\Hypertarget{_arima_8py_source_l00022}00022\ }
+\DoxyCodeLine{\Hypertarget{_arima_8py_source_l00023}00023\ }
+\DoxyCodeLine{\Hypertarget{_arima_8py_source_l00024}\mbox{\hyperlink{namespace_arima_aa73acb3ec8b73d7fd8f417ff307f1974}{00024}}\ forecast\ =\ results.forecast(steps=12)}
+\DoxyCodeLine{\Hypertarget{_arima_8py_source_l00025}00025\ }
+\DoxyCodeLine{\Hypertarget{_arima_8py_source_l00026}00026\ }
+\DoxyCodeLine{\Hypertarget{_arima_8py_source_l00027}\mbox{\hyperlink{namespace_arima_a87812d285c3f0afa18fb2ec5de087ecd}{00027}}\ ts.plot(label=\textcolor{stringliteral}{'Actual'})}
+\DoxyCodeLine{\Hypertarget{_arima_8py_source_l00028}\mbox{\hyperlink{namespace_arima_a5f1a52a4464be34426f8a4e091517ce1}{00028}}\ forecast.plot(label=\textcolor{stringliteral}{'Forecast'},\ linestyle=\textcolor{stringliteral}{'-\/-\/'})}
+\DoxyCodeLine{\Hypertarget{_arima_8py_source_l00029}00029\ plt.legend()}
+\DoxyCodeLine{\Hypertarget{_arima_8py_source_l00030}00030\ plt.show()}
+
+\end{DoxyCode}

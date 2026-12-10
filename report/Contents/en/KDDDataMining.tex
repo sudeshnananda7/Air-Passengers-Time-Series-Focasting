@@ -1,0 +1,1754 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Sudeshna $
+% $Datum: 2025-04-07 06:28:07Z $
+% $Pfad: D:/Github SS Main/BA25-06-Time-Series/report/Contents/en/IntroductionTimeSeries.tex $
+% $Version: 1 $
+% Reviewed by Subash 
+% !TeX encoding = utf8
+% !TeX root = Rename
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\chapter{Knowledge Discovery in	Databases(KDD) Process}\label{KDDDM}
+
+\section{Application of SARIMA to Air Passenger Forecasting}
+
+SARIMA (Seasonal Autoregressive Integrated Moving Average) provides a transparent, statistically grounded method to forecast time series data that exhibit clear trend, seasonality, and autocorrelation---characteristics often observed in monthly air passenger volumes\cite{Korstanje:2021}. 
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[>=latex, thick, font=\small]
+		
+		% --------- nodes (manual vertical placement) -----------------------
+		\node[draw, rectangle, fill=red!20,    text width=5cm, align=center, minimum height=1.2cm] (n1) at (0,0)
+		{Raw Monthly\\Passenger Series};
+		
+		\node[draw, rectangle, fill=orange!20, text width=5cm, align=center, minimum height=1.2cm] (n2) at (0,-2)
+		{Transform / Difference\\(log, seasonal $\nabla_{12}$)};
+		
+		\node[draw, rectangle, fill=yellow!20, text width=5cm, align=center, minimum height=1.2cm] (n3) at (0,-4)
+		{Identify Orders\\via ACF / PACF};
+		
+		\node[draw, rectangle, fill=cyan!25,  text width=5cm, align=center, minimum height=1.2cm] (n4) at (0,-6)
+		{Fit SARIMA\\$(p,d,q)\,(P,D,Q)_{12}$};
+		
+		\node[draw, rectangle, fill=violet!25,text width=5cm, align=center, minimum height=1.2cm] (n5) at (0,-8)
+		{Diagnostic Checks\\(residual ACF, Ljung–Box)};
+		
+		\node[draw, rectangle, fill=green!25, text width=5cm, align=center, minimum height=1.2cm] (n6) at (0,-10)
+		{Forecast Generation\\\& Accuracy Metrics};
+		
+		% --------- arrows ---------------------------------------------------
+		\draw[->] (n1) -- (n2);
+		\draw[->] (n2) -- (n3);
+		\draw[->] (n3) -- (n4);
+		\draw[->] (n4) -- (n5);
+		\draw[->] (n5) -- (n6);
+		
+	\end{tikzpicture}
+	\caption{Application workflow of a SARIMA model to monthly air-passenger forecasting.}
+	\label{fig:sarima_workflow}
+\end{figure}
+
+
+Unlike black-box machine learning models, SARIMA's interpretability is vital for:
+
+\begin{itemize}
+	\item Building stakeholder trust in operational decisions.
+	\item Ensuring regulatory compliance within transportation and aviation domains\cite{Korstanje:2021}.
+	\item Supporting clear communication of assumptions and outcomes\cite{Korstanje:2021}.
+\end{itemize}
+
+Deployed within live business systems (e.g., ticket pricing, staffing, fleet management), SARIMA enables \textbf{proactive, data-driven decision making}, improving service quality and reducing operational inefficiencies. It also supports residual-based interventions and scenario modeling, enhancing robustness \cite{Hyndman:2018,Korstanje:2021}.
+
+
+
+\section{Applications of Data Mining in Air Passenger Forecasting}
+
+In modern forecasting systems, SARIMA models are often used alongside or compared against data mining and machine learning techniques:
+
+\begin{itemize}
+	\item \textbf{Decision Trees \& Random Forests}: useful for incorporating categorical variables (e.g., holidays, promotions).
+	\item \textbf{Gradient Boosting Models (e.g., XGBoost)}: effective for tabular data with nonlinear interactions\cite{Korstanje:2021}.
+	\item \textbf{Recurrent Neural Networks (e.g., LSTM)}: ideal for capturing long-term dependencies and nonlinear seasonal dynamics\cite{Korstanje:2021}.
+\end{itemize}
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[>=latex, thick, font=\small]
+		
+		% ---------------- source & sink ---------------------------------
+		\node[draw, rectangle, fill=gray!25,
+		text width=4cm, align=center, minimum height=1.1cm]  (data) at (0,1.0)
+		{Historical\\Passenger Data};
+		
+		\node[draw, rectangle, fill=green!25,
+		text width=4cm, align=center, minimum height=1.1cm]  (eval) at (0,-7.0)
+		{Forecast\\Evaluation};
+		
+		% ---------------- model branches --------------------------------
+		\node[draw, rectangle, fill=orange!25,
+		text width=3.5cm, align=center, minimum height=1.1cm]  (sarima) at (0,-1.0)
+		{Statistical Model\\SARIMA};
+		
+		\node[draw, rectangle, fill=yellow!25,
+		text width=3.5cm, align=center, minimum height=1.1cm]  (rf) at (-4,-4.0)
+		{Decision Trees\\\& Random Forests};
+		
+		\node[draw, rectangle, fill=cyan!25,
+		text width=3.5cm, align=center, minimum height=1.1cm]  (xgb) at (0,-4.0)
+		{Gradient Boosting\\(XGBoost)};
+		
+		\node[draw, rectangle, fill=violet!25,
+		text width=3.5cm, align=center, minimum height=1.1cm]  (lstm) at (4,-4.0)
+		{Recurrent Neural\\Networks (LSTM)};
+		
+		% ---------------- arrows ----------------------------------------
+		% from data to each model
+		\draw[->] (data) -- (sarima);
+		\draw[->] (data) |- (rf);
+		\draw[->] (data) |- (xgb);
+		\draw[->] (data) |- (lstm);
+		
+		% from each model to evaluation
+		\draw[->] (sarima) -- (eval);
+		\draw[->] (rf) |- (eval);
+		\draw[->] (xgb) -- (eval);
+		\draw[->] (lstm) |- (eval);
+		
+	\end{tikzpicture}
+	\caption{Parallel modelling workflow: SARIMA versus machine-learning approaches for air-passenger forecasting.}
+	\label{fig:model_comparison}
+\end{figure}
+
+Hybrid models leverage SARIMA for baseline modeling, while machine learning models correct residuals or detect anomalies. Data pipelines often include:
+
+\begin{itemize}
+	\item Feature engineering (e.g., encoding date-based features, external regressors)\cite{Hyndman:2018}.
+	\item Hyperparameter optimization (via AIC, BIC, or grid search).
+	\item Model selection and validation (e.g., cross-validation, backtesting)\cite{Korstanje:2021}.
+\end{itemize}
+
+Such hybrid approaches offer robustness and improved accuracy when data are noisy or affected by exogenous variables \cite{Korstanje:2021,Hyndman:2018}.
+
+\section{Real-World Impact in Various Domains}
+
+The SARIMA model's interpretability and reliability have led to successful applications across multiple sectors:
+\begin{table}[H]
+	\centering
+	\caption{Applications of SARIMA Across Industries}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabularx}{\textwidth}{|l|X|X|}
+		\hline
+		\textbf{Domain} & \textbf{Use Case} & \textbf{Impact} \\
+		\hline
+		Retail & Seasonal item demand forecasting & Inventory optimization \\
+		Energy & Electricity load forecasting & Grid reliability and cost reduction \\
+		Healthcare & Hospital admission planning & Improved resource allocation \\
+		Finance & Seasonal returns modeling & Enhanced portfolio and risk management \\
+		Transportation & Passenger demand forecasting & Proactive fleet and pricing control \\
+		\hline
+	\end{tabularx}
+\end{table}
+
+These applications demonstrate that SARIMA is not only a methodological tool, but also a practical enabler of organizational agility, cost control, and service delivery \cite{Hyndman:2018,Cambridge:1994}.
+
+\subsection{Problem Statement}
+\begin{itemize}[leftmargin=*]
+	\item \textbf{Industry:} Airlines, tourism, or transportation sectors
+	\item \textbf{Core Challenge:} Predict monthly passenger demand to address:
+	\begin{itemize}
+		\item \textbf{Capacity Planning:} Optimize aircraft/fleet allocation\cite{Korstanje:2021}.
+		\item \textbf{Revenue Management:} Adjust ticket pricing dynamically (e.g., higher prices during peak seasons).
+		\item \textbf{Resource Scheduling:} Staffing, fuel procurement, and inventory planning\cite{Korstanje:2021}.
+	\end{itemize}
+	\item \textbf{Consequence of Poor Forecasts:} Overstaffing $\rightarrow$ increased costs; Understaffing $\rightarrow$ service failures
+\end{itemize}
+
+\subsection{Why SARIMA?}
+Air passenger data exhibits \textbf{three critical patterns}:
+\begin{itemize}[leftmargin=*]
+	\item \textbf{Trend:} Long-term growth (e.g., 5\% annual increase)
+	\item \textbf{Seasonality:} Repeating yearly cycles (e.g., 20\% surge in December)
+	\item \textbf{Autocorrelation:} Last month's passengers influence next month\cite{Korstanje:2021}.
+\end{itemize}
+
+\subsection{End-to-End Application Workflow}
+
+\begin{center}
+	\begin{tikzpicture}[
+		node distance=1.2cm,
+		auto,
+		>=stealth',
+		box/.style={draw, rectangle, fill=blue!10, minimum height=1cm, minimum width=3cm, text centered, rounded corners},
+		decision/.style={draw, diamond, fill=orange!20, aspect=2, inner sep=2pt, text centered},
+		line/.style={draw, -latex'}
+		]
+		
+		% Nodes
+		\node (raw) [box] {Raw Passenger Data};
+		\node (preproc) [decision, below=of raw] {Preprocessing};
+		\node (log) [box, left=1.5cm of preproc, yshift=-2cm] {Log Transform};
+		\node (seasdiff) [box, below=of preproc, xshift=-1.5cm] {Seasonal Differencing};
+		\node (trenddiff) [box, right=1.5cm of seasdiff] {Trend Differencing};
+		\node (stationary) [box, below=of preproc, yshift=-2cm, fill=cyan!15] {Stationary Data};
+		\node (tuning) [box, below=of stationary, fill=yellow!20] {Hyperparameter Tuning};
+		\node (model) [box, below=of tuning, fill=green!20] {SARIMA $(p,d,q) \times (P,D,Q)_s$};
+		\node (train) [box, below=of model, fill=green!20] {Train Model via MLE};
+		\node (diag) [box, below=of train, fill=orange!20] {Diagnostics};
+		\node (forecast) [box, below=of diag, fill=violet!20] {Forecast 12-24 Months};
+		\node (decisions) [box, below=of forecast, fill=gray!20] {Business Decisions};
+		
+		% Arrows
+		\path [line] (raw) -- (preproc);
+		\path [line] (preproc) -- (log);
+		\path [line] (preproc) -- (seasdiff);
+		\path [line] (preproc) -- (trenddiff);
+		\path [line] (log) |- (stationary);
+		\path [line] (seasdiff) -- (stationary);
+		\path [line] (trenddiff) -- (stationary);
+		\path [line] (stationary) -- (tuning);
+		\path [line] (tuning) -- (model);
+		\path [line] (model) -- (train);
+		\path [line] (train) -- (diag);
+		\path [line] (diag) -- (forecast);
+		\path [line] (forecast) -- (decisions);
+		
+		% Labels
+		\node [above=0.1cm of log] {\footnotesize Stabilize variance};
+		\node [below=0.1cm of seasdiff] {\footnotesize Remove yearly patterns};
+		\node [below=0.1cm of trenddiff] {\footnotesize Remove long-term growth};
+		\node [right=0.1cm of tuning] {\footnotesize AIC + PACF/ACF};
+		\node [right=0.1cm of diag] {\footnotesize Residual Checks};
+		
+	\end{tikzpicture}
+\end{center}
+
+\subsection{Real-World Decision Examples}
+\begin{itemize}[leftmargin=*]
+	\item \textbf{Scenario 1: Seasonal Demand Surge}
+	\begin{itemize}
+		\item \textbf{Forecast:} July 2025 demand = 120K passengers (95\% CI: 110K–130K)
+		\item \textbf{Action:}
+		\begin{itemize}
+			\item Lease additional aircraft for June–August
+			\item Increase marketing spend in April–May
+		\end{itemize}
+	\end{itemize}
+	
+	\item \textbf{Scenario 2: Post-Peak Decline}
+	\begin{itemize}
+		\item \textbf{Forecast:} September 2025 demand = 80K passengers (95\% CI: 75K–85K)
+		\item \textbf{Action:}
+		\begin{itemize}
+			\item Schedule aircraft maintenance
+			\item Offer seat-filling promotions
+		\end{itemize}
+	\end{itemize}
+\end{itemize}
+
+\subsection{Integration with Business Systems}
+\begin{itemize}[leftmargin=*]
+	\item \textbf{Input Data Pipeline:}
+	\begin{itemize}
+		\item Automatically ingest from booking systems (e.g., Sabre)
+		\item Flag outliers (e.g., pandemic months)
+	\end{itemize}
+	
+	\item \textbf{Output Deployment:}
+	\begin{itemize}
+		\item Push to pricing engines for dynamic fare algorithms
+		\item Integrate with ERP software (e.g., SAP) for resource planning
+	\end{itemize}
+\end{itemize}
+
+\subsection{Limitations \& Mitigations}
+\begin{itemize}[leftmargin=*]
+	\item \textbf{Black Swan Events} (pandemics, crises):
+	\begin{itemize}
+		\item \textit{Mitigation:} Hybrid models (SARIMA + scenario analysis)
+	\end{itemize}
+	
+	\item \textbf{Changing Seasonality} (new travel trends):
+	\begin{itemize}
+		\item \textit{Mitigation:} Re-tune $(P,D,Q,s)$ annually
+	\end{itemize}
+\end{itemize}
+
+\vspace{1em}
+\noindent\textbf{Key Takeaway:} SARIMA transforms raw data into actionable intelligence, enabling proactive decisions that balance service quality and operational efficiency. Its interpretability is critical for stakeholder buy-in and regulatory compliance\cite{Korstanje:2021}.
+
+\section{Hyperparameter Tuning in KDD Process: SARIMA Model}
+
+\subsection*{Hyperparameter Components}
+SARIMA has two sets of hyperparameters governed by the seasonal decomposition:
+\[
+\text{SARIMA}(p,d,q) \times (P,D,Q)_s
+\]
+\begin{table}[H]
+	\centering
+	\caption{SARIMA Model Components}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabularx}{0.85\textwidth}{|l|c|X|}
+		\hline
+		\textbf{Component} & \textbf{Symbol} & \textbf{Description} \\
+		\hline
+		\multirow{3}{*}{Non-seasonal} 
+		& $p$ & Autoregressive order (number of lag observations included) \\
+		& $d$ & Differencing order (number of times the data are differenced to remove trend) \\
+		& $q$ & Moving average order (size of the error lag window) \\
+		\hline
+		\multirow{4}{*}{Seasonal} 
+		& $P$ & Seasonal autoregressive order \\
+		& $D$ & Seasonal differencing order \\
+		& $Q$ & Seasonal moving average order \\
+		& $s$ & Length of the seasonal cycle (e.g., $s = 12$ for monthly data) \\
+		\hline
+	\end{tabularx}
+\end{table}
+
+\subsection{Tuning Methodology}
+The KDD process employs a three-pronged approach for hyperparameter optimization:
+
+\begin{enumerate}
+	\item \textbf{PACF Analysis (Partial Autocorrelation Function)}
+	\begin{itemize}
+		\item Identifies direct correlation between observations at lag $k$
+		\item Determines $p$ (AR order) where PACF cuts off
+		\item Example: Sharp drop after lag 2 $\Rightarrow p=2$
+	\end{itemize}
+	
+	\item \textbf{ACF Analysis (Autocorrelation Function)}
+	\begin{itemize}
+		\item Measures overall correlation including indirect effects
+		\item Determines $q$ (MA order) where ACF cuts off
+		\item Example: Gradual decay $\Rightarrow$ requires differencing ($d>0$)
+	\end{itemize}
+	
+	\item \textbf{AIC Minimization (Akaike Information Criterion)}
+	\[
+	\text{AIC} = 2k - 2\ln(\hat{L})
+	\]
+	Where:
+	\begin{itemize}
+		\item $k$ = number of parameters
+		\item $\hat{L}$ = maximized likelihood function
+	\end{itemize}
+	Grid search evaluates combinations:
+	\begin{table}[H]
+	\centering
+	\caption{Comparison of SARIMA Model Variants by AIC}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabularx}{0.75\textwidth}{|c|c|c|}
+		\hline
+		\textbf{Model} & \textbf{Parameters} & \textbf{AIC} \\
+		\hline
+		SARIMA1 & $(1,1,1)(1,1,1,12)$ & 412.5 \\
+		SARIMA2 & $(2,1,1)(1,1,1,12)$ & \textbf{402.3} \\
+		SARIMA3 & $(1,1,2)(1,1,1,12)$ & 408.7 \\
+		\hline
+	\end{tabularx}
+	\end{table}
+
+	Lowest AIC (402.3) selects SARIMA(2,1,1)(1,1,1,12)
+\end{enumerate}
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[>=latex, thick, font=\small]
+		
+		% Nodes
+		\node[draw, rectangle, fill=gray!20, text width=5cm, align=center, minimum height=1.2cm]
+		(start) at (0,0) {SARIMA Tuning Methodology};
+		
+		\node[draw, rectangle, fill=orange!20, text width=5cm, align=center, minimum height=1.2cm]
+		(pacf) at (0,-2) {PACF Analysis\\Determine AR Order $p$};
+		
+		\node[draw, rectangle, fill=yellow!20, text width=5cm, align=center, minimum height=1.2cm]
+		(acf) at (0,-4) {ACF Analysis\\Determine MA Order $q$,\\Test for Differencing $d$};
+		
+		\node[draw, rectangle, fill=green!20, text width=5cm, align=center, minimum height=1.5cm]
+		(aic) at (0,-6.2) {Grid Search over $(p,d,q)$\\Evaluate AIC = $2k - 2\ln(\hat{L})$};
+		
+		\node[draw, rectangle, fill=cyan!20, text width=5cm, align=center, minimum height=1.2cm]
+		(select) at (0,-8.5) {Select Best Model\\with Minimum AIC};
+		
+		% Arrows
+		\draw[->] (start) -- (pacf);
+		\draw[->] (pacf) -- (acf);
+		\draw[->] (acf) -- (aic);
+		\draw[->] (aic) -- (select);
+		
+	\end{tikzpicture}
+	\caption{Three-stage SARIMA tuning methodology: PACF, ACF, and AIC-based model selection.}
+	\label{fig:sarima_tuning}
+\end{figure}
+
+
+\subsection{Diagnostic Validation}
+Post-tuning verification includes:
+\begin{itemize}
+	\item \textbf{Stationarity Check}: ADF test $p < 0.05$
+	\item \textbf{Residual Diagnostics}: 
+	\begin{itemize}
+		\item Ljung-Box $p > 0.05$ (no autocorrelation)
+		\item Shapiro-Wilk $p > 0.05$ (normality)
+	\end{itemize}
+	\item \textbf{Overfitting Prevention}: AIC penalizes complexity
+\end{itemize}
+
+\subsection{Air Passenger Case Example}
+For monthly air passenger data:
+\begin{align*}
+	&s = 12 \quad \text{(monthly seasonality)} \\
+	&d = 1 \quad \text{(1st-order differencing for trend)} \\
+	&D = 1 \quad \text{(seasonal differencing)} \\
+	&p = 2 \quad \text{(PACF cutoff at lag 2)} \\
+	&q = 1 \quad \text{(ACF cutoff at lag 1)}
+\end{align*}
+Final model: SARIMA(2,1,1)(1,1,1,12)
+
+\section{KDD Phase: Input}
+
+\subsection{1. Import Required Libraries}
+
+\begin{lstlisting}[language=Python, caption=Importing necessary libraries]
+	import pandas as pd
+	import numpy as np
+	import matplotlib.pyplot as plt
+	import seaborn as sns
+\end{lstlisting}
+
+\subsection{2. Load and Preview the Dataset}
+
+\begin{lstlisting}[language=Python, caption=Loading the CSV file]
+	df = pd.read_csv('russian_passenger_air_service_2.csv')
+	df.head()
+\end{lstlisting}
+
+\textbf{Expected Columns:} Date, Passengers, Route, etc.
+
+\subsection{3. Parse Dates and Set Time Index}
+
+\begin{lstlisting}[language=Python, caption=Converting date and setting index]
+	df['Date'] = pd.to_datetime(df['Date'])
+	df.set_index('Date', inplace=True)
+	df = df.sort_index()
+\end{lstlisting}
+
+\subsection{4. Data Inspection and Cleaning}
+
+\begin{lstlisting}[language=Python, caption=Summary and missing value check]
+	print(df.info())
+	print(df.describe())
+	print(df.isnull().sum())
+\end{lstlisting}
+
+\subsection{5. Aggregate Monthly Passenger Totals}
+
+\begin{lstlisting}[language=Python, caption=Monthly resampling]
+	monthly_df = df.resample('M').sum()
+\end{lstlisting}
+
+\subsection{6. Visual Exploratory Analysis}
+
+\subsubsection*{6.1 Line Plot - Monthly Trend}
+
+\begin{lstlisting}[language=Python, caption=Time series line plot]
+	plt.figure(figsize=(12, 6))
+	plt.plot(monthly_df.index, monthly_df['Passengers'], label='Monthly Passengers')
+	plt.title('Monthly Passenger Count Over Time')
+	plt.xlabel('Date')
+	plt.ylabel('Passengers')
+	plt.grid(True)
+	plt.legend()
+	plt.show()
+\end{lstlisting}
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[scale=1, font=\small]
+		% Axes
+		\draw[->] (0,0) -- (10,0) node[right] {Date};
+		\draw[->] (0,0) -- (0,4.5) node[above] {Passengers};
+		
+		% Trend Line (stylized)
+		\draw[thick, blue]
+		plot[smooth] coordinates {
+			(0,1.2) (1,1.4) (2,2.1) (3,1.9) (4,2.8)
+			(5,2.5) (6,3.1) (7,3.5) (8,3.3) (9,4.2)
+		};
+		
+		% Labels
+		\node at (5,4.7) {\textbf{Monthly Passenger Count Over Time}};
+		\node at (9.7,1.2) [blue] {\footnotesize Seasonality + Trend};
+	\end{tikzpicture}
+	\caption{Line plot showing temporal growth in passenger volume.}
+	\label{fig:tikz_lineplot}
+\end{figure}
+
+
+\textbf{Visualization Objective:} Display temporal trends in monthly passenger counts\cite{Korstanje:2021}.
+
+\textbf{Insights:}
+\begin{itemize}
+	\item \textbf{Trend Detection:} A steadily increasing curve indicates a positive long-term trend in air passenger traffic, suggesting growing demand over the years\cite{Korstanje:2021}.
+	\item \textbf{Seasonality:} Repetitive peaks—often in summer months—and troughs—commonly in winter—reveal strong seasonal components\cite{Korstanje:2021}.
+	\item \textbf{Anomalies:} Sharp dips or unexpected spikes may correspond to real-world events such as pandemics or policy changes\cite{Korstanje:2021}.
+\end{itemize}
+
+\subsubsection*{6.2 Distribution Plot}
+
+\begin{lstlisting}[language=Python, caption=Passenger count histogram]
+	plt.figure(figsize=(8, 5))
+	sns.histplot(monthly_df['Passengers'], bins=30, kde=True)
+	plt.title('Passenger Distribution')
+	plt.xlabel('Passengers')
+	plt.ylabel('Frequency')
+	plt.show()
+\end{lstlisting}
+\textbf{Visualization Objective:} Show the frequency distribution of monthly passenger values.
+
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[y=0.5cm, x=0.6cm, font=\small]
+		% Axes
+		\draw[->] (0,0) -- (10,0) node[right] {Passengers};
+		\draw[->] (0,0) -- (0,6) node[left] {Frequency};
+		
+		% Bars
+		\foreach \x/\h in {0.5/1, 1.5/2, 2.5/3, 3.5/4, 4.5/5, 5.5/6, 6.5/4, 7.5/3, 8.5/2, 9.5/1} {
+			\draw[fill=blue!30] (\x,0) rectangle++ (0.8,\h);
+		}
+		
+		% Label
+		\node at (5,6.4) {\textbf{Passenger Count Distribution}};
+	\end{tikzpicture}
+	\caption{Histogram showing frequency of monthly passenger totals.}
+	\label{fig:tikz_histogram}
+\end{figure}
+
+\textbf{Insights:}
+\begin{itemize}
+	\item \textbf{Skewness:} A right-skewed distribution indicates that while most months had moderate traffic, some experienced unusually high volumes\cite{Korstanje:2021}.
+	\item \textbf{Outliers:} Extreme values on either end may represent anomalies or data errors\cite{Korstanje:2021}.
+	\item \textbf{Spread:} A wide spread suggests high variability across months\cite{Korstanje:2021}.
+\end{itemize}
+\subsubsection*{6.3 Monthly Boxplot - Seasonality}
+
+\begin{lstlisting}[language=Python, caption=Boxplot by month]
+	monthly_df['Month'] = monthly_df.index.month
+	plt.figure(figsize=(10, 6))
+	sns.boxplot(x='Month', y='Passengers', data=monthly_df)
+	plt.title('Monthly Seasonality - Boxplot by Month')
+	plt.xlabel('Month')
+	plt.ylabel('Passengers')
+	plt.show()
+\end{lstlisting}
+\textbf{Visualization Objective:} Examine monthly seasonality using box-and-whisker plots\cite{Korstanje:2021}.
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[x=0.8cm, y=0.4cm, font=\small]
+		% Axes
+		\draw[->] (0,0) -- (13,0) node[right] {Month};
+		\draw[->] (0,0) -- (0,10) node[above] {Passengers};
+		
+		% Example Boxplots (Jul, Aug higher; Jan, Feb lower)
+		\foreach \x/\low/\mid/\high in {
+			1/1/2/3,
+			2/1.2/2.2/3.2,
+			7/3/4/5,
+			8/3.2/4.2/5.2,
+			12/1.3/2.0/3.0
+		} {
+			\draw (\x,\low) -- (\x,\high);
+			\draw[fill=blue!30] (\x-0.3,\mid-0.5) rectangle (\x+0.3,\mid+0.5);
+		}
+		
+		% Label
+		\node at (6.5,10.6) {\textbf{Monthly Boxplot – Seasonality}};
+	\end{tikzpicture}
+	\caption{Boxplot highlighting seasonal peaks in summer months.}
+	\label{fig:tikz_boxplot}
+\end{figure}
+
+
+\textbf{Insights:}
+\begin{itemize}
+	\item \textbf{Seasonal Peaks:} Months like July and August exhibit higher medians and broader interquartile ranges, consistent with travel season peaks\cite{Korstanje:2021}.
+	\item \textbf{Low-Volume Months:} Months like February and January consistently show lower passenger counts.
+	\item \textbf{Variability:} Presence of outliers and wide IQRs in certain months indicate inconsistency in demand\cite{Korstanje:2021}.
+\end{itemize}
+
+\subsubsection*{6.4 Heatmap - Year vs Month Matrix}
+
+\begin{lstlisting}[language=Python, caption=Heatmap to visualize trends]
+	monthly_df['Year'] = monthly_df.index.year
+	pivot_df = monthly_df.pivot_table(values='Passengers', index='Year', columns='Month')
+	plt.figure(figsize=(12, 6))
+	sns.heatmap(pivot_df, cmap='YlGnBu', linecolor='white', linewidths=1)
+	plt.title('Passenger Traffic Heatmap (Year vs Month)')
+	plt.show()
+\end{lstlisting}
+\textbf{Visualization Objective:} Reveal the intensity and evolution of monthly passenger counts across years\cite{Korstanje:2021}.
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[scale=0.5, font=\small]
+		
+		% Draw grid
+		\foreach \x in {1,...,12} {
+			\node at (\x,6.5) {\scriptsize \x};
+			\foreach \y in {1,...,6} {
+				\fill[blue!\y0] (\x,-\y) rectangle++ (1,1);
+			}
+		}
+		
+		% Year labels
+		\foreach \y [count=\i from 1] in {2015,2016,2017,2018,2019,2020} {
+			\node[left] at (0.5,-\i+0.5) {\scriptsize \y};
+		}
+		
+		% Axis titles
+		\node at (6.5,1.3) {\textbf{Month}};
+		\node[rotate=90] at (-1.2,-3.5) {\textbf{Year}};
+		\node at (6.5,1.8) {\textbf{Passenger Traffic Heatmap}};
+	\end{tikzpicture}
+	\caption{Heatmap structure showing Year vs Month intensity.}
+	\label{fig:tikz_heatmap}
+\end{figure}
+
+
+\textbf{Insights:}
+\begin{itemize}
+	\item \textbf{Trend Consistency:} Darker color shades in recent years show higher passenger volumes, supporting a long-term upward trend\cite{Korstanje:2021}.
+	\item \textbf{Yearly Seasonality:} Repeating warm-colored zones each year (e.g., in Q3) indicate strong seasonal effects.
+	\item \textbf{Disruptions:} Lighter color bands in certain years (e.g., 2020) suggest external disruptions like COVID-19\cite{Korstanje:2021}.
+\end{itemize}
+
+\subsection{7. Summary}
+The input phase ensures the dataset is:
+\begin{itemize}
+	\item Loaded and formatted correctly for time series analysis
+	\item Aggregated by month for seasonal forecasting
+	\item Visually explored to identify patterns, anomalies, and seasonal behavior
+\end{itemize}
+These steps prepare the data for effective time series modeling using SARIMA in the next phase\cite{Korstanje:2021}.
+
+\begin{table}[H]
+	\centering
+	\begin{tabular}{|l|p{2.5cm}|p{6cm}|}
+		\hline
+		\textbf{Insight Type} & \textbf{What It Tells You} & \textbf{Why It’s Important} \\
+		\hline
+		Trend & Shows direction of overall growth or decline & Helps decide if differencing (\texttt{d > 0}) is needed in SARIMA \\
+		\hline
+		Seasonality & Identifies repeating monthly or yearly patterns & Justifies inclusion of seasonal components (\texttt{P, D, Q, s}) \\
+		\hline
+		Volatility & Measures consistency or irregularity & Guides preprocessing choices like smoothing \\
+		\hline
+		Outliers & Detects abnormal high or low months & May require imputation or exclusion before training \\
+		\hline
+		Skewness & Describes distribution symmetry & Affects choice of transformation (e.g., log scale) \\
+		\hline
+		Year-over-Year Change & Identifies abrupt disruptions & Important for timeline alignment or anomaly explanation \\
+		\hline
+	\end{tabular}
+	\caption{Summary of Insights from Input Phase Visualizations}
+\end{table}
+
+\section{ KDD Phase: Training – \textbf{Building the SARIMA Model}}
+
+SARIMA stands for \textbf{Seasonal AutoRegressive Integrated Moving Average}. It is an extension of the ARIMA model that supports both \textbf{non-seasonal} and \textbf{seasonal} components in time series forecasting\cite{Korstanje:2021}. SARIMA is particularly suitable for \textbf{univariate time series} data exhibiting:
+
+\begin{itemize}
+	\item \textbf{Trend} – a long-term increase or decrease in the series
+	\item \textbf{Seasonality} – patterns that repeat over a fixed period (e.g., monthly, quarterly)
+	\item \textbf{Autocorrelation} – correlation of the time series with its own past values
+\end{itemize}
+
+\subsection*{4.1 SARIMA Notation}
+
+SARIMA is denoted as:
+
+\[
+\text{SARIMA}(p, d, q) \times (P, D, Q, s)
+\]
+
+\begin{itemize}
+	\item $p$: Order of non-seasonal autoregression (AR)
+	\item $d$: Degree of non-seasonal differencing
+	\item $q$: Order of non-seasonal moving average (MA)
+	\item $P$: Order of seasonal autoregression
+	\item $D$: Degree of seasonal differencing
+	\item $Q$: Order of seasonal moving average
+	\item $s$: Length of seasonal cycle (e.g., 12 for monthly data with yearly seasonality)
+\end{itemize}
+
+\subsection*{4.2 Model Building Steps}
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[>=latex, font=\small, thick]
+		
+		% ---- Nodes -------------------------------------------------------
+		\node[draw, rectangle, fill=orange!20, text width=6cm, align=center, minimum height=1.2cm]
+		(step1) at (0,0) {\textbf{Step 1: Make Series Stationary}\\ADF Test, Differencing};
+		
+		\node[draw, rectangle, fill=yellow!20, text width=6cm, align=center, minimum height=1.2cm]
+		(step2) at (0,-2.2) {\textbf{Step 2: Identify Parameters}\\ACF for MA/Q, PACF for AR/P};
+		
+		\node[draw, rectangle, fill=green!20, text width=6cm, align=center, minimum height=1.2cm]
+		(step3) at (0,-4.4) {\textbf{Step 3: Fit SARIMA Model}\\\texttt{SARIMAX()} with $(p,d,q)(P,D,Q)_s$};
+		
+		\node[draw, rectangle, fill=cyan!20, text width=6cm, align=center, minimum height=1.2cm]
+		(step4) at (0,-6.6) {\textbf{Step 4: Model Diagnostics}\\AIC/BIC, Ljung-Box, Residuals};
+		
+		% ---- Arrows ------------------------------------------------------
+		\draw[->] (step1) -- (step2);
+		\draw[->] (step2) -- (step3);
+		\draw[->] (step3) -- (step4);
+		
+	\end{tikzpicture}
+	\caption{SARIMA model building pipeline with key steps from differencing to diagnostics.}
+	\label{fig:sarima_steps}
+\end{figure}
+
+\textbf{Step 1: Make the series stationary}
+\begin{itemize}
+	\item Apply differencing to remove trend and/or seasonality
+	\item Use visual inspection and the \texttt{Augmented Dickey-Fuller (ADF)} test
+\end{itemize}
+
+\textbf{Step 2: Identify parameters}
+\begin{itemize}
+	\item Use \texttt{Autocorrelation Function (ACF)} and \texttt{Partial ACF (PACF)} plots
+	\item ACF helps choose MA and Q terms, PACF helps choose AR and P terms
+\end{itemize}
+
+\textbf{Step 3: Fit the model}
+
+\begin{lstlisting}[language=Python, caption=Fitting SARIMA model using statsmodels]
+	from statsmodels.tsa.statespace.sarimax import SARIMAX
+	
+	model = SARIMAX(train_data,
+	order=(p, d, q),
+	seasonal_order=(P, D, Q, s),
+	enforce_stationarity=False,
+	enforce_invertibility=False)
+	
+	sarima_model = model.fit()
+\end{lstlisting}
+
+\textbf{Step 4: Model Diagnostics}
+
+\begin{itemize}
+	\item \textbf{AIC/BIC}: Used for model comparison; lower is better
+	\item \textbf{Ljung-Box test}: Checks if residuals are white noise (p-values > 0.05 desired)
+	\item \textbf{Residual plots}: No trend or seasonality should be visible
+\end{itemize}
+
+
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[>=latex, thick, font=\small]
+		
+		% Nodes (manual positioning)
+		\node[draw, rectangle, fill=blue!10, rounded corners, text width=4cm, align=center, minimum height=1cm]
+		(resid) at (0,0) {Model Residuals};
+		
+		\node[draw, rectangle, fill=blue!10, rounded corners, text width=4cm, align=center, minimum height=1cm]
+		(calc) at (0,-2) {Compute Ljung--Box Statistic $Q$};
+		
+		\node[draw, rectangle, fill=blue!10, rounded corners, text width=4cm, align=center, minimum height=1cm]
+		(cmp) at (0,-4) {Compare p-value to $\alpha$};
+		
+		\node[draw, diamond, aspect=2, fill=orange!20, text centered, inner sep=2pt, minimum size=1.5cm]
+		(decide) at (0,-6.2) {p-value $< \alpha$?};
+		
+		\node[draw, rectangle, fill=red!20, rounded corners, text width=4cm, align=center, minimum height=1cm]
+		(fail) at (-4.5,-8.5) {Residuals NOT white noise\\Revise Model};
+		
+		\node[draw, rectangle, fill=green!20, rounded corners, text width=4cm, align=center, minimum height=1cm]
+		(pass) at (4.5,-8.5) {Residuals ARE white noise\\Model Accepted};
+		
+		% Arrows
+		\draw[->] (resid) -- (calc);
+		\draw[->] (calc) -- (cmp);
+		\draw[->] (cmp) -- (decide);
+		\draw[->] (decide) -- node[above left] {\scriptsize yes} (fail);
+		\draw[->] (decide) -- node[above right] {\scriptsize no} (pass);
+		
+	\end{tikzpicture}
+	\caption{Step-by-step Ljung–Box test for residual autocorrelation detection.}
+	\label{fig:ljung_box_nolr}
+\end{figure}
+
+
+\subsection*{4.3 Purpose of the Training Phase}
+
+The training phase aims to:
+\begin{itemize}
+	\item Accurately model the temporal dynamics of the historical series
+	\item Minimize error by choosing optimal SARIMA hyperparameters
+	\item Ensure residuals behave like random noise (model has captured all structure)
+\end{itemize}
+
+If the model fits well, it can be reliably used for forecasting in the next (output) phase\cite{Korstanje:2021}.
+
+
+\subsection{ Step 1: Understand the Model Structure}
+
+SARIMA has 7 parameters, written as:
+
+\begin{figure}[h!]
+	\begin{lstlisting}[language=]
+		SARIMA(p, d, q)(P, D, Q, s)
+	\end{lstlisting}
+	\caption{General SARIMA model notation}
+	\label{fig:sarima-notation}
+\end{figure}
+
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[font=\small, >=latex, thick]
+		
+		% ======= NON-SEASONAL GROUP BOX =======
+		\draw[fill=blue!10, rounded corners=5pt] (-6,2.8) rectangle (6,6.8);
+		\node[align=center] at (0,6.6) {\textbf{Non-Seasonal Parameters}};
+		
+		% Non-seasonal parameters (p, d, q)
+		\node[draw, fill=white, minimum width=1.2cm, minimum height=1cm, rounded corners] at (-5,5.6) {$p$};
+		\node[align=left] at (-1.8,5.6) {Autoregressive Order\\(past values as predictors)};
+		
+		\node[draw, fill=white, minimum width=1.2cm, minimum height=1cm, rounded corners] at (-5,4.4) {$d$};
+		\node[align=left] at (-1.8,4.4) {Differencing Order\\(removes trend)};
+		
+		\node[draw, fill=white, minimum width=1.2cm, minimum height=1cm, rounded corners] at (-5,3.2) {$q$};
+		\node[align=left] at (-1.8,3.2) {Moving Average Order\\(lagged errors as predictors)};
+		
+		
+		% ======= SEASONAL GROUP BOX =======
+		\draw[fill=green!10, rounded corners=5pt] (-6,-2.2) rectangle (6,2.0);
+		\node[align=center] at (0,1.8) {\textbf{Seasonal Parameters}};
+		
+		% Seasonal parameters (P, D, Q, s)
+		\node[draw, fill=white, minimum width=1.2cm, minimum height=1cm, rounded corners] at (-5,0.8) {$P$};
+		\node[align=left] at (-1.8,0.8) {Seasonal AR Order\\(seasonal autoregression)};
+		
+		\node[draw, fill=white, minimum width=1.2cm, minimum height=1cm, rounded corners] at (-5,-0.4) {$D$};
+		\node[align=left] at (-1.8,-0.4) {Seasonal Differencing\\(removes seasonal trend)};
+		
+		\node[draw, fill=white, minimum width=1.2cm, minimum height=1cm, rounded corners] at (-5,-1.6) {$Q$};
+		\node[align=left] at (-1.8,-1.6) {Seasonal MA Order\\(seasonal error terms)};
+		
+		\node[draw, fill=white, minimum width=1.2cm, minimum height=1cm, rounded corners] at (1.5,-0.4) {$s$};
+		\node[align=left] at (4,-0.4) {Season Length\\(e.g., $s = 12$ for months)};
+		
+	\end{tikzpicture}
+	\caption{SARIMA model parameters grouped by non-seasonal and seasonal components with expanded layout.}
+	\label{fig:sarima_parameter_blocks_big}
+\end{figure}
+
+
+
+---
+
+\subsection{ Step 2: Ensure Stationarity}
+
+A stationary time series has a \textbf{constant mean and variance over time} — required for ARIMA modeling.
+
+\subsection*{A. Use Augmented Dickey-Fuller Test (ADF)}
+
+\begin{figure}[h!]
+	\begin{lstlisting}[language=Python]
+		from statsmodels.tsa.stattools import adfuller
+		
+		result = adfuller(monthly_df['Passengers'].dropna())
+		print(f"ADF Statistic: {result[0]}")
+		print(f"p-value: {result[1]}")
+	\end{lstlisting}
+	\caption{Augmented Dickey-Fuller test to check stationarity}
+	\label{fig:adf-test}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[>=latex, thick, font=\small]
+		
+		% Step 1: Input
+		\node[draw, fill=blue!10, rounded corners, minimum width=5.5cm, minimum height=1cm] 
+		(input) at (0,0) {Input: Time Series Data};
+		
+		% Step 2: Compute ADF
+		\node[draw, fill=blue!10, rounded corners, minimum width=5.5cm, minimum height=1cm] 
+		(compute) at (0,-2) {Apply ADF Test using \texttt{adfuller()}};
+		
+		% Step 3: Extract p-value
+		\node[draw, fill=blue!10, rounded corners, minimum width=5.5cm, minimum height=1cm] 
+		(pval) at (0,-4) {Extract ADF Statistic and p-value};
+		
+		% Step 4: Decision
+		\node[draw, fill=orange!20, rounded corners, minimum width=5.5cm, minimum height=1cm] 
+		(decision) at (0,-6) {Is p-value $< \alpha$ (e.g., 0.05)?};
+		
+		% Step 5A: Stationary
+		\node[draw, fill=green!20, rounded corners, minimum width=4.7cm, minimum height=1cm] 
+		(stationary) at (-4,-8) {Reject $H_0$: Stationary};
+		
+		% Step 5B: Not Stationary
+		\node[draw, fill=red!20, rounded corners, minimum width=5.2cm, minimum height=1cm] 
+		(nonstationary) at (4,-8) {Fail to Reject $H_0$: Non-stationary};
+		
+		% Arrows
+		\draw[->] (input) -- (compute);
+		\draw[->] (compute) -- (pval);
+		\draw[->] (pval) -- (decision);
+		\draw[->] (decision) -- (stationary);
+		\draw[->] (decision) -- (nonstationary);
+		
+		% Labels on decision branches
+		\node at (-2,-7) {\scriptsize Yes};
+		\node at (2,-7) {\scriptsize No};
+		
+	\end{tikzpicture}
+	\caption{Augmented Dickey–Fuller (ADF) test decision flow for stationarity detection.}
+	\label{fig:tikz_adf}
+\end{figure}
+
+
+\textbf{Interpretation:}
+
+\begin{itemize}
+	\item \texttt{p > 0.05}: Non-stationary → differencing needed
+	\item \texttt{p < 0.05}: Stationary → proceed to modeling
+\end{itemize}
+
+---
+
+\subsection{ Step 3: Apply Differencing}
+
+\subsubsection*{A. First-order Differencing (to remove trend)}
+
+\begin{figure}[h!]
+	\begin{lstlisting}[language=Python]
+		monthly_df['diff1'] = monthly_df['Passengers'].diff()
+	\end{lstlisting}
+	\caption{First-order differencing for trend removal}
+	\label{fig:first-diff}
+\end{figure}
+
+\subsubsection*{B. Seasonal Differencing (to remove seasonality)}
+
+\begin{figure}[h!]
+	\begin{lstlisting}[language=Python]
+		monthly_df['diff12'] = monthly_df['Passengers'].diff(12)
+	\end{lstlisting}
+	\caption{Seasonal differencing to remove seasonality}
+	\label{fig:seasonal-diff}
+\end{figure}
+
+You will observe the time series visually stabilizing (flatter fluctuations) after differencing.
+
+---
+
+\subsection*{ Step 4: Identify Model Parameters}
+
+You can either:
+
+\begin{itemize}
+	\item \textbf{Manually} interpret ACF/PACF plots, or
+	\item Use \textbf{auto\_arima()} for automation
+\end{itemize}
+
+\subsubsection{A. Manual Method (ACF and PACF plots)}
+
+\begin{figure}[h!]
+	\begin{lstlisting}[language=Python]
+		from statsmodels.graphics.tsaplots import plot_acf, plot_pacf
+		
+		plot_acf(monthly_df['diff1'].dropna(), lags=40)
+		plot_pacf(monthly_df['diff1'].dropna(), lags=40)
+		plt.show()
+	\end{lstlisting}
+	\caption{Plotting ACF and PACF for parameter identification}
+	\label{fig:acf-pacf}
+\end{figure}
+
+\textbf{Interpretation:}
+
+\begin{itemize}
+	\item Cutoff in PACF → choose \textbf{p}
+	\item Cutoff in ACF → choose \textbf{q}
+\end{itemize}
+
+\subsubsection{B. Automatic Method using \texttt{auto\_arima}}
+
+\begin{figure}[h!]
+	\begin{lstlisting}[language=Python]
+		from pmdarima import auto_arima
+		
+		auto_model = auto_arima(monthly_df['Passengers'],
+		seasonal=True, m=12,
+		trace=True, suppress_warnings=True)
+		auto_model.summary()
+	\end{lstlisting}
+	\caption{Automatic SARIMA order selection using auto\_arima}
+	\label{fig:auto-arima}
+\end{figure}
+
+Output gives best-fit values for (p, d, q) and (P, D, Q, s) based on AIC (Akaike Info Criterion)\cite{Korstanje:2021}.
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[>=latex, thick, font=\small]
+		
+		% Title box
+		\node[draw, fill=blue!20, rounded corners, minimum width=4.8cm, minimum height=1cm]
+		(title) at (0,0) {\textbf{Step 4: Identify Parameters}};
+		
+		% Manual method path
+		\node[draw, fill=gray!20, rounded corners, minimum width=4.2cm, minimum height=1cm]
+		(manual) at (-4.2,-1.8) {Manual (ACF/PACF)};
+		
+		\node[draw, fill=cyan!15, rounded corners, minimum width=4cm, minimum height=1cm]
+		(pacf) at (-4.2,-3.2) {PACF cutoff $\Rightarrow p$};
+		
+		\node[draw, fill=cyan!15, rounded corners, minimum width=4cm, minimum height=1cm]
+		(acf) at (-4.2,-4.6) {ACF cutoff $\Rightarrow q$};
+		
+		% Auto method path
+		\node[draw, fill=gray!20, rounded corners, minimum width=4.2cm, minimum height=1cm]
+		(auto) at (4.2,-1.8) {Auto (auto\_arima)};
+		
+		\node[draw, fill=green!15, rounded corners, minimum width=4cm, minimum height=1cm]
+		(auto_out) at (4.2,-3.2) {Optimal $(p,d,q)(P,D,Q,s)$};
+		
+		\node[draw, fill=green!15, rounded corners, minimum width=4cm, minimum height=1cm]
+		(aic) at (4.2,-4.6) {Chosen by AIC};
+		
+		% Arrows from title to both methods
+		\draw[->] (title) -- (manual);
+		\draw[->] (title) -- (auto);
+		
+		% Arrows down manual
+		\draw[->] (manual) -- (pacf);
+		\draw[->] (pacf) -- (acf);
+		
+		% Arrows down auto
+		\draw[->] (auto) -- (auto_out);
+		\draw[->] (auto_out) -- (aic);
+		
+	\end{tikzpicture}
+	\caption{Approaches for identifying SARIMA parameters: manual (ACF/PACF) and automatic (auto\_arima).}
+	\label{fig:identify_params_tikz}
+\end{figure}
+
+
+---
+
+\subsection{ Step 5: Fit the SARIMA Model}
+
+\begin{figure}[h!]
+	\begin{lstlisting}[language=Python]
+		from statsmodels.tsa.statespace.sarimax import SARIMAX
+		
+		model = SARIMAX(monthly_df['Passengers'],
+		order=(1, 1, 1),
+		seasonal_order=(1, 1, 1, 12),
+		enforce_stationarity=False,
+		enforce_invertibility=False)
+		
+		results = model.fit()
+		print(results.summary())
+	\end{lstlisting}
+	\caption{Fitting SARIMA model using SARIMAX}
+	\label{fig:sarima-fit}
+\end{figure}
+
+The \texttt{summary()} output includes:
+
+\begin{itemize}
+	\item Coefficients for all model terms
+	\item Significance (p-values)
+	\item AIC and BIC (used for model selection)
+\end{itemize}
+
+Goal: Low AIC/BIC and significant parameters (p-value $<$ 0.05)
+
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{Images/SarimaDiagnostics.png}
+	\caption{SARIMA Diagnostic Plots: Residuals, Standardized Errors, ACF, and QQ-Plot}
+	\label{fig:sarima_diagnostics}
+\end{figure}
+
+
+---
+
+\subsection{Step 6: Model Diagnostics}
+
+\begin{figure}[h!]
+	\begin{lstlisting}[language=Python]
+		results.plot_diagnostics(figsize=(15, 8))
+		plt.show()
+	\end{lstlisting}
+	\caption{Model diagnostic plots for residual analysis}
+	\label{fig:diagnostics}
+\end{figure}
+
+Check these:
+
+\begin{tabular}{|l|l|}
+	\hline
+	\textbf{Plot Type} & \textbf{What to Look For} \\
+	\hline
+	Standardized Residuals & Should fluctuate randomly around zero \\
+	Histogram + KDE Plot & Should resemble a normal distribution \\
+	Normal Q-Q Plot & Points should lie on the diagonal \\
+	Correlogram (ACF) & No significant autocorrelation in residuals \\
+	\hline
+\end{tabular}
+
+---
+
+\subsection{Step 7: Forecasting}
+
+\subsubsection*{A. Train-Test Split}
+
+\begin{figure}[h!]
+	\begin{lstlisting}[language=Python]
+		train = monthly_df.iloc[:-12]
+		test = monthly_df.iloc[-12:]
+	\end{lstlisting}
+	\caption{Splitting data into training and testing sets}
+	\label{fig:train-test-split}
+\end{figure}
+
+\subsubsection*{B. Refit on Training Data}
+
+\begin{figure}[h!]
+	\begin{lstlisting}[language=Python]
+		model = SARIMAX(train['Passengers'],
+		order=(1,1,1),
+		seasonal_order=(1,1,1,12))
+		results = model.fit()
+	\end{lstlisting}
+	\caption{Fitting SARIMA model on training data}
+	\label{fig:fit-train}
+\end{figure}
+
+\subsubsection*{C. Forecast Next 12 Months}
+
+\begin{figure}[h!]
+	\begin{lstlisting}[language=Python]
+		forecast = results.predict(start=len(train), end=len(train)+len(test)-1, typ='levels')
+	\end{lstlisting}
+	\caption{Generating forecast for test period}
+	\label{fig:forecast}
+\end{figure}
+
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[node distance=3.5cm, >=latex, thick, font=\small]
+		
+		% Title
+		\node[draw=none, font=\bfseries\large] at (0,3) {Step 7: Forecasting Workflow};
+		
+		% Nodes
+		\node[circle, draw=cyan!60!black, fill=cyan!15, minimum size=2.6cm, align=center] (a) {\textbf{A}\\Train--Test Split};
+		\node[circle, draw=green!50!black, fill=green!20, minimum size=2.6cm, align=center, right of=a] (b) {\textbf{B}\\Fit SARIMA\\$(1,1,1)(1,1,1)_{12}$};
+		\node[circle, draw=orange!80!black, fill=orange!20, minimum size=2.6cm, align=center, right of=b] (c) {\textbf{C}\\Forecast 12 Months\\\texttt{predict()}};
+		
+		% Arrows
+		\draw[->, thick] (a) -- (b);
+		\draw[->, thick] (b) -- (c);
+		
+		% Annotations under arrows
+		\node at ($(a)!0.5!(b)-(0,0.8)$) {\scriptsize Train model};
+		\node at ($(b)!0.5!(c)-(0,0.8)$) {\scriptsize Forecast horizon};
+		
+	\end{tikzpicture}
+	\caption{SARIMA forecasting pipeline.}
+	\label{fig:circular_forecast_flow}
+\end{figure}
+
+
+
+---
+
+\subsection{Step 8: Evaluate Model Performance}
+
+\begin{figure}[h!]
+	\begin{lstlisting}[language=Python]
+		from sklearn.metrics import mean_squared_error, mean_absolute_error
+		
+		rmse = np.sqrt(mean_squared_error(test['Passengers'], forecast))
+		mae = mean_absolute_error(test['Passengers'], forecast)
+		
+		print(f"RMSE: {rmse:.2f}")
+		print(f"MAE: {mae:.2f}")
+	\end{lstlisting}
+	\caption{Calculating RMSE and MAE to evaluate forecast accuracy}
+		\label{fig:evaluation}
+	\end{figure}
+	
+	\section*{4. Interpretation Phase}
+	
+	The interpretation phase evaluates how well the SARIMA model fits the time series data and whether its forecasts can be trusted. It includes residual diagnostics, visual validation, and performance analysis\cite{Korstanje:2021}.
+	
+	\subsection*{1. Model Summary Output}
+	
+	\begin{lstlisting}[language=Python, caption=Printing SARIMA Model Summary]
+		print(sarima_model.summary())
+	\end{lstlisting}
+	
+	\textbf{Key points to examine:}
+	\begin{itemize}
+		\item \textbf{Coefficients:} Autoregressive (AR), Moving Average (MA), Seasonal terms. Look for p-values $<$ 0.05 to confirm statistical significance.
+		\item \textbf{AIC/BIC:} Lower values are better for model comparison and selection.
+		\item \textbf{Ljung-Box Test:} High p-values ($>$ 0.05) indicate residuals are not autocorrelated (i.e., random).
+	\end{itemize}
+	
+	\subsection*{2. Residual Diagnostics}
+	
+	\subsubsection*{(a) Residual Plot}
+	\begin{lstlisting}[language=Python, caption=Plotting Model Residuals]
+		residuals = sarima_model.resid
+		plt.plot(residuals)
+		plt.title("Residuals over Time")
+		plt.axhline(0, linestyle='--', color='gray')
+		plt.show()
+	\end{lstlisting}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[x=0.8cm, y=0.45cm, >=latex, font=\small]
+			
+			% --- Axes -------------------------------------------------
+			\draw[->] (0,0) -- (12,0) node[right] {Time};
+			\draw[->] (0,-4) -- (0,4)  node[above] {Residual};
+			
+			% --- Zero line (dashed) ----------------------------------
+			\draw[dashed, gray] (0,0) -- (12,0);
+			
+			% --- Residual curve (stylised) ---------------------------
+			\draw[thick, blue]
+			plot[smooth] coordinates {
+				(0.5,  1.8)
+				(1.5, -0.9)
+				(2.5,  2.6)
+				(3.5,  0.4)
+				(4.5, -2.7)
+				(5.5, -1.2)
+				(6.5,  1.1)
+				(7.5,  3.0)
+				(8.5, -0.5)
+				(9.5, -3.2)
+				(10.5, 0.6)
+				(11.5, 2.1)
+			};
+			
+			% --- Y-tick labels --------------------------------------
+			\foreach \y in {-3,-2,-1,1,2,3} {
+				\draw (0.1,\y) -- (-0.1,\y) node[left] {\y};
+			}
+			
+		\end{tikzpicture}
+		\caption{Residual plot }
+		\label{fig:tikz_residual_plot}
+	\end{figure}
+	
+	
+	\textit{Interpretation:} Residuals should hover around zero without clear trends or seasonal patterns\cite{Korstanje:2021}.
+	
+	\subsubsection*{(b) ACF of Residuals}
+	\begin{lstlisting}[language=Python, caption=ACF of Residuals]
+		from statsmodels.graphics.tsaplots import plot_acf
+		plot_acf(residuals, lags=40)
+		plt.title("ACF of Residuals")
+		plt.show()
+	\end{lstlisting}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[x=0.25cm, y=4cm, font=\small, >=latex]
+			
+			% Axes
+			\draw[->] (0,0) -- (42,0) node[below right] {Lag};
+			\draw[->] (0,-0.3) -- (0,0.8) node[left] {ACF};
+			
+			% Significance bands (±0.2 as example)
+			\draw[dashed, gray] (0,0.2) -- (42,0.2);
+			\draw[dashed, gray] (0,-0.2) -- (42,-0.2);
+			\node[gray] at (41.2,0.25) {\scriptsize $+\!95\%$};
+			\node[gray] at (41.2,-0.25) {\scriptsize $-\!95\%$};
+			
+			% Bars
+			\foreach \lag/\val in {
+				1/0.32, 2/0.18, 3/0.10, 4/0.05, 5/-0.04,
+				6/0.02, 7/-0.06, 8/0.01, 9/0.00, 10/0.03,
+				11/-0.02, 12/0.15, 13/0.07, 14/0.02,
+				15/-0.05, 16/0.01, 17/-0.03, 18/0.00, 19/0.02,
+				20/-0.01, 21/0.00, 22/0.01, 23/0.00, 24/-0.02,
+				25/0.03, 26/-0.01, 27/0.00, 28/0.01, 29/0.00,
+				30/0.02, 31/-0.02, 32/0.00, 33/0.01, 34/0.00,
+				35/0.02, 36/-0.01, 37/0.00, 38/0.01, 39/0.00,
+				40/0.02}
+			{
+				\draw[blue, fill=blue!40] (\lag,0) rectangle ++(0.3,\val);
+			}
+			
+			% Tick marks every 5 lags
+			\foreach \x in {0,5,10,15,20,25,30,35,40}
+			\draw (\x+0.3,0) -- ++(0,-0.02) node[below] {\scriptsize \x};
+			
+			% Origin label
+			\node[left] at (0,0) {\scriptsize 0};
+			
+		\end{tikzpicture}
+		\caption{ACF of residuals (lag 1–40) with reduced chart width.}
+		\label{fig:acf_residuals_slim}
+	\end{figure}
+	
+	
+	\textit{Interpretation:} Most autocorrelation bars should lie within the confidence band — suggesting no significant autocorrelation\cite{Korstanje:2021}.
+	
+	\subsubsection*{(c) Residual Histogram}
+	\begin{lstlisting}[language=Python, caption=Histogram of Residuals]
+		import seaborn as sns
+		sns.histplot(residuals, bins=30, kde=True)
+		plt.title("Distribution of Residuals")
+		plt.xlabel("Residual")
+		plt.show()
+	\end{lstlisting}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[x=0.9cm, y=3cm, font=\small]
+			
+			% Axes
+			\draw[->] (-4,0) -- (4.5,0) node[right] {Residual};
+			\draw[->] (-4,0) -- (-4,1.4) node[above] {Density};
+			
+			% Histogram bars (manual stylized bins)
+			\foreach \x/\w/\h in {
+				-3.5/0.6/0.2,
+				-2.8/0.6/0.5,
+				-2.1/0.6/0.7,
+				-1.4/0.6/1.0,
+				-0.7/0.6/1.2,
+				0.0/0.6/1.3,
+				0.7/0.6/1.1,
+				1.4/0.6/0.8,
+				2.1/0.6/0.5,
+				2.8/0.6/0.3
+			}
+			\draw[fill=blue!30] (\x,0) rectangle ++(\w,\h);
+			
+			% KDE curve
+			\draw[red, thick, smooth]
+			plot coordinates {
+				(-4,0.0) (-3.5,0.05) (-3.0,0.2) (-2.5,0.45)
+				(-2.0,0.7) (-1.5,0.95) (-1.0,1.15) (-0.5,1.3)
+				(0.0,1.32) (0.5,1.2) (1.0,1.0) (1.5,0.8)
+				(2.0,0.6) (2.5,0.35) (3.0,0.15) (3.5,0.05) (4.0,0.0)
+			};
+			
+			% Labels
+			\node[align=center] at (0,1.45) {\textbf{Histogram of Residuals}\\with KDE Overlay};
+			
+		\end{tikzpicture}
+		\caption{Distribution of residuals with density estimate curve.}
+		\label{fig:residual_hist_kde}
+	\end{figure}
+	
+	
+	\textit{Interpretation:} Residuals should resemble a normal distribution (bell-shaped), which supports valid confidence intervals\cite{Korstanje:2021}.
+	
+	\subsection*{3. Actual vs Fitted Comparison}
+	
+	\begin{lstlisting}[language=Python, caption=Plotting Fitted vs Actual Values]
+		plt.plot(df.index, df['passenger_count'], label='Actual')
+		plt.plot(sarima_model.fittedvalues, label='Fitted', color='red')
+		plt.legend()
+		plt.title("Actual vs Fitted Values")
+		plt.show()
+	\end{lstlisting}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[x=0.7cm, y=0.05cm, font=\small]
+			
+			% Axes
+			\draw[->] (0,0) -- (14,0) node[right] {Time (months)};
+			\draw[->] (0,0) -- (0,90) node[above] {Passengers};
+			
+			% Simulated Actual values
+			\draw[blue, thick]
+			plot[smooth] coordinates {
+				(0,30) (1,35) (2,40) (3,50) (4,55) (5,60)
+				(6,70) (7,72) (8,68) (9,65) (10,62) (11,66)
+				(12,72) (13,75)
+			};
+			
+			% Simulated Fitted values
+			\draw[red, thick, dashed]
+			plot[smooth] coordinates {
+				(0,28) (1,34) (2,41) (3,48) (4,54) (5,59)
+				(6,69) (7,71) (8,67) (9,63) (10,61) (11,65)
+				(12,71) (13,74)
+			};
+			
+			% Legend
+			\draw[blue, thick] (8.5,85) -- +(0.8,0) node[right] {Actual};
+			\draw[red, thick, dashed] (8.5,80) -- +(0.8,0) node[right] {Fitted};
+			
+			% Title
+			\node at (7, 95) {\textbf{Actual vs Fitted Passenger Counts}};
+			
+		\end{tikzpicture}
+		\caption{Comparison of actual and SARIMA-fitted passenger counts over time.}
+		\label{fig:actual_fitted}
+	\end{figure}
+	
+	\textit{Interpretation:} The red fitted line should closely follow the actual series. Large deviations may suggest poor model fit\cite{Korstanje:2021}.
+	
+	\subsection*{4. Forecasting with Confidence Intervals}
+	
+	\begin{lstlisting}[language=Python, caption=Forecast Plot with Confidence Intervals]
+		forecast = sarima_model.get_forecast(steps=12)
+		pred = forecast.predicted_mean
+		conf = forecast.conf_int()
+		
+		plt.plot(df['passenger_count'], label='Historical')
+		plt.plot(pred.index, pred, label='Forecast', color='green')
+		plt.fill_between(pred.index, conf.iloc[:, 0], conf.iloc[:, 1], 
+		color='lightgreen', alpha=0.5, label='95% Confidence Interval')
+		plt.legend()
+		plt.title("SARIMA Forecast")
+		plt.show()
+	\end{lstlisting}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[x=0.8cm, y=0.05cm, font=\small]
+			
+			% Axes
+			\draw[->] (0,0) -- (16,0) node[right] {Time};
+			\draw[->] (0,0) -- (0,100) node[above] {Passengers};
+			
+			% Historical data (blue solid)
+			\draw[thick, blue]
+			plot[smooth] coordinates {
+				(0,30) (1,35) (2,40) (3,50) (4,55) (5,60)
+				(6,65) (7,70) (8,72) (9,74) (10,76) (11,78)
+			};
+			
+			% Forecast (orange solid)
+			\draw[thick, orange]
+			plot[smooth] coordinates {
+				(12,79) (13,81) (14,83) (15,85)
+			};
+			
+			% Confidence interval (shaded area)
+			\fill[orange!30, opacity=0.5]
+			(12,75) -- (13,77) -- (14,79) -- (15,81)
+			-- (15,89) -- (14,87) -- (13,85) -- (12,83) -- cycle;
+			
+			% Confidence interval edges (optional dashed outline)
+			\draw[dashed, orange!70!black]
+			plot[smooth] coordinates {
+				(12,75) (13,77) (14,79) (15,81)
+			};
+			\draw[dashed, orange!70!black]
+			plot[smooth] coordinates {
+				(12,83) (13,85) (14,87) (15,89)
+			};
+			
+			% Labels
+			\node[align=center] at (7.5, 105) {\textbf{SARIMA Forecast with Confidence Interval}};
+			\draw[blue, thick] (10,100) -- +(0.8,0) node[right] {Historical};
+			\draw[orange, thick] (10,95) -- +(0.8,0) node[right] {Forecast};
+			\fill[orange!30] (10,90) rectangle +(0.8,0.3);
+			\node at (11.8,90.15) [right] {95\% CI};
+			
+		\end{tikzpicture}
+		\caption{Forecast with SARIMA: next 4 months with 95\% confidence intervals.}
+		\label{fig:sarima_forecast_orange}
+	\end{figure}
+	
+	
+	
+	\textit{Interpretation:} The model's forecast (green line) should align with expected trends. Confidence bands represent uncertainty: narrower is better\cite{Korstanje:2021}.
+	
+	\subsection*{5. Forecast Accuracy Metrics}
+	
+	\begin{lstlisting}[language=Python, caption=Calculating MAE and RMSE]
+		from sklearn.metrics import mean_absolute_error, mean_squared_error
+		import numpy as np
+		
+		y_true = df['passenger_count'][-12:]
+		y_pred = forecast.predicted_mean
+		
+		mae = mean_absolute_error(y_true, y_pred)
+		rmse = np.sqrt(mean_squared_error(y_true, y_pred))
+		
+		print(f"MAE: {mae:.2f}")
+		print(f"RMSE: {rmse:.2f}")
+	\end{lstlisting}
+	
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[node distance=1.4cm, font=\small, >=latex]
+		
+		% Nodes
+		\node[draw, fill=blue!10, rounded corners, minimum width=5cm, minimum height=1cm] (true) 
+		{Actual Values: $y_{\text{true}}$};
+		
+		\node[draw, fill=orange!20, rounded corners, minimum width=5cm, minimum height=1cm, below=of true] (pred) 
+		{Predicted Values: $y_{\text{pred}}$};
+		
+		\node[draw, fill=gray!10, rounded corners, minimum width=5cm, minimum height=1cm, below=of pred] (diff) 
+		{Error Vector: $e = y_{\text{true}} - y_{\text{pred}}$};
+		
+		\node[draw, fill=green!15, rounded corners, minimum width=5cm, minimum height=1cm, below=of diff] (mae) 
+		{MAE: $\frac{1}{n} \sum |e_i|$};
+		
+		\node[draw, fill=cyan!15, rounded corners, minimum width=5cm, minimum height=1cm, below=of mae] (rmse) 
+		{RMSE: $\sqrt{ \frac{1}{n} \sum e_i^2 }$};
+		
+		% Arrows
+		\draw[->] (true) -- (pred);
+		\draw[->] (pred) -- (diff);
+		\draw[->] (diff) -- (mae);
+		\draw[->] (mae) -- (rmse);
+		
+	\end{tikzpicture}
+	\caption{Flowchart for computing MAE and RMSE from SARIMA forecast residuals.}
+	\label{fig:tikz_mae_rmse}
+\end{figure}
+
+	
+	
+	\textit{Interpretation:} Lower values of MAE and RMSE indicate better forecast accuracy.
+	
+	\subsection*{6. Interpretation Summary Table}
+	
+	\begin{table}[h!]
+		\centering
+		\caption{Interpretation Criteria Summary}
+		\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{2.5cm}|X|}
+			\hline
+			\textbf{Check} & \textbf{Interpretation Goal} \\
+			\hline
+			Residual Plot & Should hover randomly around 0 with no visible patterns \\
+			\hline
+			ACF of Residuals & Most values within confidence bands; shows no autocorrelation \\
+			\hline
+			Histogram & Should resemble a normal distribution (bell curve) \\
+			\hline
+			Ljung-Box Test & High p-values indicate uncorrelated residuals (random noise) \\
+			\hline
+			Fitted vs Actual & Fitted values should closely match actuals \\
+			\hline
+			Forecast Interval & Should be reasonable and reflect uncertainty \\
+			\hline
+			MAE / RMSE & Quantify predictive accuracy; smaller is better \\
+			\hline
+		\end{tabularx}
+	\end{table}
+	
+	\section*{5. Output Phase: Forecasting Results}
+	
+	The output phase involves using the trained SARIMA model to generate future predictions and analyze the results using both visual and quantitative methods\cite{Korstanje:2021}.
+	
+	\subsection*{1. Forecast Generation}
+	
+	Once the SARIMA model is trained and validated, it can be used to predict future values\cite{Korstanje:2021}.
+	
+	\begin{lstlisting}[language=Python, caption=Generating 12-step Forecast]
+		forecast = sarima_model.get_forecast(steps=12)
+		pred_mean = forecast.predicted_mean
+		conf_int = forecast.conf_int()
+	\end{lstlisting}
+	
+	\textbf{Explanation:}
+	\begin{itemize}
+		\item \texttt{predicted\_mean} contains the model's point forecast values.
+		\item \texttt{conf\_int} gives the lower and upper bounds for 95\% confidence intervals.
+	\end{itemize}
+	
+	\subsection*{2. Forecast Visualization}
+	
+	\begin{lstlisting}[language=Python, caption=Forecast Plot with 95\% Confidence Interval]
+		plt.figure(figsize=(12, 6))
+		plt.plot(df.index, df['passenger_count'], label='Historical')
+		plt.plot(pred_mean.index, pred_mean, label='Forecast', color='green')
+		plt.fill_between(pred_mean.index, 
+		conf_int.iloc[:, 0], 
+		conf_int.iloc[:, 1],
+		color='lightgreen', alpha=0.5, label='95% Confidence Interval')
+		plt.legend()
+		plt.title('SARIMA Forecast of Air Passenger Volume')
+		plt.xlabel('Date')
+		plt.ylabel('Passenger Count')
+		plt.grid(True)
+		plt.show()
+	\end{lstlisting}
+	
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[x=0.4cm, y=0.05cm, thick]
+		
+		% Axes
+		\draw[->] (0,0) -- (24,0) node[right] {Months};
+		\draw[->] (0,0) -- (0,260) node[above] {Passenger Count};
+		
+		% Historical points
+		\foreach \x/\y in {
+			0/109, 1/111, 2/123, 3/128, 4/136, 5/137,
+			6/149, 7/151, 8/162, 9/165, 10/175, 11/183
+		} {
+			\filldraw[blue] (\x,\y) circle (2pt);
+		}
+		
+		% Forecast line
+		\draw[orange, thick]
+		(12,200) -- (13,205) -- (14,209) -- (15,214) -- (16,218) -- (17,223) --
+		(18,227) -- (19,232) -- (20,236) -- (21,241) -- (22,245) -- (23,250);
+		
+		% Confidence interval band
+		\fill[orange!30, opacity=0.5]
+		(12,190) -- (13,195) -- (14,199) -- (15,204) -- (16,208) -- (17,213) --
+		(18,217) -- (19,222) -- (20,226) -- (21,231) -- (22,235) -- (23,240) --
+		(23,260) -- (22,255) -- (21,251) -- (20,246) -- (19,242) -- (18,237) --
+		(17,233) -- (16,228) -- (15,224) -- (14,219) -- (13,215) -- (12,210) -- cycle;
+		
+		% Labels
+		\node[orange!80!black] at (18,260) {\textbf{Forecast}};
+		\draw[->, orange!80!black] (18,255) -- (18,230);
+		
+		\node[blue!80!black] at (5,240) {\textbf{Historical}};
+		\draw[->, blue!80!black] (5,235) -- (5,137);
+		
+		% Legend (optional)
+		\draw[blue, thick] (1,10) -- (2,10); \node[right] at (2.2,10) {Historical};
+		\draw[orange, thick] (6,10) -- (7,10); \node[right] at (7.2,10) {Forecast};
+		\fill[orange!30] (11,9.5) rectangle (12,10.5); \node[right] at (12.2,10) {95\% CI};
+		
+	\end{tikzpicture}
+	\caption{SARIMA Forecast}
+	\label{fig:sarima_forecast_Visuals}
+\end{figure}
+
+
+	
+	\textbf{Interpretation:}
+	\begin{itemize}
+		\item The \textit{green line} represents forecasted passenger volumes.
+		\item The \textit{shaded region} denotes the 95\% confidence interval.
+		\item Confidence intervals express the model’s uncertainty about the forecast\cite{Korstanje:2021}.
+	\end{itemize}
+	
+	\subsection*{3. Forecast Accuracy Evaluation}
+	
+	If actual data for the forecasted period is available, error metrics can be computed.
+	
+	\begin{lstlisting}[language=Python, caption=Evaluating Forecast Accuracy with MAE and RMSE]
+		from sklearn.metrics import mean_squared_error, mean_absolute_error
+		import numpy as np
+		
+		y_true = df['passenger_count'][-12:]
+		y_pred = pred_mean
+		
+		mae = mean_absolute_error(y_true, y_pred)
+		rmse = np.sqrt(mean_squared_error(y_true, y_pred))
+		
+		print(f"MAE: {mae:.2f}")
+		print(f"RMSE: {rmse:.2f}")
+	\end{lstlisting}
+	
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[>=latex, thick, font=\small]
+		
+		% Nodes
+		\node[draw, fill=blue!10, rounded corners, minimum width=3.2cm, minimum height=1cm] (true) at (0,0) {Actual Values ($y_{true}$)};
+		\node[draw, fill=orange!20, rounded corners, minimum width=3.2cm, minimum height=1cm] (pred) at (5,0) {Predicted Values ($y_{pred}$)};
+		\node[draw, fill=gray!15, rounded corners, minimum width=3.5cm, minimum height=1cm] (err) at (2.5,-2) {Errors $e = y_{true} - y_{pred}$};
+		\node[draw, fill=green!20, rounded corners, minimum width=3.5cm, minimum height=1cm] (mae) at (0,-4) {MAE: $\frac{1}{n} \sum |e_i|$};
+		\node[draw, fill=cyan!20, rounded corners, minimum width=3.5cm, minimum height=1cm] (rmse) at (5,-4) {RMSE: $\sqrt{\frac{1}{n} \sum e_i^2}$};
+		
+		% Arrows
+		\draw[->] (true) -- (err);
+		\draw[->] (pred) -- (err);
+		\draw[->] (err) -- (mae);
+		\draw[->] (err) -- (rmse);
+		
+	\end{tikzpicture}
+	\caption{Diagram showing how residuals are used to compute MAE and RMSE from SARIMA forecast.}
+	\label{fig:mae-rmse-tikz}
+\end{figure}
+
+	
+	
+	\textbf{Interpretation:}
+	\begin{itemize}
+		\item \textbf{MAE} (Mean Absolute Error) measures the average magnitude of error\cite{Korstanje:2021}.
+		\item \textbf{RMSE} (Root Mean Squared Error) penalizes larger errors more.
+		\item Lower values for both metrics indicate a more accurate forecast\cite{Korstanje:2021}.
+	\end{itemize}
+	
+	\subsection*{4. Sample Forecast Table}
+	
+	\begin{table}[H]
+		\centering
+		\caption{Example Forecast Output (12-month horizon)}
+		\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{2.5cm}|X|X|X|}
+			\hline
+			\textbf{Month} & \textbf{Forecasted Passengers} & \textbf{Lower Bound} & \textbf{Upper Bound} \\
+			\hline
+			2025-01 & 142,500 & 137,200 & 147,900 \\
+			\hline
+			2025-02 & 135,700 & 130,000 & 141,400 \\
+			\hline
+			2025-03 & 147,800 & 142,000 & 153,700 \\
+			\hline
+			2025-04 & 158,900 & 152,400 & 165,400 \\
+			\hline
+			2025-05 & 169,000 & 161,800 & 176,200 \\
+			\hline
+			2025-06 & 175,300 & 167,200 & 183,400 \\
+			\hline
+			2025-07 & 180,100 & 171,300 & 188,900 \\
+			\hline
+			2025-08 & 182,400 & 172,900 & 191,900 \\
+			\hline
+			2025-09 & 171,500 & 162,400 & 180,600 \\
+			\hline
+			2025-10 & 160,200 & 151,100 & 169,300 \\
+			\hline
+			2025-11 & 150,600 & 141,600 & 159,600 \\
+			\hline
+			2025-12 & 165,400 & 155,500 & 175,300 \\
+			\hline
+		\end{tabularx}
+	\end{table}
+	
+	\textit{Note:} These values are illustrative; actual values depend on your trained SARIMA model\cite{Korstanje:2021}.
+	
+	\subsection*{5. Conclusion}
+	
+	The SARIMA model successfully forecasts future passenger volumes and provides confidence intervals that quantify uncertainty\cite{Korstanje:2021}. The combination of visual forecasts, statistical metrics, and tabular output allows for comprehensive evaluation and informed decision-making\cite{Korstanje:2021}.
+	
+	

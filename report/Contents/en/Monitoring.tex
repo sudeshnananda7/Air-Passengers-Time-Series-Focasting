@@ -1,0 +1,899 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Lavanya $
+% $Datum: 2025-04-07 06:28:07Z $
+% $Pfad: D:/Github SS Main/BA25-06-Time-Series/report/Contents/en/IntroductionTimeSeries.tex $
+% $Version: 1 $
+% Reviewed by Sudeshna and Subash
+% !TeX encoding = utf8
+% !TeX root = Rename
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\chapter{Monitoring}\label{Monitoring}
+\section{Idea}
+Develop a robust pipeline to:
+\begin{itemize}
+	\item Forecast Russian air passenger traffic using SARIMA\cite{Tableau:2025}
+	\item Detect and report data anomalies
+	\item Visualize trends to guide operational decisions\cite{Tableau:2025}
+\end{itemize}
+
+\section{Plan/Description}
+The notebook includes:
+\begin{enumerate}
+	\item \textbf{Data Cleaning:} Remove nulls and duplicates
+	
+	\item \textbf{Validation:} Ensure monthly sums match yearly totals
+	\item \textbf{Outlier Detection:} Use Z-scores for anomalies
+	\item \textbf{EDA:} Visualize patterns via plots and heatmaps
+	\item \textbf{Forecasting:} Fit SARIMA model using \texttt{statsmodels}
+\end{enumerate}
+
+\subsection{Data Cleaning}
+
+Data cleaning, also referred to as data cleansing or scrubbing, is the process of identifying and correcting (or removing) corrupt, inaccurate, or irrelevant records from a dataset. This step is crucial to ensure that the data used for analysis is reliable and consistent, which supports effective decision-making \cite{Tableau:2025}.
+
+\subsubsection{Definition and Importance}
+
+Data cleaning involves handling incorrect, corrupted, improperly formatted, duplicate, or incomplete data entries. Such errors often arise when data is aggregated from various sources. Without thorough cleaning, any subsequent analysis or model output may be misleading, even if it appears accurate \cite{Tableau:2025}.
+
+\subsubsection{Data Cleaning vs. Data Transformation}
+
+It is important to differentiate data cleaning from data transformation. While cleaning focuses on removing inaccuracies and irrelevant entries, transformation involves converting data formats or structures to suit analytical needs. Both are essential but serve different roles in the data preparation pipeline \cite{Tableau:2025}.
+
+\subsubsection{Steps in the Data Cleaning Process}
+
+The standard steps in a data cleaning process include:
+
+\begin{itemize}
+	\item \textbf{Removing Duplicate or Irrelevant Observations:} These often occur during data collection or integration from multiple sources\cite{Tableau:2025}.
+	\item \textbf{Fixing Structural Errors:} Correcting inconsistent formatting, typos, or labeling mistakes\cite{Tableau:2025}.
+	\item \textbf{Filtering Outliers:} Identifying unusual values and deciding whether they should be retained or excluded\cite{Tableau:2025}.
+	\item \textbf{Handling Missing Data:} Addressing gaps by imputing, deleting, or acknowledging the absence depending on context.
+	\item \textbf{Validating Results:} Conducting quality assurance checks to confirm data readiness\cite{Tableau:2025}.
+\end{itemize}
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[node distance=1.3cm, >=latex, thick, font=\small]
+		
+		% Main title
+		\node[draw, fill=orange!20, rounded corners, minimum width=6cm, minimum height=1cm] (title) 
+		{\textbf{Key Data Cleaning Steps}};
+		
+		% Steps
+		\node[draw, fill=blue!10, rounded corners, text width=6cm, align=left] (step1) 
+		[below of=title] {\textbf{1. Remove Duplicates/Irrelevant}\\Often from merging or logging errors};
+		
+		\node[draw, fill=blue!10, rounded corners, text width=6cm, align=left] (step2) 
+		[below of=step1] {\textbf{2. Fix Structural Errors}\\Typos, inconsistent labels or units};
+		
+		\node[draw, fill=blue!10, rounded corners, text width=6cm, align=left] (step3) 
+		[below of=step2] {\textbf{3. Filter Outliers}\\Check abnormal values or spikes};
+		
+		\node[draw, fill=blue!10, rounded corners, text width=6cm, align=left] (step4) 
+		[below of=step3] {\textbf{4. Handle Missing Data}\\Impute, drop, or mark gaps};
+		
+		\node[draw, fill=blue!10, rounded corners, text width=6cm, align=left] (step5) 
+		[below of=step4] {\textbf{5. Validate Results}\\Ensure quality before analysis};
+		
+		% Arrows
+		\draw[->] (title) -- (step1);
+		\draw[->] (step1) -- (step2);
+		\draw[->] (step2) -- (step3);
+		\draw[->] (step3) -- (step4);
+		\draw[->] (step4) -- (step5);
+		
+	\end{tikzpicture}
+	\caption{Essential Steps in the Data Cleaning Process}
+	\label{fig:data_cleaning_flow}
+\end{figure}
+
+
+\subsubsection{Benefits of Clean Data}
+
+Clean data enables:
+
+\begin{itemize}
+	\item Improved decision-making through accurate insights.
+	\item Increased efficiency by minimizing data correction during analysis.
+	\item Enhanced accuracy of algorithms and models.
+	\item Compliance with data governance standards.
+\end{itemize}
+
+\subsubsection{Tools for Data Cleaning}
+
+Tools such as Tableau Prep offer intuitive interfaces for shaping and cleaning data. These tools simplify the data preparation process and support scalable, efficient workflows \cite{Tableau:2025}.
+
+In summary, data cleaning is a foundational step in data analytics, enhancing the quality, usability, and trustworthiness of any analysis.
+
+\subsection{Data Validation}
+
+Data validation refers to the process of ensuring the accuracy and quality of data by implementing checks that maintain the logical consistency of input and stored data. In automated systems, where data is entered with minimal or no human supervision, it is crucial to ensure that incoming data meets the desired quality standards. Improperly entered data can lead to significant downstream reporting issues \cite{Cfi:2025}.
+
+\subsubsection{Types of Data Validation}
+
+Several types of data validation checks are commonly used to verify the correctness of data before it is stored in a database:
+
+\begin{itemize}
+	\item \textbf{Data Type Check:} Confirms that the data entered has the correct data type. For example, a field might only accept numeric data; any data containing letters or special symbols should be rejected\cite{Cfi:2025}.
+	\item \textbf{Code Check:} Ensures that a field is selected from a valid list of values or follows certain formatting rules. For instance, verifying that a postal code matches a list of valid codes\cite{Cfi:2025}.
+	\item \textbf{Range Check:} Verifies whether input data falls within a predefined range. For example, latitude values should be between -90 and 90.
+	\item \textbf{Format Check:} Ensures that data follows a predefined format, such as dates stored in the “YYYY-MM-DD” format.
+	\item \textbf{Consistency Check:} Confirms that data has been entered in a logically consistent way, such as ensuring that a delivery date is after the shipping date\cite{Cfi:2025}.
+	\item \textbf{Uniqueness Check:} Ensures that data meant to be unique, like IDs or email addresses, are not duplicated in the database\cite{Cfi:2025}.
+\end{itemize}
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[node distance=1.3cm, >=latex, thick, font=\small]
+		
+		% Title Box
+		\node[draw, fill=orange!20, rounded corners, minimum width=6.5cm, minimum height=1cm] (title) 
+		{\textbf{Common Data Validation Checks}};
+		
+		% Boxes below
+		\node[draw, fill=blue!10, rounded corners, text width=6.5cm, align=left] (typecheck) 
+		[below of=title] {\textbf{Data Type Check:} Ensure input matches the expected type (e.g., numeric only).};
+		
+		\node[draw, fill=blue!10, rounded corners, text width=6.5cm, align=left] (codecheck) 
+		[below of=typecheck] {\textbf{Code Check:} Validate entries against predefined values (e.g., postal codes).};
+		
+		\node[draw, fill=blue!10, rounded corners, text width=6.5cm, align=left] (rangecheck) 
+		[below of=codecheck] {\textbf{Range Check:} Verify that values fall within acceptable bounds (e.g., age, latitude).};
+		
+		\node[draw, fill=blue!10, rounded corners, text width=6.5cm, align=left] (formatcheck) 
+		[below of=rangecheck] {\textbf{Format Check:} Enforce correct input structure (e.g., date as YYYY-MM-DD).};
+		
+		\node[draw, fill=blue!10, rounded corners, text width=6.5cm, align=left] (consistency) 
+		[below of=formatcheck] {\textbf{Consistency Check:} Logical coherence (e.g., start date before end date).};
+		
+		\node[draw, fill=blue!10, rounded corners, text width=6.5cm, align=left] (uniqueness) 
+		[below of=consistency] {\textbf{Uniqueness Check:} Prevent duplicate values for unique identifiers.};
+		
+		% Arrows
+		\draw[->] (title) -- (typecheck);
+		\draw[->] (typecheck) -- (codecheck);
+		\draw[->] (codecheck) -- (rangecheck);
+		\draw[->] (rangecheck) -- (formatcheck);
+		\draw[->] (formatcheck) -- (consistency);
+		\draw[->] (consistency) -- (uniqueness);
+		
+	\end{tikzpicture}
+	\caption{Types of Validation Checks in Data Quality Assurance}
+	\label{fig:data_validation_checks}
+\end{figure}
+
+
+\subsubsection{Practical Example}
+
+Consider a retailer that collects data on its stores but fails to implement a proper check on the postal code\cite{Cfi:2025}. This oversight can make it difficult to leverage the data for business intelligence purposes. For instance, mapping software may struggle to define the store's location without a valid postal code. Implementing a code check, such as a dropdown menu or an auto-complete form that allows the user to choose the postal code from a list of valid codes, can prevent such issues \cite{Cfi:2025}.
+
+\subsubsection{Data Validation in Excel}
+
+Excel provides built-in tools for data validation, allowing users to define rules for data entry\cite{Cfi:2025}. For example, to ensure that a "Gross Margin" input stays within the range of 0 to 0.9, one can set a data validation rule that restricts inputs to this range. If a user attempts to enter a value outside this range, Excel can display a warning message. Additionally, Excel's "Circle Invalid Data" feature can highlight cells that contain data violating the validation rules \cite{Cfi:2025}.
+
+\subsection{Outlier Detection}
+
+Outlier detection is the process of identifying data points that significantly deviate from the majority of a dataset. These anomalies, known as outliers, can result from measurement errors, natural variability, or rare events. If not properly addressed, outliers can distort statistical analyses and predictive models, leading to misleading conclusions \cite{Geeksforgeeks:2024}.
+
+\subsubsection{Types of Outliers}
+
+Outliers can be categorized based on their characteristics:
+
+\begin{itemize}
+	\item \textbf{Univariate Outliers}: Occur in a single variable or feature.
+	\item \textbf{Multivariate Outliers}: Arise when considering multiple variables simultaneously.
+	\item \textbf{Global Outliers}: Significantly differ from the rest of the dataset.
+	\item \textbf{Contextual Outliers}: Are considered outliers only within a specific context.
+	\item \textbf{Collective Outliers}: A group of data points that deviate significantly when viewed together.
+\end{itemize}
+
+\subsubsection{Importance of Outlier Detection}
+
+Detecting outliers is essential for:
+
+\begin{itemize}
+	\item \textbf{Improving Accuracy}: Enhances model performance by addressing anomalies.
+	\item \textbf{Fraud Detection}: Unusual patterns often indicate fraudulent behavior.
+	\item \textbf{Data Quality}: Helps maintain high-quality datasets.
+\end{itemize}
+
+\subsubsection{Techniques for Outlier Detection}
+
+Common techniques include:
+
+\begin{itemize}
+	\item \textbf{Standard Deviation Method}
+	\item \textbf{Interquartile Range (IQR) Method}
+	\item \textbf{Z-Score Method}
+	\item \textbf{Clustering Methods}
+	\item \textbf{Isolation Forest}
+\end{itemize}
+
+\subsubsection{Challenges in Outlier Detection}
+
+Key challenges are:
+
+\begin{itemize}
+	\item \textbf{High Dimensionality}
+	\item \textbf{Dynamic Data}
+	\item \textbf{Lack of Labeled Data}
+\end{itemize}
+
+\subsubsection{Applications of Outlier Detection}
+
+It is widely used in:
+
+\begin{itemize}
+	\item \textbf{Finance}: Fraud detection and anomaly monitoring.
+	\item \textbf{Healthcare}: Abnormal patient behavior detection.
+	\item \textbf{Manufacturing}: Equipment monitoring.
+	\item \textbf{Cybersecurity}: Detecting network intrusions.
+\end{itemize}
+
+\subsection{Exploratory Data Analysis}
+
+Exploratory Data Analysis (EDA) is a fundamental step in the data analysis process, focusing on summarizing the main characteristics of a dataset through visual and quantitative methods. It aids in understanding data distributions, detecting anomalies, uncovering patterns, and informing subsequent modeling decisions \cite{Geeksforgeeks_eda:2025}.
+
+\subsubsection{Importance of EDA}
+
+EDA serves several critical purposes:
+
+\begin{itemize}
+	\item \textbf{Understanding Data Structure}: It reveals the number of features, data types, and distribution patterns within the dataset\cite{Geeksforgeeks_eda:2025}.
+	\item \textbf{Identifying Patterns and Relationships}: EDA helps uncover hidden patterns and relationships between variables, which are essential for model building.
+	\item \textbf{Detecting Anomalies}: It allows for the identification of errors or outliers that could adversely affect analysis results.
+	\item \textbf{Feature Selection and Preparation}: Insights from EDA guide the selection of significant features and inform data preparation strategies for improved model performance.
+	\item \textbf{Model Selection Guidance}: By comprehending the data, EDA assists in choosing appropriate modeling techniques and adjusting them for optimal results \cite{Geeksforgeeks_eda:2025}.
+\end{itemize}
+
+\subsection{Forecasting}
+
+Forecasting is a method of predicting future events or conditions by analyzing patterns and uncovering trends in previous and current data. It employs mathematical approaches and applies statistical models to generate predictions\cite{Ibm:2024}. Business forecasting aims to estimate customer demand for products or services, project sales, or estimate growth and expansion. It can facilitate the allocation of budgets, capital, human resources, and more. In short, business forecasting helps inform the decision-making process \cite{Ibm:2024}.
+
+Forecasting is often associated with big data analytics and predictive analytics. Today, many forecasting techniques draw on artificial intelligence (AI) and machine learning methods to more quickly and accurately build forecasts. According to research by management consulting firm McKinsey, AI-powered tools can reduce forecasting errors by up to 50\%, resulting in a drop in inventory shortages and lost sales by up to 65\% \cite{Ibm:2024}.
+
+Forecasts are predictions, which means they often won’t be 100\% accurate. The time horizon for a forecast matters—near-term predictions might be more precise compared to long-range ones. It might also help to aggregate data or combine techniques for greater accuracy, and think of forecasting as a guide and not the ultimate determinant for decisions \cite{Ibm:2024}.
+
+The forecasting process might look different for each organization, but it generally involves these steps:
+
+\begin{enumerate}
+	\item \textbf{Define what to predict}: Companies identify a specific business case or metric they want to predict and factor in any relevant assumptions and applicable variables\cite{Ibm:2024}.
+	\item \textbf{Gather data}: This step includes collecting the necessary data. If historical data already exists, it’s then a matter of determining the most appropriate datasets.
+	\item \textbf{Select a forecasting method}: Choose a forecasting technique that best suits not only the business case or metric but also the associated variables, assumptions, and datasets\cite{Ibm:2024}.
+	\item \textbf{Generate a forecast}: Data is analyzed by using the chosen method, and a forecast is built from this analysis.
+	\item \textbf{Verify the forecast}: Check the predictions and see whether any optimizations can be made to create a more accurate forecast.
+	\item \textbf{Present the forecast}: Data visualization can be used to represent the forecast in a more visual format that stakeholders can better understand and employ in the decision-making process\cite{Ibm:2024}.
+\end{enumerate}
+
+Forecasting can be done in various ways, but each approach is typically categorized into one of two primary techniques: qualitative forecasting and quantitative forecasting\cite{Ibm:2024}.
+
+
+\section{Getting New Data}
+\begin{itemize}
+	\item \textbf{Manual:} Download CSV file
+	\item \textbf{Automated:}
+	\begin{itemize}
+		\item Scrape website or use an API
+		\item Schedule updates with cron jobs or Airflow
+	\end{itemize}
+\end{itemize}
+
+\subsection{Reading CSV Data in Python}
+
+Reading data from CSV files is a foundational step in data science workflows. Python offers multiple ways to handle CSV files effectively \cite{Harika:2021}.
+
+\subsubsection{Using the \texttt{csv} Module}
+
+Python's built-in \texttt{csv} module allows basic CSV file reading:
+
+\begin{lstlisting}[language=Python, caption={Reading a CSV file using Python's csv module}, label={lst:csv-read}]
+## @file read_csv.py
+## @brief Reads a CSV file and prints each row
+##
+## @details
+## Opens the file 'data.csv' in read mode, reads it line by line using the csv.reader,
+## and prints each row to the console.
+##
+
+import csv
+
+with open('data.csv', 'r') as csvfile:
+csv_reader = csv.reader(csvfile)
+for row in csv_reader:
+print(row)
+
+\end{lstlisting}
+
+
+This approach reads each line as a list of strings, making it easy to iterate over the data \cite{Harika:2021}.
+
+\subsubsection{Using the \texttt{with} Statement}
+
+Employing the \texttt{with} statement ensures that files are closed automatically after processing:
+
+\begin{lstlisting}[language=Python, caption={Using the with statement}, label={lst:with-statement}]
+## @file read_csv_lines.py
+## @brief Reads a CSV file line by line and splits each line by commas
+##
+## @details
+## Opens the file 'data.csv', reads all lines, and for each line,
+## strips whitespace and splits the line into a list by commas,
+## then prints the list.
+##
+
+with open('data.csv', 'r') as file:
+data = file.readlines()
+
+for line in data:
+print(line.strip().split(','))
+
+	
+\end{lstlisting}
+
+This method is efficient for small files, though it loads the entire file into memory \cite{Harika:2021}.
+
+\subsubsection{Using \texttt{csv.DictReader}}
+
+The \texttt{csv.DictReader} class maps the data into dictionaries using the first row as keys:
+
+\begin{lstlisting}[language=Python, caption={Reading a CSV file using \texttt{DictReader}}, label={lst:dictreader}]
+## @file read_csv_dict.py
+## @brief Reads a CSV file using csv.DictReader and prints each row as a dictionary
+##
+## @details
+## Opens 'data.csv', uses DictReader to parse each row into a dictionary
+## where keys are the column headers and prints each dictionary row.
+##
+
+import csv
+
+with open('data.csv', 'r') as csvfile:
+dict_reader = csv.DictReader(csvfile)
+for row in dict_reader:
+print(row)
+
+\end{lstlisting}
+
+
+This method is helpful when accessing fields by column names \cite{Harika:2021}.
+
+\subsubsection{Using Pandas}
+
+The \texttt{pandas} library offers powerful data manipulation capabilities. Reading CSVs with pandas is straightforward:
+
+\begin{lstlisting}[language=Python, caption={Reading a CSV file using pandas and displaying the first rows}, label={lst:pandas-read}]
+## @file read_csv_pandas.py
+## @brief Load CSV file using pandas and display first few rows
+##
+## @details
+## Reads 'data.csv' into a DataFrame and prints the first 5 rows using df.head()
+##
+
+import pandas as pd
+
+df = pd.read_csv('data.csv')
+print(df.head())
+
+\end{lstlisting}
+
+
+This is the preferred method for data analysis due to its efficiency and rich feature set \cite{Harika:2021}.
+\subsection{Scrape a Website or Use an API?}
+
+When determining whether to use web scraping or an API for data collection, the choice should depend on your project’s technical needs, legal context, and resource availability \cite{Zenrows:2023}.
+
+\subsubsection{Advantages of Using APIs}
+
+APIs offer structured and standardized access to data. Key benefits include:
+
+\begin{itemize}
+	\item \textbf{Structured Data:} APIs return data in easily parsable formats such as JSON or XML, which simplifies integration and analysis.
+	\item \textbf{Speed and Efficiency:} APIs provide direct access to backend data, making them faster than parsing full HTML pages.
+	\item \textbf{Stability:} API endpoints are typically stable and versioned, minimizing maintenance due to frontend changes.
+	\item \textbf{Legal Clarity:} API use is often governed by clear terms of service, providing more certainty than web scraping in legal terms.
+\end{itemize}
+
+\subsubsection{Advantages of Web Scraping}
+
+Web scraping is valuable when APIs are insufficient or unavailable. Its advantages include:
+
+\begin{itemize}
+	\item \textbf{Access to Non-API Data:} Many websites do not expose all data through APIs; scraping can fill those gaps.
+	\item \textbf{Cost Effectiveness:} Some APIs come with usage restrictions or fees; scraping may reduce direct costs, though it may increase infrastructure overhead.
+	\item \textbf{Custom Data Collection:} Scraping allows fine-grained control over what data is collected and how it's extracted.
+\end{itemize}
+
+\subsubsection{Hybrid Approach}
+
+In practice, combining both methods may offer the best results. For instance, APIs can be used for readily available data, while scraping can supplement it with information that the API does not expose \cite{Zenrows:2023}.
+
+\subsubsection{Conclusion}
+
+Choosing between scraping and using an API depends on access, legality, data completeness, and resource constraints. Evaluate each method’s pros and cons in the context of your specific use case \cite{Zenrows:2023}.
+
+\subsection{Scheduling Updates with Cron Jobs or Airflow}
+
+When it comes to automating and scheduling tasks, two popular tools are \textbf{cron} and \textbf{Apache Airflow}, each catering to different complexity levels and operational requirements \cite{Zenrows:2023}.
+
+\subsubsection{Cron Jobs}
+
+\texttt{cron} is a built-in job scheduler in Unix-like systems. It allows users to run scripts or commands at fixed times, dates, or intervals.
+
+\textbf{Advantages:}
+\begin{itemize}
+	\item \textbf{Simplicity:} Easy to configure for routine tasks.
+	\item \textbf{Lightweight:} Minimal system resources required.
+\end{itemize}
+
+\textbf{Limitations:}
+\begin{itemize}
+	\item \textbf{No Dependency Management:} Tasks run in isolation, making it unsuitable for workflows with interdependencies.
+	\item \textbf{Minimal Monitoring:} Basic logging capabilities, often relying on manual log reviews.
+	\item \textbf{Scalability Issues:} Difficult to manage and debug when scheduling numerous tasks.
+\end{itemize}
+
+\subsubsection{Apache Airflow}
+
+Apache Airflow is an open-source platform to programmatically author, schedule, and monitor workflows using Directed Acyclic Graphs (DAGs).
+
+\textbf{Advantages:}
+\begin{itemize}
+	\item \textbf{Dependency Management:} Automatically handles task execution order\cite{Zenrows:2023}.
+	\item \textbf{Dynamic Pipelines:} DAGs can be generated programmatically based on logic or parameters.
+	\item \textbf{Monitoring Interface:} Rich UI for observing runs, inspecting logs, and retrying failed tasks\cite{Zenrows:2023}.
+	\item \textbf{Scalability:} Designed for distributed execution across multiple machines\cite{Zenrows:2023}.
+\end{itemize}
+
+\textbf{Considerations:}
+\begin{itemize}
+	\item \textbf{Resource Intensive:} Requires more memory and compute power than cron\cite{Zenrows:2023}.
+	\item \textbf{Setup Complexity:} Initial configuration and maintenance are more involved\cite{Zenrows:2023}.
+\end{itemize}
+
+\subsubsection{Choosing Between Them}
+
+\begin{itemize}
+	\item Use \textbf{cron} for simple, lightweight, time-based tasks that do not depend on others.
+	\item Use \textbf{Airflow} when workflows are complex, require monitoring, or involve multiple dependent steps \cite{Zenrows:2023}.
+\end{itemize}
+
+In conclusion, \texttt{cron} is best for simplicity and speed, while Apache Airflow excels in orchestrating complex, scalable workflows.
+
+
+\section{Data Updating in the ML Pipeline}
+\begin{enumerate}
+	\item Fetch new data
+	\item Clean and validate
+	\item Detect outliers
+	\item Retrain SARIMA model
+	\item Regenerate outputs and forecasts
+\end{enumerate}
+\subsection{Data Updating and Forecasting Pipeline}
+
+\subsubsection{1. Fetch New Data}
+
+\textbf{Objective:} Retrieve the most recent records from your data source\cite{Zenrows:2023}.
+
+\textbf{Tasks:}
+\begin{itemize}
+	\item Connect to the data source (e.g., database, API, CSV file)\cite{Zenrows:2023}.
+	\item Query only the new data using timestamps or unique IDs.
+	\item Ensure continuity of the time series (no missing timestamps)\cite{Zenrows:2023}.
+\end{itemize}
+
+\textbf{SQL Example:}
+\begin{verbatim}
+	SELECT * FROM sales_data
+	WHERE date > (SELECT MAX(date) FROM existing_data);
+\end{verbatim}
+
+\subsubsection{2. Clean and Validate}
+
+\textbf{Objective:} Ensure new data is clean, consistent, and suitable for modeling.
+
+\textbf{Tasks:}
+\begin{itemize}
+	\item Convert data types (e.g., ensure timestamps are datetime objects).
+	\item Sort data and remove duplicates.
+	\item Handle missing values via forward fill, interpolation, or deletion.
+\end{itemize}
+
+\textbf{Python Example:}
+\begin{lstlisting}[language=Python, caption={Cleaning and preparing datetime-indexed data}, label={lst:clean-datetime}]
+	## @file preprocess_dataframe.py
+	## @brief Preprocess DataFrame by parsing dates, sorting, removing duplicates, and forward filling missing values
+	##
+	## @details
+	## - Converts the 'date' column to datetime format.
+	## - Sorts the DataFrame by the 'date' column.
+	## - Removes duplicate rows.
+	## - Applies forward fill to handle missing values.
+	
+	df['date'] = pd.to_datetime(df['date'])
+	df = df.sort_values('date').drop_duplicates()
+	df = df.fillna(method='ffill')
+	
+\end{lstlisting}
+
+
+\subsubsection{3. Detect Outliers}
+
+\textbf{Objective:} Identify and handle anomalous values in the time series.
+
+\textbf{Methods:}
+\begin{itemize}
+	\item Z-score or IQR-based filtering.
+	\item Rolling window comparison to moving averages.
+	\item Business rule-based thresholds.
+\end{itemize}
+
+\textbf{Python Example:}
+\begin{lstlisting}[language=Python, caption={Removing outliers using Z-score filtering}, label={lst:zscore-filter}]
+## @file outlier_removal.py
+## @brief Remove outliers from DataFrame based on Z-score threshold
+##
+## @details
+## - Calculates the Z-score for the 'value' column.
+## - Filters the DataFrame to keep rows where absolute Z-score is less than 3 (within 3 standard deviations).
+
+from scipy import stats
+
+df['z_score'] = stats.zscore(df['value'])
+df = df[df['z_score'].abs() < 3]
+
+\end{lstlisting}
+
+
+\textbf{Or, to impute:}
+\begin{lstlisting}[language=Python, caption={Imputing outliers using interpolation}, label={lst:zscore-impute}]
+## @file outlier_imputation.py
+## @brief Replace outliers with NaN and interpolate missing values in DataFrame
+##
+## @details
+## - Marks values with absolute Z-score >= 3 as NaN (outliers).
+## - Performs linear interpolation to fill the missing values in the 'value' column.
+
+import numpy as np
+
+df.loc[df['z_score'].abs() >= 3, 'value'] = np.nan
+df['value'] = df['value'].interpolate()
+
+\end{lstlisting}
+
+
+\subsubsection{4. Retrain SARIMA Model}
+
+\textbf{Objective:} Fit a new SARIMA model using the updated dataset.
+
+\textbf{Steps:}
+\begin{itemize}
+	\item Merge new data with the existing dataset.
+	\item Check for stationarity and apply differencing if needed.
+	\item Select or re-tune SARIMA parameters.
+	\item Fit the SARIMA model.
+\end{itemize}
+
+\textbf{Python Example:}
+\begin{lstlisting}[language=Python, caption={Fitting a SARIMAX model to time series data}, label={lst:sarimax-model}]
+## @file sarimax_model.py
+## @brief Fit SARIMAX model to the cleaned time series data
+##
+## @details
+## - Fits a Seasonal ARIMA model on the 'value' column of DataFrame `df`.
+## - Uses order (1,1,1) and seasonal order (1,1,1,12) for monthly seasonality.
+## - Suppresses convergence output during fitting.
+
+from statsmodels.tsa.statespace.sarimax import SARIMAX
+
+model = SARIMAX(df['value'], order=(1,1,1), seasonal_order=(1,1,1,12))
+results = model.fit(disp=False)
+
+\end{lstlisting}
+
+
+\subsubsection{5. Regenerate Outputs and Forecasting}
+
+\textbf{Objective:} Generate updated forecasts and save results.
+
+\textbf{Tasks:}
+\begin{itemize}
+	\item Forecast future values for a defined horizon.
+	\item Visualize predictions and confidence intervals.
+	\item Export results to file or storage.
+\end{itemize}
+
+\textbf{Python Example:}
+\begin{lstlisting}[language=Python, caption={Generating and saving 30-step SARIMAX forecast}, label={lst:forecast-save}]
+## @file sarimax_forecast.py
+## @brief Generate and save forecast from SARIMAX model
+##
+## @details
+## - Forecasts the next 30 time points using the fitted SARIMAX model.
+## - Extracts predicted mean and confidence intervals.
+## - Saves the predicted mean forecast to 'forecast.csv'.
+
+forecast = results.get_forecast(steps=30)
+predicted_mean = forecast.predicted_mean
+conf_int = forecast.conf_int()
+
+predicted_mean.to_csv('forecast.csv')
+
+\end{lstlisting}
+
+
+\textbf{Visualization:}
+\begin{lstlisting}[language=Python, caption={Visualizing forecast with confidence intervals}, label={lst:forecast-plot}]
+## @file plot_forecast.py
+## @brief Plot observed data with forecast and confidence intervals
+##
+## @details
+## - Plots original time series values.
+## - Plots forecasted values from SARIMAX model.
+## - Shades the area between confidence intervals for forecast uncertainty.
+
+import matplotlib.pyplot as plt
+
+plt.plot(df['value'], label='Observed')
+plt.plot(predicted_mean.index, predicted_mean, label='Forecast')
+plt.fill_between(conf_int.index, conf_int.iloc[:, 0], conf_int.iloc[:, 1],
+color='pink', alpha=0.3)
+plt.legend()
+plt.show()
+
+\end{lstlisting}
+
+
+\section{Checks}
+\begin{tabular}{|l|p{10cm}|}
+	\hline
+	\textbf{Check} & \textbf{Description} \\
+	\hline
+	Null values & Ensure \texttt{df.isnull().sum()} equals zero \\
+	\hline
+	Duplicates & Confirm \texttt{df.duplicated().sum()} equals zero \\
+	\hline
+	Monthly vs Yearly & Check difference: \texttt{Monthly Sum - Whole Year} \\
+	\hline
+	Outlier detection & Z-score > 3 flags anomalies \\
+	\hline
+	Date coverage & Check with \texttt{df['Year'].min()} to \texttt{df['Year'].max()} \\
+	\hline
+\end{tabular}
+
+\section{Code: Functions}
+\begin{lstlisting}[language=Python, caption=Suggested Functions, basicstyle=\ttfamily\footnotesize]
+	## @file data_processing.py
+	## @brief Functions for cleaning and validating dataset, and detecting outliers.
+	
+	import numpy as np
+	
+	def clean_data(df):
+	"""
+	@brief Remove duplicate and missing rows from DataFrame.
+	@param df Input pandas DataFrame.
+	@return Cleaned DataFrame with duplicates and NaNs removed.
+	"""
+	df = df.drop_duplicates()
+	df = df.dropna()
+	return df
+	
+	def validate_monthly_sum(df):
+	"""
+	@brief Validate if sum of monthly columns matches 'Whole year' column.
+	@param df Input pandas DataFrame with monthly data columns (assumed columns 2 to 13)
+	and a 'Whole year' column.
+	@return DataFrame rows where absolute difference between monthly sum and whole year > 1e-3.
+	"""
+	df['Monthly Sum'] = df.iloc[:, 2:14].sum(axis=1)
+	df['Year Diff'] = df['Monthly Sum'] - df['Whole year']
+	return df[np.abs(df['Year Diff']) > 1e-3]
+	
+	def detect_outliers(df):
+	"""
+	@brief Detect rows containing outliers based on z-score in monthly columns.
+	@param df Input pandas DataFrame with monthly data columns (assumed columns 2 to 13).
+	@return DataFrame rows where any monthly value has z-score > 3.
+	"""
+	from scipy.stats import zscore
+	z_scores = np.abs(zscore(df.iloc[:, 2:14]))
+	return df[(z_scores > 3).any(axis=1)]
+	
+\end{lstlisting}
+\subsection{Explanation of Suggested Functions}
+
+The following functions are used for data cleaning, validation, and outlier detection in a tabular dataset where monthly values and yearly totals are recorded.
+
+\subsubsection{Function: \texttt{clean\_data(df)}}
+
+\textbf{Purpose:} Cleans the input DataFrame by removing:
+\begin{itemize}
+	\item Duplicate rows using \texttt{drop\_duplicates()}.
+	\item Rows with missing values using \texttt{dropna()}.
+\end{itemize}
+
+\textbf{Return:} A sanitized DataFrame for downstream tasks.
+
+\subsubsection{Function: \texttt{validate\_monthly\_sum(df)}}
+
+\textbf{Purpose:} Checks whether the sum of monthly values (assumed to be in columns 3 to 14) matches the value in the \texttt{'Whole year'} column.
+
+\textbf{Process:}
+\begin{itemize}
+	\item Calculates the row-wise sum of monthly values.
+	\item Compares the sum with the \texttt{'Whole year'} column.
+	\item Flags rows where the difference exceeds a tolerance of $10^{-3}$.
+\end{itemize}
+
+\textbf{Return:} Rows with inconsistencies between monthly and yearly totals.
+
+\subsubsection{Function: \texttt{detect\_outliers(df)}}
+
+\textbf{Purpose:} Identifies rows containing outlier monthly values using Z-score analysis.
+
+\textbf{Process:}
+\begin{itemize}
+	\item Computes Z-scores for monthly columns.
+	\item Flags rows where any column has a Z-score above 3.
+\end{itemize}
+
+\textbf{Return:} DataFrame containing rows with at least one monthly outlier.
+
+\vspace{1em}
+
+\subsubsection*{Summary Table of Functions}
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}
+		\matrix[matrix of nodes,
+		nodes={
+			draw,
+			align=left,
+			font=\scriptsize,
+			text width=2.2cm,  % Reduced width
+			minimum height=0.9cm
+		},
+		column sep=0.15cm,
+		row sep=0.1cm,
+		column 1/.style={nodes={fill=blue!10}},
+		column 2/.style={nodes={fill=green!10}},
+		column 3/.style={nodes={fill=yellow!10}},
+		column 4/.style={nodes={fill=red!10}},
+		] {
+			\textbf{Function} & \textbf{Purpose} & \textbf{Key Methods} & \textbf{Output} \\
+			\texttt{clean\_data(df)} & Remove duplicates and nulls & \texttt{drop\_duplicates()}, \texttt{dropna()} & Cleaned Data \\
+			\texttt{validate\_monthly\_sum(df)} & Check monthly vs.\ yearly sum & \texttt{sum()}, compare with \texttt{'Whole year'} & Mismatch rows \\
+			\texttt{detect\_outliers(df)} & Identify monthly outliers & Z-score ($|Z| > 3$), \texttt{abs()} & Outlier rows \\
+		};
+	\end{tikzpicture}
+	\caption{Compact summary of cleaning and validation functions.}
+	\label{fig:preprocessing_table}
+\end{figure}
+
+
+
+
+\section{Code: Tests}
+\begin{lstlisting}[language=Python, caption=Test Functions, basicstyle=\ttfamily\footnotesize]
+## @file test_data_processing.py
+## @brief Unit tests for data processing functions
+
+import pandas as pd
+import numpy as np
+from your_module import clean_data, validate_monthly_sum  # Adjust import as needed
+
+def test_clean_data():
+"""
+@brief Test removal of duplicates and NaNs in clean_data function.
+"""
+raw = pd.DataFrame({"A": [1, 1, np.nan], "B": [2, 2, 2]})
+cleaned = clean_data(raw)
+assert cleaned.isnull().sum().sum() == 0, "NaNs should be removed"
+assert cleaned.duplicated().sum() == 0, "Duplicates should be removed"
+
+def test_validate_monthly_sum():
+"""
+@brief Test validation that monthly sums match yearly total in validate_monthly_sum function.
+"""
+df = pd.DataFrame({
+	'Whole year': [120],
+	'Jan': [10], 'Feb': [10], 'Mar': [10], 'Apr': [10], 'May': [10],
+	'Jun': [10], 'Jul': [10], 'Aug': [10], 'Sep': [10], 'Oct': [10],
+	'Nov': [10], 'Dec': [10]
+})
+assert validate_monthly_sum(df).empty, "Monthly sums should match Whole year"
+
+\end{lstlisting}
+
+\subsection{Explanation of Test Functions}
+
+\subsubsection*{\texttt{test\_clean\_data()}}
+
+\textbf{Purpose:}  
+Tests whether the \texttt{clean\_data()} function properly removes:
+\begin{itemize}
+	\item Duplicate rows using \texttt{drop\_duplicates()}.
+	\item Rows with missing values using \texttt{dropna()}.
+\end{itemize}
+
+\textbf{Explanation:}
+\begin{itemize}
+	\item A sample DataFrame is created with duplicates and a NaN.
+	\item After cleaning, assertions verify:
+	\begin{itemize}
+		\item No missing values: \texttt{cleaned.isnull().sum().sum() == 0}
+		\item No duplicate rows: \texttt{cleaned.duplicated().sum() == 0}
+	\end{itemize}
+\end{itemize}
+
+\subsubsection*{\texttt{test\_validate\_monthly\_sum()}}
+
+\textbf{Purpose:}  
+Verifies that \texttt{validate\_monthly\_sum()} correctly validates monthly totals against the annual sum.
+
+\textbf{Explanation:}
+\begin{itemize}
+	\item A DataFrame with 12 monthly columns set to 10 (total = 120) is created.
+	\item The \texttt{'Whole year'} column is also set to 120.
+	\item Assertion: \texttt{validate\_monthly\_sum(df).empty} confirms the function returns an empty DataFrame, indicating no error.
+\end{itemize}
+
+\vspace{1em}
+\subsubsection*{Summary of Test Cases}
+
+\begin{center}
+	\begin{tikzpicture}
+		\matrix[matrix of nodes,
+		nodes={
+			draw,
+			align=left,
+			font=\scriptsize,
+			text width=3.7cm,
+			minimum height=1cm
+		},
+		column sep=0.25cm, row sep=0.2cm,
+		column 1/.style={nodes={fill=blue!10}},
+		column 2/.style={nodes={fill=green!10}},
+		column 3/.style={nodes={fill=yellow!10}},
+		] {
+			\textbf{Test Function} & \textbf{Description} & \textbf{Expected Result} \\
+			\texttt{test\_clean\_data()} & Confirms cleaning removes missing and duplicate values. & DataFrame contains no NaNs or duplicates. \\
+			\texttt{test\_validate\_monthly\_sum()} & Ensures monthly values correctly total to the annual sum. & Function returns empty DataFrame if valid. \\
+		};
+	\end{tikzpicture}
+\end{center}
+
+
+\section{Privacy}
+\begin{itemize}
+	\item Dataset contains only aggregated and public domain data.
+	\item No personal identifiers present.
+	\item Must respect dataset license (Kaggle and Rosaviatsiya).
+\end{itemize}
+
+\section{Robustness}
+\begin{itemize}
+	\item Includes error checks for missing or duplicate data.
+	\item Retrains SARIMA model with new data as needed.
+	\item Suggests modular, version-controlled implementation.
+\end{itemize}
+
+\section{Process Summary}
+\begin{tabular}{|l|l|}
+	\hline
+	\textbf{Stage} & \textbf{Task} \\
+	\hline
+	Data Loading & Read and clean dataset \\
+	Validation & Check totals, missing values, outliers \\
+	EDA & Visualize patterns \\
+	Modeling & Fit SARIMA model \\
+	Forecasting & Predict future trends \\
+	Output & Save forecasts and charts \\
+	Update Cycle & Monthly or quarterly \\
+	\hline
+\end{tabular}

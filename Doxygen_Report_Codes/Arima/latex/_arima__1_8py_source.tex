@@ -1,0 +1,22 @@
+\doxysection{Arima\+\_\+1.\+py}
+\hypertarget{_arima__1_8py_source}{}\label{_arima__1_8py_source}\mbox{\hyperlink{_arima__1_8py}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{_arima__1_8py_source_l00001}\mbox{\hyperlink{namespace_arima__1}{00001}}\ }
+\DoxyCodeLine{\Hypertarget{_arima__1_8py_source_l00003}00003\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{_arima__1_8py_source_l00004}\mbox{\hyperlink{namespace_arima__1_ac4448be2271efebf780889c3a9811da7}{00004}}\ \ \ \ \ model\ =\ ARIMA(ts,\ order=(2,\ 1,\ 2))\ \ \ }
+\DoxyCodeLine{\Hypertarget{_arima__1_8py_source_l00005}\mbox{\hyperlink{namespace_arima__1_ad26e4e53bd815c78b744fd8680be2ac2}{00005}}\ \ \ \ \ fit\_model\ =\ model.fit()\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{_arima__1_8py_source_l00006}\mbox{\hyperlink{namespace_arima__1_a6b0cf661192f6a9b1aecbe43f9d5958e}{00006}}\ \ \ \ \ forecast\ =\ fit\_model.forecast(steps=12)\ \ }
+\DoxyCodeLine{\Hypertarget{_arima__1_8py_source_l00007}00007\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{_arima__1_8py_source_l00008}00008\ \ \ \ \ \textcolor{keyword}{import}\ matplotlib.pyplot\ \textcolor{keyword}{as}\ plt}
+\DoxyCodeLine{\Hypertarget{_arima__1_8py_source_l00009}00009\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{_arima__1_8py_source_l00010}\mbox{\hyperlink{namespace_arima__1_a3b2ed40b4adf6fea363d4821f84467f8}{00010}}\ \ \ \ \ plt.figure(figsize=(10,\ 4))}
+\DoxyCodeLine{\Hypertarget{_arima__1_8py_source_l00011}\mbox{\hyperlink{namespace_arima__1_a7e37a7f20b36ef94571096460dc07940}{00011}}\ \ \ \ \ plt.plot(ts,\ label=\textcolor{stringliteral}{'Original'})\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{_arima__1_8py_source_l00012}\mbox{\hyperlink{namespace_arima__1_a004bf7d65928dcac73f9a996ecbb3f04}{00012}}\ \ \ \ \ plt.plot(forecast,\ label=\textcolor{stringliteral}{'Forecast'},\ linestyle=\textcolor{stringliteral}{'-\/-\/'})\ \ }
+\DoxyCodeLine{\Hypertarget{_arima__1_8py_source_l00013}00013\ \ \ \ \ plt.title(\textcolor{stringliteral}{'ARIMA\ Forecast'})}
+\DoxyCodeLine{\Hypertarget{_arima__1_8py_source_l00014}00014\ \ \ \ \ plt.xlabel(\textcolor{stringliteral}{'Month'})}
+\DoxyCodeLine{\Hypertarget{_arima__1_8py_source_l00015}00015\ \ \ \ \ plt.ylabel(\textcolor{stringliteral}{'Passengers'})}
+\DoxyCodeLine{\Hypertarget{_arima__1_8py_source_l00016}00016\ \ \ \ \ plt.legend()}
+\DoxyCodeLine{\Hypertarget{_arima__1_8py_source_l00017}00017\ \ \ \ \ plt.tight\_layout()}
+\DoxyCodeLine{\Hypertarget{_arima__1_8py_source_l00018}00018\ \ \ \ \ plt.show()}
+
+\end{DoxyCode}

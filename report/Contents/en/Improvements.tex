@@ -1,0 +1,235 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Lavanya Srinivas $
+% $Datum: 2025-06-25 01:56:34Z $
+% $Pfad: GitHub/BA25-03-Time-Series/report/Contents/en/Improvements.tex $
+% $Version: 1 $
+%
+% !TeX encoding = utf8
+% !TeX root = Rename
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\chapter{Improvements}
+
+\section{Given Documentation}
+
+\subsection{Use of Best Practice Document}
+
+In the development of our project, \textit{Air Passenger Forecasting Using SARIMA}, we strictly adhered to Prof. Dr. E. Wings' Scientific Project-Best Practices framework. This involved initializing the project with a logically structured directory layout and adhering to uniform naming conventions (e.g., \texttt{data.csv}, \texttt{README.md}, \texttt{requirements.txt}) to ensure traceability and maintainability. We installed and configured essential tools such as TeXLive, TeXstudio, and SumatraPDF for LaTeX-based documentation, and Git for version control. For software documentation and code navigation, we referenced the Doxygen documentation guide by Prof. Dr. E. Wings.
+
+The project proceeded with an in-depth literature review on time series forecasting models, primarily SARIMA, guided by academic articles, technical blogs, and formal publications. We established a clear project plan that laid out milestones, deliverables, and responsibilities, ensuring adherence to deadlines and documentation standards.
+
+Our written documentation, reports, and presentations were organized with clarity, ensuring all figures and tables were properly labeled and cited. This level of rigor mirrored the high standards promoted in the Best Practices document, resulting in a coherent and well-supported academic submission.
+
+Moreover, we ensured version control and reproducibility by tracking every experiment and data transformation using Git branches and log comments. Documentation was synchronized with code updates to ensure every figure, result, and explanation could be traced back to source scripts.
+
+\subsection{Same Notation}
+
+\begin{center}
+	\begin{tabular}{|c|p{10cm}|}
+		\hline
+		\textbf{Notation} & \textbf{Meaning} \\
+		\hline
+		KDD & Knowledge Discovery in Databases \\
+		\hline
+		SARIMA & Seasonal Auto-Regressive Integrated Moving Average \\
+		\hline
+		CSV & Comma-Separated Values \\
+		\hline
+		RMSE & Root Mean Squared Error \\
+		\hline
+		GUI & Graphical User Interface \\
+		\hline
+		AIC & Akaike Information Criterion \\
+		\hline
+		BIC & Bayesian Information Criterion \\
+		\hline
+		PACF & Partial Autocorrelation Function \\
+		\hline
+	\end{tabular}
+\end{center}
+
+\subsection{Supplements}
+
+In addition to the best practices guide, we referenced the following documents by Prof. Dr. E. Wings and other reputable sources:
+
+\begin{itemize}
+	\item Doxygen usage manual by Prof. Dr. E. Wings for generating source code documentation.
+	\item Blogs and installation guides for setting up Python, Streamlit, and LaTeX environments.
+	\item The KDD and ML Pipeline structures provided in the given documentation were used to structure our own database and forecasting pipeline.
+	\item Kaggle metadata and discussion sections on the dataset page provided important clarifications for dataset coverage and missing values.
+	\item Tutorials and courses on ARIMA and SARIMA modeling helped translate theory into implementation, especially using \texttt{statsmodels}.
+\end{itemize}
+
+\subsection{Same Structure}
+
+The following chapters and sections were developed by following the structure of the Best Practices documentation:
+
+\begin{itemize}
+	\item Python Packages
+	\item KDD - Database and Preprocessing
+	\item Data Transformation and Feature Engineering
+	\item Model Evaluation and Forecast Results
+	\item Web Deployment using Streamlit
+	\item Monitoring Forecast Performance
+	\item Version Control and Code Structure
+\end{itemize}
+
+\section{Improvements}
+
+Minor adjustments were made for contextual alignment with our specific dataset and modeling approach. These do not alter the essence of the original structure.
+
+\subsection{List of Minor Changes}
+
+\begin{itemize}
+	\item Table column names and figures were adapted to fit our dataset (\texttt{russian-passenger-air-service-20072020}).
+	\item Labels and captions in figures were corrected and extended with source citations.
+	\item Translations of German table headers into English where appropriate.
+	\item Streamlit-specific adjustments were introduced in the GUI section to show real-time response from SARIMA models.
+\end{itemize}
+
+\subsection{Major Improvements}
+
+Our improvements mainly focused on:
+
+\begin{itemize}
+	\item Incorporating detailed exploratory data analysis, including seasonality plots and autocorrelation graphs.
+	\item Implementing SARIMA tuning procedures and evaluation metrics not found in the original template.
+	\item Integrating a functional Streamlit dashboard for real-time forecasting visualization.
+	\item Establishing a robust error analysis framework using RMSE and MAPE across airports and seasons.
+	\item Introducing a modular pipeline with reusable functions for preprocessing, training, validation, and forecasting.
+\end{itemize}
+
+\subsection{Documentation of the Major Improvements}
+
+\begin{itemize}
+	\item SARIMA model fitting steps were fully detailed, including grid search for optimal parameters.
+	\item The "Hardware and Software Bill of Materials" sections were expanded with updated versions and links.
+	\item Dataset origin, structure, and transformation process were documented in alignment with the KDD process.
+	\item Time series decomposition graphs, model residual plots, and forecast accuracy charts were added to support findings.
+\end{itemize}
+
+\section{Translations}
+
+\subsection{1-1 Translation}
+
+\begin{center}
+	\begin{tabular}{|c|p{10cm}|}
+		\hline
+		\textbf{German} & \textbf{English} \\
+		\hline
+		GitHub-Die Basis & GitHub - The Basics \\
+		\hline
+		Beispieldatenbank & Example Database \\
+		\hline
+		Voraussetzungen & Prerequisites \\
+		\hline
+		Datenvorverarbeitung & Data Preprocessing \\
+		\hline
+	\end{tabular}
+\end{center}
+
+\subsection{Rewrite as an Engineer}
+
+\begin{itemize}
+	\item The KDD process was tailored to align with air passenger time series data. We restructured theoretical explanations into domain-specific steps like trend detection, anomaly preservation, and seasonal pattern mining.
+	\item The documentation approach emphasized code and process transparency, including cell-by-cell markdown comments in Jupyter Notebooks.
+	\item Data transformations and outlier treatments were logged with reasons and thresholds to allow reproducibility and debugging.
+\end{itemize}
+
+\subsection{Rewrite as an Engineer with Improvements}
+
+\begin{itemize}
+	\item In the KDD section, dataset origin and domain-specific characteristics were linked to theoretical steps like data selection, transformation, and evaluation.
+	\item The Hardware Bill of Materials includes live product links and updated prices based on June 2025 listings.
+	\item The Software Bill of Materials lists Python packages used, with version numbers and direct documentation links.
+	\item The final forecast dashboard includes a dynamic dropdown menu to switch between airports and forecast horizons.
+	\item Extended the deployment chapter to include CI/CD concepts and Streamlit sharing as a lightweight deployment option.
+\end{itemize}
+
+\section{Version Control and Code Structure}
+
+\subsection{Repository Organization}
+
+We used GitHub for version control throughout the development lifecycle. The repository followed a modular directory layout to separate raw data, processed data, model training scripts, and visualization tools.
+
+\begin{itemize}
+	\item \texttt{/data/} – Raw and preprocessed datasets.
+	\item \texttt{/scripts/} – Python scripts for modeling, training, and evaluation.
+	\item \texttt{/notebooks/} – Jupyter Notebooks used for experimentation and visualization.
+	\item \texttt{/streamlit/} – Code for the deployed GUI application.
+	\item \texttt{/docs/} – Contains LaTeX source files for documentation.
+\end{itemize}
+
+Each code commit included descriptive messages and issue references to enable traceability and review. Branching strategies such as `main`, `feature/*`, and `fix/*` ensured collaboration and stability.
+
+\subsection{Code Style and Quality Assurance}
+
+All Python scripts adhered to [PEP 8](https://peps.python.org/pep-0008/) guidelines. Static analysis tools like \texttt{flake8} and \texttt{black} were used to ensure code quality and formatting. We also used Jupyter Notebook markdown cells to document function purposes, assumptions, and model tuning rationale.
+
+\section{Ethical Considerations and Data License}
+
+\subsection{Data Usage Ethics}
+
+The dataset used in this project is publicly available on Kaggle and shared under open access conditions by the Russian Ministry of Transport. We ensured compliance with its usage guidelines, citing the source in every instance of use \cite{Malcev:2025}.
+
+No personal or sensitive information was included in the dataset. However, we took care to avoid misuse, misinterpretation, or unfair generalization when analyzing regional trends or airport-level passenger dynamics.
+
+\subsection{Bias Mitigation}
+
+Although the dataset primarily reflects airport-level aggregates, we accounted for potential bias in the following ways:
+
+\begin{itemize}
+	\item Avoided overfitting to large urban hubs by normalizing features.
+	\item Ensured equal modeling opportunity for both regional and international airports.
+	\item Preserved real-world anomalies like COVID-19 dips to reflect societal impact.
+\end{itemize}
+
+\subsection{Licensing}
+
+All scripts, models, and visualizations in this project are released under the MIT License. The dataset itself remains the intellectual property of its original publisher and is used here solely for academic and research purposes.
+
+\section{Feedback Loop and Iteration Log}
+
+Our development followed an iterative loop structure where exploratory analysis, modeling, and validation were revisited based on evaluation scores and supervisor feedback.
+
+\subsection{Milestone Reviews}
+
+\begin{itemize}
+	\item \textbf{Week 2:} Initial data exploration revealed missing values; preprocessing was updated.
+	\item \textbf{Week 4:} SARIMA model underfit; added AIC/BIC scoring to enhance parameter tuning.
+	\item \textbf{Week 5:} Streamlit GUI added; evaluation plots (residuals and confidence intervals) integrated.
+\end{itemize}
+
+\subsection{Instructor/Peer Feedback}
+
+Bi-weekly project reviews allowed for incorporating corrections in model evaluation metrics, visualization standards, and alignment with scientific best practices.
+
+\section{Scientific Writing and LaTeX Workflow}
+
+All technical documentation was written using LaTeX to ensure high typographical standards, consistency, and citation control. We used TeXstudio as the primary editor and compiled using \texttt{pdfLaTeX} and \texttt{biblatex} for bibliography management.
+
+Figures were exported from Jupyter as high-resolution PNGs and integrated using the \texttt{graphicx} package. Tables were constructed using \texttt{tabularx} and \texttt{booktabs} for cleaner formatting.
+
+Inline citations followed the Harvard style using the \texttt{natbib} package. Bibliographic entries were curated in a separate \texttt{.bib} file, with sources from academic journals, datasets, blog posts, and official documentation.
+
+\section{Deployment and Maintenance Plan}
+
+\subsection{Deployment Strategy}
+
+The trained SARIMA model was deployed as a lightweight web application using Streamlit. It accepts user-selected airport data, generates forecasts, and visualizes confidence intervals.
+
+\subsection{Maintenance and Monitoring}
+
+A monitoring module logs forecast errors over time and stores user selections. These logs can be used to retrain models periodically based on feedback or changing trends.
+
+\subsection{Future Enhancements}
+
+\begin{itemize}
+	\item Add model comparison panel (SARIMA vs. XGBoost).
+	\item Introduce auto-update scheduler for new monthly data.
+	\item Incorporate an email-based reporting tool to send forecast summaries.
+\end{itemize}

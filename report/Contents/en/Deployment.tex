@@ -1,0 +1,625 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Sudeshna $
+% $Datum: 2025-04-07 06:28:07Z $
+% $Pfad: D:/Github SS Main/BA25-06-Time-Series/report/Contents/en/IntroductionTimeSeries.tex $
+% $Version: 1 $
+% Reviewed by Subash
+% !TeX encoding = utf8
+% !TeX root = Rename
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\chapter{Deployment}\label{Deployment}
+		
+		\section{Application Description}
+		
+		The purpose of this project is to develop a SARIMA-based forecasting application for monthly air passenger traffic in Russia. By analyzing historical patterns, the system can produce future forecasts with associated confidence intervals. These outputs enable improved planning, resource allocation, and policy decision-making in the aviation sector\cite{IATA:2023}.
+		
+		\subsection{Target Stakeholders}
+		
+		This forecasting application supports various users:
+		
+		\begin{itemize}
+			\item \textbf{Airlines} – For optimizing schedules, aircraft deployment, and dynamic pricing.
+			\item \textbf{Airports} – For anticipating peak traffic and managing infrastructure and staffing.
+			\item \textbf{Government Agencies} – For public policy planning, transport regulation, and budgeting\cite{IATA:2023}.
+			\item \textbf{Investors and Analysts} – For macroeconomic forecasting and industry performance tracking.
+		\end{itemize}
+		
+		\subsection{Use Cases}
+		
+		\begin{itemize}
+			\item \textbf{Seasonal Travel Demand} – Forecasting high-traffic periods such as summer and holidays.
+			\item \textbf{Post-Pandemic Recovery} – Monitoring recovery trajectories after COVID-19 (\cite{IATA:2023}).
+			\item \textbf{Economic Downturn} – Early detection of declining trends to adjust services.
+			\item \textbf{Infrastructure Planning} – Supporting long-term capital investment decisions (\cite{ICAO:2022}).
+		\end{itemize}
+		
+		\subsection{Model Justification}
+		
+		The Seasonal ARIMA (SARIMA) model was selected because:
+		
+		\begin{itemize}
+			\item It effectively models time series data exhibiting trend, seasonality, and autocorrelation (\cite{Box:2015}).
+			\item It provides statistically interpretable results suitable for high-stakes decision-making.
+			\item It includes confidence intervals to quantify forecast uncertainty, essential in transport forecasting.
+		\end{itemize}
+		
+		Prior research has shown SARIMA models to be highly effective in transportation domains with pronounced seasonality (\cite{kourentzes:2014}).
+		
+		\subsection{System Output}
+		
+		The application generates:
+		
+		\begin{itemize}
+			\item A 12-month passenger forecast with 95\% confidence intervals\cite{kourentzes:2014}.
+			\item Visual diagnostics: residual plots, ACF/PACF, fitted vs actual\cite{kourentzes:2014}.
+			\item An exportable dashboard in HTML summarizing results, graphs, and metrics (MAE, RMSE)\cite{kourentzes:2014}.
+		\end{itemize}
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}
+		
+		% Top: Input Data
+		\node (data) at (0,0) [draw, rectangle, fill=orange!20, text centered, minimum width=4cm, minimum height=1cm] 
+		{Historical Monthly Data};
+		
+		% Middle: SARIMA Model
+		\node (model) at (0,-2) [draw, rectangle, fill=cyan!20, text centered, minimum width=5cm, minimum height=1cm] 
+		{SARIMA Forecast Engine};
+		
+		% Bottom Layer: Outputs
+		\node (forecast) at (-4,-4) [draw, rectangle, fill=green!20, text centered, minimum width=4cm, minimum height=1cm] 
+		{12-Month Forecast};
+		
+		\node (diagnostic) at (0,-4) [draw, rectangle, fill=green!20, text centered, minimum width=4cm, minimum height=1cm] 
+		{Diagnostics};
+		
+		\node (dashboard) at (4,-4) [draw, rectangle, fill=green!20, text centered, minimum width=4cm, minimum height=1cm] 
+		{HTML Dashboard};
+		
+		% Stakeholders
+		\node (airlines) at (-4.5,-6) [draw, rectangle, fill=yellow!20, text centered, minimum width=3.5cm, minimum height=1cm] 
+		{Airlines};
+		
+		\node (airports) at (-1.5,-6) [draw, rectangle, fill=yellow!20, text centered, minimum width=3.5cm, minimum height=1cm] 
+		{Airports};
+		
+		\node (govt) at (1.5,-6) [draw, rectangle, fill=yellow!20, text centered, minimum width=3.5cm, minimum height=1cm] 
+		{Govt. Agencies};
+		
+		\node (investors) at (4.5,-6) [draw, rectangle, fill=yellow!20, text centered, minimum width=3.5cm, minimum height=1cm] 
+		{Investors};
+		
+		% Arrows
+		\draw[->, thick] (data) -- (model);
+		\draw[->, thick] (model) -- (forecast);
+		\draw[->, thick] (model) -- (diagnostic);
+		\draw[->, thick] (model) -- (dashboard);
+		
+		\draw[->, thick] (forecast) -- (airlines);
+		\draw[->, thick] (forecast) -- (airports);
+		\draw[->, thick] (diagnostic) -- (govt);
+		\draw[->, thick] (dashboard) -- (investors);
+		
+		% Optional title
+		\node at (0,1.2) {\textbf{Deployment Architecture Overview}};
+	\end{tikzpicture}
+	\caption{SARIMA Forecast Application: Workflow and Stakeholders}
+	\label{fig:deployment_diagram}
+\end{figure}
+
+
+	\section{Application Structure}
+	
+	The architecture of the SARIMA-based forecasting application is modular, ensuring maintainability and clarity\cite{kourentzes:2014}. Each component is responsible for a distinct phase of the pipeline, from raw data ingestion to the generation of a deployable forecast dashboard\cite{kourentzes:2014}.
+	
+	\subsection{1. Data Ingestion Module}
+	
+	\textbf{Purpose:} Load and prepare raw time series data.
+	
+	\begin{itemize}
+		\item Accepts input from \texttt{.csv} files (e.g., \texttt{russian\_passenger\_air\_service\_2.csv})
+		\item Parses date columns and converts to datetime format
+		\item Sets datetime index for time series analysis
+		\item Performs initial checks for missing or malformed data
+	\end{itemize}
+	
+	\vspace{0.2cm}
+	
+	\subsection{2. Preprocessing Module}
+	
+	\textbf{Purpose:} Clean and structure the dataset.
+	
+	\begin{itemize}
+		\item Handles missing values (removal or imputation)
+		\item Detects outliers through IQR or Z-score methods
+		\item Aggregates data (e.g., monthly totals)
+		\item Generates preliminary plots (line plots, histograms, seasonal trend decomposition)
+	\end{itemize}
+	
+	\vspace{0.2cm}
+	
+	\subsection{3. Transformation Module}
+	
+	\textbf{Purpose:} Transform data for modeling readiness.
+	
+	\begin{itemize}
+		\item Performs differencing (regular and seasonal) to achieve stationarity
+		\item Applies Augmented Dickey-Fuller (ADF) test to validate stationarity
+		\item Generates ACF and PACF plots to assist parameter selection
+		\item Optionally normalizes the data for scale invariance
+	\end{itemize}
+	
+	\vspace{0.2cm}
+	
+	\subsection{4. Modeling Engine}
+	
+	\textbf{Purpose:} Train the SARIMA model on the transformed dataset.
+	
+	\begin{itemize}
+		\item Constructs SARIMA($p,d,q$)($P,D,Q,s$) model using \texttt{statsmodels}
+		\item Parameters selected via ACF/PACF and AIC/BIC tuning
+		\item Fits model and retrieves:
+		\begin{itemize}
+			\item Model summary and coefficients
+			\item In-sample fitted values
+			\item Residuals and diagnostics
+		\end{itemize}
+	\end{itemize}
+	
+	\vspace{0.2cm}
+	
+	\subsection{5. Evaluation Module}
+	
+	\textbf{Purpose:} Assess model performance and assumption validity.
+	
+	\begin{itemize}
+		\item Plots residuals (to check for randomness)
+		\item Computes ACF of residuals (to test for autocorrelation)
+		\item Generates histogram of residuals (to check for normality)
+		\item Calculates performance metrics:
+		\begin{itemize}
+			\item MAE (Mean Absolute Error)
+			\item RMSE (Root Mean Squared Error)
+		\end{itemize}
+	\end{itemize}
+	
+	\vspace{0.2cm}
+	
+	\subsection{6. Forecasting Module}
+	
+	\textbf{Purpose:} Generate multi-step ahead forecasts with confidence intervals.
+	
+	\begin{itemize}
+		\item Produces 12-month forecast
+		\item Calculates 95\% prediction intervals
+		\item Returns forecast mean, lower, and upper bounds
+		\item Indexes results with future monthly timestamps
+	\end{itemize}
+	
+	\vspace{0.2cm}
+	
+	\subsection{7. Visualization and Dashboard Module}
+	
+	\textbf{Purpose:} Present the model outputs in an interactive format.
+	
+	\begin{itemize}
+		\item Visualizes:
+		\begin{itemize}
+			\item Forecast vs Actual
+			\item ACF/PACF plots
+			\item Seasonal decomposition
+			\item Residual plots
+		\end{itemize}
+		\item Displays key metrics and SARIMA parameters
+		\item Exports results as an interactive HTML dashboard
+	\end{itemize}
+	
+	\vspace{0.3cm}
+	
+	\noindent \textbf{System Flow Summary:}
+	
+	\begin{center}
+		\begin{tabular}{c}
+			Data Ingestion $\rightarrow$ Preprocessing $\rightarrow$ Transformation \\
+			$\rightarrow$ Modeling Engine $\rightarrow$ Evaluation $\rightarrow$ Forecasting $\rightarrow$ Visualization
+		\end{tabular}
+	\end{center}
+	
+	\section{Project Idea: Forecasting Air Passenger Traffic Using SARIMA}
+	
+	\subsection{Background and Motivation}
+	
+	The aviation industry is a highly dynamic sector where operational efficiency and financial sustainability depend heavily on accurate demand forecasting. Inconsistent or poor forecasting can lead to overstaffing, underutilization of aircraft, revenue loss from unsold seats, or failure to meet sudden surges in passenger volume\cite{kourentzes:2014}.
+	
+	In the context of post-pandemic recovery and economic fluctuations, there is a heightened need for a robust and interpretable model that can capture both long-term trends and short-term seasonal fluctuations. This project addresses that need by using a \textbf{Seasonal AutoRegressive Integrated Moving Average (SARIMA)} model to forecast monthly air passenger traffic in Russia\cite{kourentzes:2014}.
+	
+	\subsection{Core Idea}
+	
+	The goal of this project is to develop a time series forecasting system that uses the SARIMA model to produce reliable, explainable, and actionable forecasts. The model is trained on historical monthly passenger data and is capable of predicting future volumes with associated confidence intervals.\cite{kourentzes:2014}
+	
+	The resulting forecasts support strategic planning, operational logistics, infrastructure management, and policy-making in the civil aviation domain\cite{kourentzes:2014}.
+	
+	\subsection{Why SARIMA?}
+	
+	SARIMA is particularly suitable for this application for the following reasons:
+	
+	\begin{itemize}
+		\item It directly models \textbf{trend}, \textbf{seasonality}, and \textbf{autocorrelation}, all of which are common in aviation time series data\cite{Zhang:1998}.
+		\item It is \textbf{interpretable} — model parameters have clear statistical meaning, unlike black-box machine learning models.
+		\item It produces \textbf{confidence intervals}, which are crucial for risk-aware decision-making.
+		\item It performs well even with moderate data volume (e.g., 5--10 years of monthly data)\cite{Zhang:1998}.
+	\end{itemize}
+	
+	While machine learning alternatives (like LSTM, XGBoost) exist, SARIMA offers a more transparent, lightweight, and statistically grounded solution suitable for both technical and managerial audiences\cite{Zhang:1998}.
+	
+	\subsection{Implementation Strategy}
+	
+	The project follows these major steps:
+	
+	\begin{enumerate}
+		\item Load and inspect historical monthly air passenger data.
+		\item Clean and preprocess the data (missing values, date formatting, outliers).
+		\item Transform the time series to ensure stationarity using differencing\cite{Zhang:1998}.
+		\item Use ACF and PACF plots to determine appropriate SARIMA parameters.
+		\item Fit the SARIMA model using \texttt{statsmodels}.
+		\item Evaluate the model with MAE, RMSE, and residual diagnostics\cite{Zhang:1998}.
+		\item Generate 12-month forecasts with 95\% confidence intervals.
+		\item Visualize and export results using a web-based HTML dashboard\cite{Zhang:1998}.
+	\end{enumerate}
+	
+	\subsection{Use Cases and Stakeholders}
+	\begin{center}
+		\LARGE\textbf{Stakeholders and Their Use Cases}
+	\end{center}
+	
+	\vspace{0.5cm}
+	
+	\begin{center}
+		\begin{tikzpicture}[
+			node distance=1.3cm and 1cm,
+			box/.style={
+				rectangle, draw=blue!60, fill=blue!10,
+				rounded corners, align=left, minimum width=4.5cm, minimum height=1cm, text width=4.5cm, font=\footnotesize
+			},
+			usecase/.style={
+				rectangle, draw=gray!50, fill=gray!10,
+				rounded corners, align=left, minimum height=1cm, text width=6.5cm, font=\footnotesize
+			},
+			arrow/.style={
+				thick, ->, >=stealth
+			}
+			]
+			
+			% Stakeholders
+			\node[box] (airlines) {Airlines};
+			\node[box, below=of airlines] (airports) {Airport Managers};
+			\node[box, below=of airports] (policymakers) {Policy Makers};
+			\node[box, below=of policymakers] (tourism) {Tourism Boards};
+			\node[box, below=of tourism] (analysts) {Analysts};
+			
+			% Use cases
+			\node[usecase, right=3cm of airlines] (uc1) {Optimize flight frequencies, pricing, and fleet allocation};
+			\node[usecase, right=3cm of airports] (uc2) {Plan staffing, gate assignments, and terminal capacity};
+			\node[usecase, right=3cm of policymakers] (uc3) {Allocate budgets, adjust subsidies, and plan infrastructure};
+			\node[usecase, right=3cm of tourism] (uc4) {Anticipate seasonal tourist flows};
+			\node[usecase, right=3cm of analysts] (uc5) {Track demand recovery and macro trends};
+			
+			% Arrows
+			\draw[arrow] (airlines) -- (uc1);
+			\draw[arrow] (airports) -- (uc2);
+			\draw[arrow] (policymakers) -- (uc3);
+			\draw[arrow] (tourism) -- (uc4);
+			\draw[arrow] (analysts) -- (uc5);
+			
+		\end{tikzpicture}
+	\end{center}
+	
+	\subsection{Intelligence with Interpretability}
+	
+	The project emphasizes the need for forecasting that is both intelligent and interpretable. SARIMA models:
+	
+	\begin{itemize}
+		\item Provide statistically grounded forecasts
+		\item Allow diagnostics and explainability
+		\item Are robust and reproducible
+		\item Support regulatory and strategic environments where transparency is key\cite{Brownlee:2017}.
+	\end{itemize}
+	
+	\subsection{Expected Deliverables}
+	
+	\begin{itemize}
+		\item Trained SARIMA model for passenger forecasting
+		\item 12-month forecast output with confidence intervals
+		\item Residual and model diagnostics
+		\item Exportable HTML dashboard with visual analytics and performance metrics
+	\end{itemize}
+	
+	\subsection{Scalability and Broader Impact}
+	
+	The methodology used in this project is not limited to aviation\cite{Brownlee:2017}. It can be generalized to other sectors that involve seasonal univariate time series, such as:
+	
+	\begin{itemize}
+		\item Energy demand forecasting
+		\item Urban traffic modeling
+		\item Retail sales prediction
+		\item Tourism trend analysis
+	\end{itemize}
+	
+	\noindent This establishes the project not only as a solution to a specific problem, but also as a reusable and extensible forecasting framework for seasonal domains\cite{Brownlee:2017}.
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[node distance=1.2cm and 0.4cm, font=\small, >=latex]
+			
+			\tikzstyle{header} = [draw, rectangle, rounded corners, fill=blue!20, minimum width=8cm, minimum height=1cm, text centered, font=\bfseries]
+			\tikzstyle{box} = [draw, rectangle, rounded corners, minimum width=6.5cm, minimum height=0.9cm, text centered]
+			\tikzstyle{bluebox} = [box, fill=blue!10]
+			\tikzstyle{orangebox} = [box, fill=orange!15]
+			\tikzstyle{arrow} = [->, thick]
+			
+			% Header node
+			\node[header] (title) {Scalability and Broader Impact};
+			
+			% Boxes
+			\node[bluebox, below=of title] (energy) {Energy Demand Forecasting};
+			\node[orangebox, below=of energy] (traffic) {Urban Traffic Modeling};
+			\node[bluebox, below=of traffic] (retail) {Retail Sales Prediction};
+			\node[orangebox, below=of retail] (tourism) {Tourism Trend Analysis};
+			
+			% Dotted note
+			\node[below=1.2cm of tourism, text width=8cm, align=center] 
+			(note) {\footnotesize This methodology generalizes across multiple sectors involving seasonal univariate time series.};
+			
+			% Arrows
+			\draw[arrow] (title) -- (energy);
+			\draw[arrow] (energy) -- (traffic);
+			\draw[arrow] (traffic) -- (retail);
+			\draw[arrow] (retail) -- (tourism);
+			
+		\end{tikzpicture}
+		\caption{Generalizing the SARIMA forecasting framework across domains.}
+		\label{fig:scalability}
+	\end{figure}
+	
+	
+	\section{Deployment Flowchart}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[node distance=1.5cm and 0.3cm, font=\small, >=latex]
+			
+			\tikzstyle{block} = [draw, rectangle, rounded corners, minimum width=4.2cm, minimum height=1cm, text centered]
+			\tikzstyle{blueblock} = [block, fill=blue!10]
+			\tikzstyle{orangeblock} = [block, fill=orange!20]
+			\tikzstyle{arrow} = [->, thick]
+			
+			% Nodes
+			\node[blueblock] (ingest) {1. Data Ingestion};
+			\node[orangeblock, below=of ingest] (prep) {2. Preprocessing};
+			\node[blueblock, below=of prep] (transform) {3. Transformation};
+			\node[orangeblock, below=of transform] (model) {4. SARIMA Modeling};
+			\node[blueblock, below=of model] (eval) {5. Evaluation};
+			\node[orangeblock, below=of eval] (forecast) {6. Forecast Generator};
+			\node[blueblock, below=of forecast] (viz) {7. Visualization};
+			\node[orangeblock, below=of viz] (dashboard) {8. HTML Dashboard};
+			
+			% Arrows
+			\draw[arrow] (ingest) -- (prep);
+			\draw[arrow] (prep) -- (transform);
+			\draw[arrow] (transform) -- (model);
+			\draw[arrow] (model) -- (eval);
+			\draw[arrow] (eval) -- (forecast);
+			\draw[arrow] (forecast) -- (viz);
+			\draw[arrow] (viz) -- (dashboard);
+			
+		\end{tikzpicture}
+		\caption{SARIMA Forecasting Pipeline: From raw data to stakeholder-facing dashboard.}
+		\label{fig:sarima_pipeline_}
+	\end{figure}
+	
+
+	
+	\newpage
+	
+	\section{Flowchart Explanation}
+	
+	\subsection{1. Data Ingestion}
+	Loads historical air passenger data from CSV. Converts string dates into \texttt{datetime} format and sets a time-based index for time series analysis\cite{Brownlee:2017}.
+	
+	\textbf{Why it matters:} Correct time indexing is critical for lag-based modeling and forecasting.
+	
+	\subsection{2. Preprocessing}
+	Cleans and formats the data:
+	\begin{itemize}
+		\item Removes or fills missing values
+		\item Aggregates daily data to monthly (if needed)
+		\item Visualizes trends and outliers
+	\end{itemize}
+	
+	\textbf{Why it matters:} Clean and standardized data ensures that the model is learning true patterns, not noise\cite{Brownlee:2017}.
+	
+	\subsection{3. Data Transformation}
+	Applies transformations to ensure stationarity:
+	\begin{itemize}
+		\item Differencing (first order and seasonal)
+		\item ADF test to confirm stationarity
+		\item ACF/PACF plots to guide parameter selection
+	\end{itemize}
+	
+	\textbf{Why it matters:} SARIMA requires stationary input. Transformation stabilizes mean and variance over time\cite{Brownlee:2017}.
+	
+	\subsection{4. SARIMA Modeling}
+	Builds the SARIMA($p,d,q$)($P,D,Q,s$) model using \texttt{statsmodels}:
+	\begin{itemize}
+		\item Model fitting based on data
+		\item AIC/BIC minimization for parameter tuning
+	\end{itemize}
+	
+	\textbf{Why it matters:} SARIMA captures both seasonal and trend-based behaviors in time series data, ideal for monthly passenger forecasting\cite{Brownlee:2017}.
+	
+	\subsection{5. Evaluation}
+	Assesses model quality through:
+	\begin{itemize}
+		\item Residual plots (randomness check)
+		\item Error metrics: MAE and RMSE
+		\item Ljung-Box test for autocorrelation
+	\end{itemize}
+	
+	\textbf{Why it matters:} Ensures the model does not underfit or overfit and that predictions are statistically valid\cite{Brownlee:2017}.
+	
+	\subsection{6. Forecast Generator}
+	Generates future forecasts with 95\% confidence intervals.
+	
+	\textbf{Why it matters:} Forecasts support strategic decisions — from ticket pricing to infrastructure planning — and confidence intervals quantify uncertainty\cite{Brownlee:2017}.
+	
+	\subsection{7. Visualization}
+	Creates interpretable visuals:
+	\begin{itemize}
+		\item Forecast vs actual plots
+		\item ACF/PACF of residuals
+		\item Trend and seasonal decompositions
+	\end{itemize}
+	
+	\textbf{Why it matters:} Plots bridge the gap between statistical results and human understanding\cite{Brownlee:2017}.
+	
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.8\textwidth]{Images/Visualization.png}
+		\caption{Flowchart of the machine learning pipeline}
+		\label{fig:ml_flowchart_Visualization}
+	\end{figure}
+
+	
+	\subsection{8. HTML Dashboard}
+	Presents results in a user-friendly HTML format with charts, summaries, and key metrics.
+	
+	\textbf{Why it matters:} Makes insights accessible to stakeholders (e.g., airport planners, airline managers) without coding skills\cite{Brownlee:2017}.
+	
+	\section{Machine Learning Pipeline: SARIMA Forecasting System}
+	
+	This project follows a structured machine learning pipeline to build a time series forecasting system using SARIMA. Although SARIMA is a statistical model rather than a black-box machine learning model, it still follows a disciplined learning process that includes data preparation, transformation, modeling, evaluation, and output generation\cite{Brownlee:2017}.
+	
+	\subsection{Overview of Pipeline Stages}
+	
+
+	
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{Images/MLPIPELINE.png}
+	\caption{Flowchart of the machine learning pipeline}
+	\label{fig:ml_flowchart}
+\end{figure}
+
+
+	
+	
+	\subsection{1. Data Ingestion}
+	\textbf{Objective:} Import and organize historical air passenger data\cite{Brownlee:2017}. \\
+	\textbf{Tasks:}
+	\begin{itemize}
+		\item Load \texttt{russian\_passenger\_air\_service\_2.csv}
+		\item Parse date fields to \texttt{datetime}
+		\item Set time index for monthly frequency
+	\end{itemize}
+	
+	\subsection{2. Preprocessing}
+	\textbf{Objective:} Clean and standardize the time series for analysis\cite{Brownlee:2017}. \\
+	\textbf{Tasks:}
+	\begin{itemize}
+		\item Remove or fill missing values
+		\item Aggregate to monthly totals if needed
+		\item Plot trends, distributions, and identify outliers
+	\end{itemize}
+	
+	\subsection{3. Transformation}
+	\textbf{Objective:} Make the time series stationary and identify seasonality\cite{Brownlee:2017}. \\
+	\textbf{Tasks:}
+	\begin{itemize}
+		\item Apply regular and seasonal differencing
+		\item Conduct Augmented Dickey-Fuller (ADF) test
+		\item Generate ACF and PACF plots for parameter selection
+	\end{itemize}
+	
+	\subsection{4. Model Training}
+	\textbf{Objective:} Train the SARIMA model to learn temporal patterns\cite{Brownlee:2017}. \\
+	\textbf{Tasks:}
+	\begin{itemize}
+		\item Specify SARIMA structure: $(p, d, q)(P, D, Q, s)$
+		\item Fit model using \texttt{statsmodels.SARIMAX}
+		\item Optimize using AIC/BIC to select the best configuration
+	\end{itemize}
+	
+	\subsection{5. Evaluation}
+	\textbf{Objective:} Assess model reliability and statistical soundness\cite{Brownlee:2017}. \\
+	\textbf{Tasks:}
+	\begin{itemize}
+		\item Plot residuals and evaluate normality
+		\item ACF of residuals to confirm no autocorrelation
+		\item Calculate MAE and RMSE for forecast accuracy
+	\end{itemize}
+	
+	\subsection{6. Forecasting}
+	\textbf{Objective:} Predict future passenger volumes with uncertainty bounds\cite{Brownlee:2017}. \\
+	\textbf{Tasks:}
+	\begin{itemize}
+		\item Forecast 12 months ahead
+		\item Compute and display 95\% confidence intervals
+		\item Output results in a time-indexed format
+	\end{itemize}
+	
+	\subsection{7. Output and Reporting}
+	\textbf{Objective:} Present findings visually and interactively\cite{Brownlee:2017}. \\
+	\textbf{Tasks:}
+	\begin{itemize}
+		\item Visualize actual vs forecast values
+		\item Display evaluation metrics and residual diagnostics
+		\item Export all findings as an interactive HTML dashboard
+	\end{itemize}
+	
+	\begin{longtable}{|p{1cm}|p{5cm}|p{4cm}|}
+	\hline
+	\textbf{Step} & \textbf{Stage} & \textbf{Description} \\
+	\hline
+	1 & Data Ingestion & Load and prepare historical data from CSV (e.g., date parsing, time indexing) \\
+	\hline
+	2 & Preprocessing & Clean, aggregate, and standardize the input time series \\
+	\hline
+	3 & Transformation & Ensure stationarity via differencing, ADF testing, and pattern analysis \\
+	\hline
+	4 & Model Training & Train SARIMA model with optimized hyperparameters \\
+	\hline
+	5 & Evaluation & Assess model fit and statistical assumptions using residuals and error metrics \\
+	\hline
+	6 & Forecasting & Generate multi-step future predictions with confidence intervals \\
+	\hline
+	7 & Output & Visualize results and export an interactive HTML dashboard \\
+	\hline
+\end{longtable}
+	
+	\section{SARIMA vs Deep Learning Pipeline (Comparison)}
+	
+	\begin{tabular}{|p{3.5cm}|p{3.5cm}|p{4.5cm}|}
+		\hline
+		\textbf{Aspect} & \textbf{SARIMA Pipeline} & \textbf{Deep Learning Pipeline} \\
+		\hline
+		Data Type & Univariate time series & Often multivariate \\
+		\hline
+		Interpretability & High (transparent coefficients) & Low (black-box behavior) \\
+		\hline
+		Forecast Horizon & Short to medium term & Medium to long term \\
+		\hline
+		Data Requirement & Small to moderate & Requires large datasets \\
+		\hline
+		Confidence Bounds & Built-in prediction intervals & Requires bootstrapping or uncertainty modeling \\
+		\hline
+		Ideal Use Case & Seasonal, structured data & Complex, nonlinear, high-noise data \\
+		\hline
+	\end{tabular}
+	

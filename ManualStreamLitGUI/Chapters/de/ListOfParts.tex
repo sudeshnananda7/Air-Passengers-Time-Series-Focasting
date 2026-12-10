@@ -1,0 +1,87 @@
+%%%%%%%%%%%%
+%
+% $Autor: Wings $
+% $Datum: 2019-03-05 08:03:15Z $
+% $Pfad: ListOfParts.tex $
+% $Version: 4250 $
+% !TeX spellcheck = en_GB/de_DE
+% !TeX encoding = utf8
+% !TeX root = manual 
+% !TeX TXS-program:bibliography = txs:///biber
+%
+%%%%%%%%%%%%
+
+\chapter{\textcolor{blue}{Getting Started}}
+ Welcome to the first hands-on section of your \textbf{Airport Passenger Forecast} tool manual. This chapter will guide you through the initial steps you need to take before running any forecasts. By the end of this section, you will be ready to open the dashboard, upload your data correctly, and understand the basics of the interface.
+ 
+ \section*{What You’ll Need}
+ 
+ 
+ Before you begin, make sure you have the following items ready:
+ 
+ \begin{itemize}
+ 	\item \textbf{Passenger data file}: A CSV file containing monthly passenger numbers for one or more airports, organized by year.
+ 	\item \textbf{Basic computer skills}: The ability to open files on your computer and click buttons.
+ 	\item \textbf{An internet connection}: If you plan to use the online version or send forecast reports by email.
+ \end{itemize}
+ 
+ \vspace{0.5cm}
+ 
+ \noindent\textbf{Note:} If you do not have your data in the correct format yet, don’t worry — we will cover how the file should look in the next chapter.
+ 
+ \section*{Opening the Dashboard}
+ 
+ 
+ The dashboard is the main workspace where you will interact with the forecasting tool.
+ 
+ \begin{itemize}
+ 	\item To open the dashboard, launch the application by clicking on its icon or opening the provided link if it’s a web-based tool.
+ 	\item Once the dashboard loads, you will see the title \textit{“Airport Passenger Forecast (SARIMA)”} at the top center of the page.
+ 	\item Below the title, the main buttons and selectors are arranged for you to upload your data, choose airports, and run forecasts.
+ \end{itemize}
+ 
+ \vspace{0.5cm}
+ 
+ \begin{figure}[htbp]
+ 	\centering
+ 	\includegraphics[width=0.8\textwidth]{C:/Users/lavan/OneDrive/Documents/GitHub/BA25-03-Time-Series/ManualStreamLitGUI/General/DataUpload2.png}
+ 	\caption{AirportForecast GUI}
+ 	\label{fig:GUIPic3}
+ \end{figure}
+ 
+ 
+ \vspace{0.5cm}
+ 
+ \section*{Your First Action: Uploading Data}
+ 
+ 
+ The very first step to use the tool is to upload your passenger data.
+ 
+ \begin{itemize}
+ 	\item Find the \textbf{“Upload CSV file”} button — it usually looks like a rectangular button with the text \texttt{Upload CSV file}.
+ 	\item Click this button to open a file dialog window where you can browse your computer folders.
+ 	\item Navigate to the folder containing your passenger data CSV file, select it, and click \texttt{Open}.
+ 	\item After uploading, the tool will automatically check your file format and display a summary or alert you if there are issues.
+ \end{itemize}
+ 
+ \vspace{0.5cm}
+ 
+ \begin{tcolorbox}[colback=blue!10, colframe=blue!50, boxrule=0.5pt]
+ 	\textbf{Important:} Make sure your CSV file includes columns for Airport Name, Year, and passenger counts for each month (January through December). See the next section for details.
+ \end{tcolorbox}
+ 
+ \vspace{0.5cm}
+ 
+ \section*{Next Steps}
+ 
+ Once your data is uploaded successfully, you can move on to cleaning the data (optional), selecting your airport of interest, and setting the forecast date. These steps will be covered in the following chapters.
+ 
+ ---
+ 
+ \bigskip
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.8\textwidth]{C:/Users/lavan/OneDrive/Documents/GitHub/BA25-03-Time-Series/ManualStreamLitGUI/General/DataUpload2.png}
+	\caption{Data Uploading}
+	\label{Datauploading}
+\end{figure}

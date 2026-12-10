@@ -1,0 +1,701 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Lavanya Srinivas $
+% $Datum: 2025-05-04 17:31:20Z $
+% $Pfad: GitHub/BA25-03-Time-Series/report/Contents/en/DocumentationDevelopment.tex $
+% $Version: 2 $
+% Reviewed by Sudeshna and Subash
+% !TeX encoding = utf8
+% !TeX root = Rename
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\chapter{Documentation Development}\label{DocDev}
+
+\section{Project Structure Overview}
+The project is organized into several key components:
+
+\subsection{Data Acquisition}
+\textbf{Source:} The dataset is sourced from Kaggle, encompassing Russian air passenger and cargo data from 2007 to 2020\cite{Techtarget_preprocessing:2024}.
+\textbf{Format:} The data is provided in CSV format, containing monthly records of:
+\begin{itemize}
+	\item Passenger numbers,
+	\item Cargo volumes,
+	\item Other relevant aviation metrics.
+\end{itemize}
+\subsection{Data Preprocessing}
+
+Data preprocessing is a critical step in the data analysis pipeline, involving the transformation of raw data into a clean and structured format suitable for analysis. This process ensures that data is accurate, consistent, and free from errors, thereby enhancing the quality of insights derived from subsequent analytical models\cite{Techtarget_preprocessing:2024}.
+
+\subsubsection{Definition and Importance}
+
+Data preprocessing encompasses various techniques aimed at preparing raw data for further processing. These techniques include sampling, transformation, denoising, imputation, normalization, and feature extraction. Each method addresses specific data issues, such as handling missing values, reducing noise, and standardizing data formats, to improve the overall quality of the dataset \cite{Techtarget_preprocessing:2024}.
+
+\subsubsection{Key Steps in Data Preprocessing}
+
+The data preprocessing process typically involves the following steps:
+
+\begin{enumerate}
+	\item \textbf{Data Collection}: Gathering relevant data from various sources, including operational systems, data warehouses, and external datasets. Ensuring the collected data aligns with the objectives of the intended analysis is crucial \cite{Techtarget_preparation:2023}.
+	
+	\item \textbf{Data Discovery and Profiling}: Exploring the collected data to understand its structure, identify relationships, and detect anomalies or inconsistencies. Data profiling helps in uncovering data quality issues that need to be addressed \cite{Techtarget_preparation:2023}.
+	
+	\item \textbf{Data Cleansing}: Correcting identified errors and inconsistencies in the data. This step involves handling missing values, rectifying incorrect entries, and harmonizing data formats to ensure accuracy and completeness \cite{Techtarget_preparation:2024}.
+	
+	\item \textbf{Data Structuring}: Organizing data into a structured format suitable for analysis. This may involve converting data into tables, defining data types, and establishing relationships between different data entities \cite{Techtarget_preparation:2024}.
+	
+	\item \textbf{Data Transformation and Enrichment}: Modifying data to enhance its suitability for analysis. Transformation may include normalization, aggregation, or encoding, while enrichment involves augmenting the dataset with additional relevant information \cite{Techtarget_preparation:2024}.
+	
+	\item \textbf{Data Validation and Publishing}: Verifying the processed data to ensure it meets the required quality standards. Once validated, the data is published to a repository or made available for analysis \cite{Techtarget_preparation:2024}.
+\end{enumerate}
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[>=latex, thick, font=\small]
+		
+		% Step 1
+		\node[draw, fill=blue!15, rounded corners, minimum width=6cm, minimum height=1cm] (step1) at (0,3.5)
+		{\textbf{1. Data Collection}};
+		% Step 2
+		\node[draw, fill=gray!10, rounded corners, minimum width=6cm, minimum height=1cm] (step2) at (0,2)
+		{\textbf{2. Data Profiling}};
+		% Step 3
+		\node[draw, fill=blue!15, rounded corners, minimum width=6cm, minimum height=1cm] (step3) at (0,0.5)
+		{\textbf{3. Data Cleansing}};
+		% Step 4
+		\node[draw, fill=gray!10, rounded corners, minimum width=6cm, minimum height=1cm] (step4) at (0,-1)
+		{\textbf{4. Structuring}};
+		% Step 5
+		\node[draw, fill=blue!15, rounded corners, minimum width=6cm, minimum height=1cm] (step5) at (0,-2.5)
+		{\textbf{5. Transformation}};
+		% Step 6
+		\node[draw, fill=gray!10, rounded corners, minimum width=6cm, minimum height=1cm] (step6) at (0,-4)
+		{\textbf{6. Validation \& Publish}};
+		
+		% Arrows
+		\draw[->] (step1) -- (step2);
+		\draw[->] (step2) -- (step3);
+		\draw[->] (step3) -- (step4);
+		\draw[->] (step4) -- (step5);
+		\draw[->] (step5) -- (step6);
+		
+	\end{tikzpicture}
+	\caption{Simplified data preprocessing pipeline}
+	\label{fig:simple_data_pipeline}
+\end{figure}
+
+
+
+\subsubsection{Challenges in Data Preprocessing}
+
+Despite its importance, data preprocessing presents several challenges:
+
+\begin{itemize}
+	\item \textbf{Inadequate Data Profiling}: Failing to thoroughly profile data can result in undetected errors, leading to flawed analyses \cite{Techtarget_challenges:2024}.
+	
+	\item \textbf{Missing or Incomplete Data}: Datasets often contain missing values or incomplete records, which can skew analysis results if not properly addressed \cite{Techtarget_challenges:2024}.
+	
+	\item \textbf{Invalid Data Values}: Erroneous entries, such as typos or incorrect data types, can compromise data integrity and analysis outcomes \cite{Techtarget_challenges:2024}.
+	
+	\item \textbf{Inconsistent Data Across Systems}: Discrepancies in data formats or definitions across different systems can lead to integration challenges and inconsistent analysis results \cite{Techtarget_challenges:2024}.
+\end{itemize}
+
+Addressing these challenges requires a combination of robust data profiling, cleansing techniques, and the use of appropriate data preparation tools.
+
+\subsubsection{Benefits of Effective Data Preprocessing}
+
+Implementing effective data preprocessing practices offers numerous benefits:
+
+\begin{itemize}
+	\item \textbf{Improved Data Quality}: Ensures accuracy, consistency, and completeness of data, leading to more reliable analysis outcomes.
+	
+	\item \textbf{Enhanced Analytical Efficiency}: Reduces the time and resources required for data analysis by providing clean and well-structured data.
+	
+	\item \textbf{Better Decision-Making}: Facilitates more informed and accurate business decisions based on high-quality data insights.
+	
+	\item \textbf{Increased Return on Investment (ROI)}: Maximizes the value derived from data analytics initiatives by ensuring data readiness and reliability \cite{Techtarget_preparation:2023}.
+\end{itemize}
+
+\subsubsection{Conclusion}
+
+Data preprocessing is an indispensable component of the data analysis process. By systematically addressing data quality issues and preparing data for analysis, organizations can unlock the full potential of their data assets, leading to more accurate insights and better-informed decisions\cite{Techtarget_preprocessing:2024}.
+
+\subsection{Exploratory Data Analysis}
+
+Exploratory Data Analysis (EDA) is a fundamental step in the data analysis process, focusing on summarizing the main characteristics of a dataset through visual and quantitative methods. It aids in understanding data distributions, detecting anomalies, uncovering patterns, and informing subsequent modeling decisions \cite{Geeksforgeeks_eda:2025}.
+
+\subsubsection{Importance of EDA}
+
+EDA serves several critical purposes:
+
+\begin{itemize}
+	\item \textbf{Understanding Data Structure}: It reveals the number of features, data types, and distribution patterns within the dataset.
+	\item \textbf{Identifying Patterns and Relationships}: EDA helps uncover hidden patterns and relationships between variables, which are essential for model building\cite{Techtarget_preprocessing:2024}.
+	\item \textbf{Detecting Anomalies}: It allows for the identification of errors or outliers that could adversely affect analysis results.
+	\item \textbf{Feature Selection and Preparation}: Insights from EDA guide the selection of significant features and inform data preparation strategies for improved model performance.
+	\item \textbf{Model Selection Guidance}: By comprehending the data, EDA assists in choosing appropriate modeling techniques and adjusting them for optimal results \cite{Geeksforgeeks_eda:2025}.
+\end{itemize}
+
+\subsubsection{Types of EDA}
+
+EDA can be categorized based on the number of variables analyzed:
+
+\begin{enumerate}
+	\item \textbf{Univariate Analysis}: Focuses on a single variable to understand its distribution and characteristics. Techniques include histograms for distribution, box plots for outlier detection, bar charts for categorical data, and summary statistics like mean, median, mode, variance, and standard deviation \cite{Geeksforgeeks_eda:2025}.
+	
+	\item \textbf{Bivariate Analysis}: Examines the relationship between two variables. Methods encompass scatter plots for visualizing relationships between continuous variables, correlation coefficients (e.g., Pearson's) for measuring linear relationships, cross-tabulation for categorical variables, and line graphs for time series data \cite{Geeksforgeeks_eda:2025}.
+	
+	\item \textbf{Multivariate Analysis}: Investigates interactions among more than two variables to identify complex relationships and patterns within the dataset \cite{Geeksforgeeks_eda:2025}.
+\end{enumerate}
+
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[>=latex, thick, font=\small]
+		
+		% Title node
+		\node[draw, fill=blue!20, rounded corners=4pt, minimum width=7cm, minimum height=1cm] (eda) at (0,3.5) 
+		{\textbf{Types of Exploratory Data Analysis (EDA)}};
+		
+		% Univariate
+		\node[draw, fill=orange!20, rounded corners=4pt, text width=6.5cm, align=center, minimum height=1.3cm] (uni) at (0,2)
+		{\textbf{1. Univariate Analysis}\\Distributions, outliers, summary statistics};
+		
+		% Bivariate
+		\node[draw, fill=blue!15, rounded corners=4pt, text width=6.5cm, align=center, minimum height=1.3cm] (bi) at (0,0.2)
+		{\textbf{2. Bivariate Analysis}\\Relationships between two variables};
+		
+		% Multivariate
+		\node[draw, fill=orange!20, rounded corners=4pt, text width=6.5cm, align=center, minimum height=1.3cm] (multi) at (0,-1.6)
+		{\textbf{3. Multivariate Analysis}\\Interactions among multiple variables};
+		
+		% Arrows
+		\draw[->] (eda) -- (uni);
+		\draw[->] (uni) -- (bi);
+		\draw[->] (bi) -- (multi);
+		
+	\end{tikzpicture}
+	\caption{Categories of EDA Based on Variable Count}
+	\label{fig:eda_variable_types}
+\end{figure}
+
+
+
+\subsubsection{Conclusion}
+
+EDA is an indispensable component of data analysis, providing valuable insights that inform data preprocessing, feature selection, and model development. By thoroughly exploring the dataset, analysts can make informed decisions that enhance the effectiveness of subsequent analytical endeavors\cite{Techtarget_preprocessing:2024}.
+
+\subsubsection{Data Visualization in Exploratory Data Analysis}
+
+Data visualization is a pivotal component of Exploratory Data Analysis (EDA), enabling analysts to comprehend data distributions, identify patterns, detect anomalies, and uncover relationships between variables. Effective visualizations transform complex datasets into intuitive graphical representations, facilitating better decision-making and insights \cite{Madendere_eda_visualization:2023}.
+
+\subsubsection{Common Visualization Techniques}
+
+Several visualization techniques are commonly employed in EDA:
+
+\begin{itemize}
+	\item \textbf{Bar Charts}: Ideal for comparing categorical data by representing each category with a bar proportional to its frequency or value.
+	\item \textbf{Line Charts}: Useful for displaying trends over time, illustrating how a variable changes at consistent intervals.
+	\item \textbf{Pie Charts}: Depict proportions of a whole, showing the relative sizes of categories as slices of a pie\cite{Techtarget_preprocessing:2024}.
+	\item \textbf{Histograms}: Display the distribution of a single continuous variable by grouping data into bins and showing the frequency of data points in each bin.
+	\item \textbf{Box Plots}: Summarize the distribution of a dataset, highlighting the median, quartiles, and potential outliers\cite{Techtarget_preprocessing:2024}.
+	\item \textbf{Scatter Plots}: Illustrate the relationship between two continuous variables, revealing correlations or patterns.
+	\item \textbf{Heatmaps}: Represent the magnitude of a phenomenon as color in two dimensions, often used to show correlations between variables \cite{Madendere_eda_visualization:2023}.
+\end{itemize}
+
+\subsubsection{Steps for Creating Data Visualizations}
+
+The process of creating effective data visualizations typically involves the following steps:
+
+\begin{enumerate}
+	\item \textbf{Understanding the Business Problem}: Clearly define the objectives and questions that the analysis aims to address.
+	\item \textbf{Importing Necessary Libraries}: Utilize Python libraries such as Pandas for data manipulation, and Matplotlib, Seaborn, or Plotly for visualization.
+	\item \textbf{Loading the Dataset}: Read the dataset into the environment using appropriate functions (e.g., \texttt{pd.read\_csv()})\cite{Madendere_eda_visualization:2023}.
+	\item \textbf{Data Cleaning and Preprocessing}: Handle missing values, remove duplicates, and convert categorical variables as needed to prepare the data for analysis.
+	\item \textbf{Statistical Summary}: Compute descriptive statistics to gain an initial understanding of the data's characteristics.
+	\item \textbf{Data Visualization and Interpretation}: Create visualizations to explore data distributions and relationships, and interpret the results to derive meaningful insights \cite{Madendere_eda_visualization:2023}.
+\end{enumerate}
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[>=latex, thick, font=\small, node distance=1.5cm]
+		
+		% Step 1
+		\node[draw, fill=blue!20, rounded corners=5pt, minimum width=7cm, minimum height=1cm] (step1) 
+		{\textbf{1. Understand Business Problem}};
+		
+		% Step 2
+		\node[draw, fill=orange!20, rounded corners=5pt, below of=step1, minimum width=7cm, minimum height=1cm] (step2) 
+		{\textbf{2. Import Libraries (Pandas, Seaborn)}};
+		
+		% Step 3
+		\node[draw, fill=blue!20, rounded corners=5pt, below of=step2, minimum width=7cm, minimum height=1cm] (step3) 
+		{\textbf{3. Load Dataset (\texttt{pd.read\_csv()})}};
+		
+		% Step 4
+		\node[draw, fill=orange!20, rounded corners=5pt, below of=step3, minimum width=7cm, minimum height=1cm] (step4) 
+		{\textbf{4. Clean and Preprocess Data}};
+		
+		% Step 5
+		\node[draw, fill=blue!20, rounded corners=5pt, below of=step4, minimum width=7cm, minimum height=1cm] (step5) 
+		{\textbf{5. Statistical Summary}};
+		
+		% Step 6
+		\node[draw, fill=orange!20, rounded corners=5pt, below of=step5, minimum width=7cm, minimum height=1cm] (step6) 
+		{\textbf{6. Visualize and Interpret Data}};
+		
+		% Arrows
+		\draw[->] (step1) -- (step2);
+		\draw[->] (step2) -- (step3);
+		\draw[->] (step3) -- (step4);
+		\draw[->] (step4) -- (step5);
+		\draw[->] (step5) -- (step6);
+		
+	\end{tikzpicture}
+	\caption{Steps in Exploratory Data Analysis}
+	\label{fig:eda_steps}
+\end{figure}
+
+
+\subsubsection{Case Study: Air Passengers Dataset}
+
+In a practical application, the Heart Attack dataset from Kaggle was analyzed to predict the risk of heart attacks based on medical attributes\cite{Madendere_eda_visualization:2023}. Visualizations such as bar charts were employed to compare heart attack occurrences across genders, revealing that males had a higher risk compared to females. Such insights underscore the importance of data visualization in uncovering critical patterns within datasets \cite{Madendere_eda_visualization:2023}.
+
+\subsubsection{Conclusion}
+
+Data visualization is an indispensable tool in EDA, transforming raw data into comprehensible visual formats. By leveraging various visualization techniques, analysts can uncover hidden patterns, detect anomalies, and gain a deeper understanding of the data, ultimately leading to more informed decisions and strategies\cite{Madendere_eda_visualization:2023}.
+
+\subsubsection{Stationarity Testing in Time Series Analysis}
+
+Stationarity is a fundamental concept in time series analysis, referring to a stochastic process whose statistical properties, such as mean and variance, remain constant over time\cite{Madendere_eda_visualization:2023}. Detecting stationarity is crucial because many time series models, including ARIMA, assume that the underlying data is stationary. Non-stationary data can lead to unreliable and spurious results, making stationarity testing an essential preliminary step in time series modeling \cite{Projectguru_stationarity:2024}.
+
+\subsubsection{Understanding Stationarity}
+
+A time series is considered stationary if its statistical properties do not change over time. This implies that the mean, variance, and autocorrelation structure remain constant throughout the series. Stationarity ensures that the time series behaves consistently over time, which is a prerequisite for many forecasting models \cite{Projectguru_stationarity:2024}.
+
+\subsubsection{Importance of Stationarity Testing}
+
+Testing for stationarity helps in:
+
+\begin{itemize}
+	\item \textbf{Model Selection}: Many time series models require stationary data. Identifying non-stationarity informs the need for data transformation.
+	\item \textbf{Accurate Forecasting}: Stationary data leads to more reliable and accurate forecasts.
+	\item \textbf{Avoiding Spurious Results}: Non-stationary data can produce misleading statistical inferences, making stationarity testing vital \cite{Projectguru_stationarity:2024}.
+\end{itemize}
+
+\subsubsection{Methods for Testing Stationarity}
+
+Several statistical tests are employed to assess the stationarity of a time series:
+
+\begin{enumerate}
+	\item \textbf{Augmented Dickey-Fuller (ADF) Test}: This test examines the null hypothesis that a unit root is present in the time series, indicating non-stationarity. A significant test result suggests stationarity \cite{Projectguru_stationarity:2024}.
+	
+	\item \textbf{Phillips-Perron (PP) Test}: Similar to the ADF test, the PP test accounts for serial correlation and heteroskedasticity in the error terms, providing a more robust assessment of stationarity \cite{Projectguru_stationarity:2024}.
+	
+	\item \textbf{Kwiatkowski-Phillips-Schmidt-Shin (KPSS) Test}: Contrary to the ADF and PP tests, the KPSS test assumes stationarity as the null hypothesis. A significant result indicates the presence of a unit root, suggesting non-stationarity \cite{Projectguru_stationarity:2024}.
+\end{enumerate}
+
+\subsubsection{Transforming Non-Stationary Data}
+
+If a time series is found to be non-stationary, various techniques can be applied to achieve stationarity:
+
+\begin{itemize}
+	\item \textbf{Differencing}: Subtracting the previous observation from the current one to remove trends and stabilize the mean.
+	\item \textbf{Log Transformation}: Applying a logarithmic transformation to stabilize the variance.
+	\item \textbf{Detrending}: Removing deterministic trends from the data.
+	\item \textbf{Seasonal Adjustment}: Eliminating seasonal effects to achieve stationarity \cite{Projectguru_stationarity:2024}.
+\end{itemize}
+
+\subsubsection{Conclusion}
+
+Stationarity testing is a critical step in time series analysis, ensuring that the data meets the assumptions required for reliable modeling and forecasting. By identifying and transforming non-stationary data, analysts can apply appropriate models to generate accurate and meaningful insights.
+
+\subsubsection{Rolling Statistics in Time Series Analysis}
+
+Rolling statistics, also known as moving or running statistics, are techniques used in time series analysis to compute statistical measures over a fixed-size window that moves sequentially through the data. This approach allows analysts to observe how statistical properties evolve over time, providing insights into trends, seasonality, and structural changes within the dataset \cite{Mathworks_rolling_window:2023}.
+
+\subsubsection{Definition and Purpose}
+
+A rolling window involves selecting a subset of consecutive data points of a specified size (e.g., 7 days, 30 observations) and calculating a statistic—such as mean, sum, or standard deviation—for that subset. As the window moves forward by one time unit, the oldest data point is excluded, and the newest one is included. This process continues until the end of the dataset is reached \cite{Milvus:2023}.
+
+The primary purposes of rolling statistics include:
+
+\begin{itemize}
+	\item \textbf{Trend Analysis}: Identifying underlying trends by smoothing out short-term fluctuations.
+	\item \textbf{Volatility Measurement}: Assessing the variability of data over time.
+	\item \textbf{Anomaly Detection}: Spotting outliers or sudden changes in the data.
+	\item \textbf{Model Stability Assessment}: Evaluating the consistency of model parameters over different time periods \cite{Mathworks_rolling_window:2023}.
+\end{itemize}
+
+\subsubsection{Common Rolling Statistics}
+
+Several statistical measures can be computed using rolling windows:
+
+\begin{itemize}
+	\item \textbf{Rolling Mean (Simple Moving Average)}: Calculates the average of data points within the window, helping to smooth out noise and highlight trends \cite{Statology:2025}.
+	\item \textbf{Rolling Standard Deviation}: Measures the dispersion of data points within the window, indicating periods of high or low volatility.
+	\item \textbf{Rolling Sum}: Computes the total of data points within the window, useful for cumulative analyses\cite{Statology:2025}.
+	\item \textbf{Rolling Median}: Determines the median value within the window, providing a robust measure against outliers.
+\end{itemize}
+
+\subsubsection{Implementation Considerations}
+
+When applying rolling statistics, several factors should be considered:
+
+\begin{itemize}
+	\item \textbf{Window Size Selection}: The choice of window size affects the sensitivity and smoothness of the resulting statistics. Smaller windows capture short-term variations, while larger windows emphasize longer-term trends\cite{Mathworks_rolling_window:2023}.
+	\item \textbf{Edge Handling}: At the beginning of the time series, the window may not be fully populated, requiring strategies such as padding or adjusting the window size.
+	\item \textbf{Computational Efficiency}: For large datasets, efficient computation methods are necessary to handle the moving calculations without significant performance degradation \cite{Mathworks_rolling_window:2023}.
+\end{itemize}
+
+\subsubsection{Applications in Time Series Analysis}
+
+Rolling statistics are widely used in various domains:
+
+\begin{itemize}
+	\item \textbf{Finance}: Monitoring moving averages for stock prices to inform trading strategies\cite{Mathworks_rolling_window:2023}.
+	\item \textbf{Economics}: Analyzing rolling GDP growth rates to assess economic performance.
+	\item \textbf{Quality Control}: Tracking rolling defect rates in manufacturing processes.
+	\item \textbf{Environmental Science}: Observing rolling temperature averages to study climate patterns\cite{Mathworks_rolling_window:2023}.
+\end{itemize}
+
+\subsubsection{Conclusion}
+
+Rolling statistics provide a dynamic view of time series data, enabling analysts to detect patterns, assess variability, and monitor changes over time. By applying rolling measures, one can gain deeper insights into the temporal behavior of data, facilitating more informed decision-making and forecasting\cite{Dickey_fuller:1979}.
+\subsubsection{Dickey-Fuller Test for Stationarity}
+
+The Dickey-Fuller (DF) test is a widely used statistical method to determine whether a time series is stationary. Stationarity is a fundamental assumption in many time series forecasting models, including ARIMA, and refers to a property whereby the statistical characteristics of a series such as mean, variance, and autocorrelation are constant over time \cite{Dickey_fuller:1979}.
+
+\subsubsection{Theoretical Background}
+
+The Dickey-Fuller test is based on the autoregressive (AR) model of order 1, represented as:
+
+\begin{equation}
+	y_t = \rho y_{t-1} + \varepsilon_t
+\end{equation}
+
+To test for stationarity, this model is transformed into a regression form by subtracting \( y_{t-1} \) from both sides:
+
+\begin{equation}
+	\Delta y_t = \alpha y_{t-1} + \varepsilon_t
+\end{equation}
+
+where \( \Delta y_t = y_t - y_{t-1} \), and \( \alpha = \rho - 1 \). The null hypothesis (\( H_0 \)) is that \( \alpha = 0 \), which implies a unit root and thus a non-stationary time series. The alternative hypothesis (\( H_1 \)) is \( \alpha < 0 \), indicating stationarity \cite{Fuller:2009}.
+
+\subsubsection{Augmented Dickey-Fuller (ADF) Test}
+
+The basic Dickey-Fuller test assumes that the error term \( \varepsilon_t \) is white noise. However, in practical scenarios, this assumption may not hold. To address this, the Augmented Dickey-Fuller (ADF) test extends the DF test by including lagged differences of the dependent variable to account for higher-order autocorrelation:
+
+\begin{equation}
+	\Delta y_t = \alpha y_{t-1} + \sum_{i=1}^p \beta_i \Delta y_{t-i} + \varepsilon_t
+\end{equation}
+
+Here, \( p \) is the number of lagged difference terms included to ensure that the residuals are white noise \cite{Gujarati:2009}.
+
+\subsubsection{Interpretation of Results}
+
+The ADF test yields a test statistic and a set of critical values. If the test statistic is less than the critical value, the null hypothesis of a unit root is rejected, indicating that the series is stationary. Otherwise, the series is considered non-stationary \cite{Brook:2014}.
+
+\subsubsection{Use in Time Series Analysis}
+
+The Dickey-Fuller test is essential for:
+
+\begin{itemize}
+	\item Validating the assumptions of ARIMA models.
+	\item Preprocessing time series data by guiding differencing procedures.
+	\item Identifying the presence of unit roots which may affect forecasting accuracy.
+\end{itemize}
+
+\subsubsection{Conclusion}
+
+The Dickey-Fuller and Augmented Dickey-Fuller tests are cornerstone techniques for stationarity testing in time series analysis. By formally evaluating whether a series contains a unit root, these tests help ensure the appropriate model is chosen for accurate forecasting and inference\cite{Raja:2023}.
+
+\subsection{Model Selection and Training}
+
+Model selection and training are pivotal steps in the machine learning pipeline, determining the efficacy and accuracy of predictive models. The process involves choosing an appropriate algorithm that aligns with the problem's nature and the dataset's characteristics, followed by training the model to learn patterns from the data \cite{Raja:2023}.
+
+\subsubsection{Types of Machine Learning Models}
+
+Understanding the categories of machine learning models is essential:
+
+\begin{itemize}
+	\item \textbf{Supervised Learning}: Models are trained on labeled datasets, learning to predict outcomes based on input features. Examples include linear regression, decision trees, and neural networks\cite{Raja:2023}.
+	\item \textbf{Unsupervised Learning}: Models identify patterns or groupings in unlabeled data. Clustering algorithms like K-means fall into this category.
+	\item \textbf{Reinforcement Learning}: Models learn optimal actions through trial and error, receiving feedback in the form of rewards or penalties \cite{Raja:2023}.
+\end{itemize}
+
+\subsubsection{Choosing the Right Model}
+
+Selecting the appropriate model depends on several factors:
+
+\begin{itemize}
+	\item \textbf{Dataset Size}: Simpler models like logistic regression may perform well on smaller datasets, while complex models like neural networks require larger datasets to generalize effectively\cite{Raja:2023}.
+	\item \textbf{Problem Complexity}: Complex problems with nonlinear relationships may necessitate advanced models such as support vector machines or deep learning architectures.
+	\item \textbf{Interpretability}: In scenarios where model transparency is crucial, models like decision trees are preferred over black-box models \cite{Raja:2023}.
+\end{itemize}
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[>=latex, thick, font=\small]
+		
+		% Dataset Size
+		\node[draw, fill=blue!15, rounded corners=5pt, minimum width=7cm, minimum height=1cm] (size) at (0,3) 
+		{\textbf{Dataset Size}};
+		\node at (0,2.3) {\scriptsize Use simple models for small data, complex ones for large sets};
+		
+		% Problem Complexity
+		\node[draw, fill=orange!20, rounded corners=5pt, minimum width=7cm, minimum height=1cm] (complexity) at (0,1) 
+		{\textbf{Problem Complexity}};
+		\node at (0,0.3) {\scriptsize Use advanced models for nonlinear relationships};
+		
+		% Interpretability
+		\node[draw, fill=green!20, rounded corners=5pt, minimum width=7cm, minimum height=1cm] (interpret) at (0,-1) 
+		{\textbf{Interpretability}};
+		\node at (0,-1.7) {\scriptsize Choose transparent models like decision trees when needed};
+		
+		% Arrows
+		\draw[->] (size) -- (complexity);
+		\draw[->] (complexity) -- (interpret);
+		
+	\end{tikzpicture}
+	\caption{Criteria for Model Selection}
+	\label{fig:model_selection_simple}
+\end{figure}
+
+
+
+\subsubsection{Training the Model}
+
+Training involves feeding the model with data and allowing it to adjust its parameters to minimize prediction errors. The process typically includes:
+
+\begin{enumerate}
+	\item \textbf{Data Splitting}: Dividing the dataset into training and testing subsets to evaluate model performance.
+	\item \textbf{Model Fitting}: Applying algorithms to learn from the training data\cite{Raja:2023}.
+	\item \textbf{Evaluation}: Assessing the model's accuracy and generalization capability using the testing data \cite{Raja:2023}.
+\end{enumerate}
+
+For instance, training a logistic regression model using Python's Scikit-learn library involves:
+
+\lstinputlisting[style=mypython, caption={Example}, label={lst:DD}]{../Doxygen_Report_Codes/DocumentationDevelopment/DocumentationDevelopment.py}
+
+This script splits the data, trains the model, and evaluates its accuracy.
+
+\subsubsection{Conclusion}
+
+Effective model selection and training are critical for developing robust machine learning applications. By carefully considering the problem type, dataset characteristics, and model requirements, practitioners can build models that perform well and provide valuable insights \cite{Raja:2023}.
+\subsection{Time Series Forecasting}
+
+Time series forecasting is a statistical technique that utilizes historical time-stamped data to predict future values. This method is pivotal in various domains, including finance, supply chain management, and energy consumption, where anticipating future trends is essential for strategic planning \cite{Despot:2025}.
+
+\subsubsection{Fundamentals of Time Series Forecasting}
+
+At its core, time series forecasting involves analyzing past observations to model and predict future data points. The process typically encompasses:
+
+\begin{itemize}
+	\item \textbf{Trend Analysis}: Identifying long-term increases or decreases in the data\cite{Raja:2023}.
+	\item \textbf{Seasonality Detection}: Recognizing patterns that repeat over regular intervals.
+	\item \textbf{Noise Reduction}: Filtering out random variations to focus on significant patterns.
+\end{itemize}
+
+Understanding these components allows for the development of models that can accurately forecast future values based on historical patterns \cite{Despot:2025}.
+
+\subsubsection{Common Forecasting Methods}
+
+Several methodologies are employed in time series forecasting, each with its strengths:
+
+\begin{itemize}
+	\item \textbf{Autoregressive Integrated Moving Average (ARIMA)}: Combines autoregression, differencing, and moving averages to model time series data\cite{Despot:2025}.
+	\item \textbf{Exponential Smoothing}: Applies weighted averages of past observations, with the weights decaying exponentially over time.
+	\item \textbf{Machine Learning Models}: Techniques like Long Short-Term Memory (LSTM) networks and Facebook's Prophet model can capture complex patterns and seasonality in data \cite{Despot:2025}.
+\end{itemize}
+
+The choice of method depends on the specific characteristics of the dataset and the forecasting objectives.
+
+\subsubsection{Applications of Time Series Forecasting}
+
+Time series forecasting is instrumental in various real-world applications:
+
+\begin{itemize}
+	\item \textbf{Financial Markets}: Predicting stock prices and economic indicators\cite{Despot:2025}.
+	\item \textbf{Inventory Management}: Anticipating product demand to optimize stock levels.
+	\item \textbf{Energy Sector}: Forecasting electricity consumption to manage grid operations efficiently \cite{Despot:2025}.
+\end{itemize}
+
+These applications demonstrate the versatility and importance of accurate forecasting in decision-making processes.
+
+\subsubsection{Challenges and Considerations}
+
+While time series forecasting offers significant benefits, it also presents challenges:
+
+\begin{itemize}
+	\item \textbf{Data Quality}: Incomplete or noisy data can impair model accuracy\cite{Despot:2025}.
+	\item \textbf{Model Selection}: Choosing the appropriate model requires understanding the data's underlying patterns.
+	\item \textbf{Computational Complexity}: Advanced models may demand substantial computational resources \cite{Despot:2025}.
+\end{itemize}
+
+Addressing these challenges is crucial for developing reliable forecasting models.
+
+\subsubsection{Conclusion}
+
+Time series forecasting is a critical tool for predicting future events based on historical data\cite{Despot:2025}. By selecting suitable models and addressing potential challenges, organizations can leverage forecasting to inform strategic decisions and optimize operations \cite{Despot:2025}.
+\subsection{Evaluation of Forecasting Models}
+
+Assessing the accuracy of forecasting models is crucial to ensure reliable predictions and to compare the performance of different models. Various statistical measures are employed to quantify forecast errors, each with its own advantages and considerations \cite{Hyndman:2018}.
+
+\subsubsection{Common Accuracy Metrics}
+
+\begin{itemize}
+	\item \textbf{Mean Absolute Error (MAE)}: Calculates the average of the absolute differences between forecasted and actual values. It provides a straightforward interpretation of the average error magnitude.
+	\item \textbf{Root Mean Squared Error (RMSE)}: Computes the square root of the average squared differences between forecasts and actuals. RMSE penalizes larger errors more than MAE, making it sensitive to outliers\cite{Hyndman:2018}.
+	\item \textbf{Mean Absolute Percentage Error (MAPE)}: Expresses forecast errors as a percentage of the actual values, facilitating comparison across different scales. However, it can be problematic when actual values are close to zero.
+	\item \textbf{Mean Absolute Scaled Error (MASE)}: Introduced to address the limitations of MAPE, MASE scales the errors based on the in-sample MAE from a naive forecasting method, allowing for comparison across series with different scales and avoiding issues with zero values \cite{Hyndman:2018}.
+\end{itemize}
+
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[>=latex, thick, font=\small]
+		
+		% MAE
+		\node[draw, fill=blue!15, rounded corners=4pt, minimum width=9cm, minimum height=1.1cm] (mae) at (0,4) 
+		{\textbf{MAE} – Avg. of absolute errors, easy to interpret};
+		
+		% RMSE
+		\node[draw, fill=orange!20, rounded corners=4pt, minimum width=9cm, minimum height=1.1cm] (rmse) at (0,2.2) 
+		{\textbf{RMSE} – Penalizes large errors more (squared differences)};
+		
+		% MAPE
+		\node[draw, fill=green!20, rounded corners=4pt, minimum width=9cm, minimum height=1.1cm] (mape) at (0,0.4) 
+		{\textbf{MAPE} – Errors as \% of actuals; sensitive near zero};
+		
+		% MASE
+		\node[draw, fill=violet!20, rounded corners=4pt, minimum width=9cm, minimum height=1.1cm] (mase) at (0,-1.4) 
+		{\textbf{MASE} – Scale-independent; avoids MAPE issues};
+		
+		% Arrows
+		\draw[->] (mae) -- (rmse);
+		\draw[->] (rmse) -- (mape);
+		\draw[->] (mape) -- (mase);
+		
+	\end{tikzpicture}
+	\caption{Comparison of Forecast Error Metrics}
+	\label{fig:error_metrics}
+\end{figure}
+
+\subsubsection{Training and Test Sets}
+
+To objectively evaluate forecast accuracy, it is essential to assess model performance on data not used during model fitting. This involves splitting the available data into a training set, used to build the model, and a test set, used to evaluate its predictive performance. Such an approach ensures that the evaluation reflects the model's ability to generalize to unseen data \cite{Hyndman:2018}.
+
+\subsubsection{Cross-Validation for Time Series}
+
+Traditional cross-validation techniques are not directly applicable to time series data due to the temporal dependencies between observations. Instead, a method known as time series cross-validation or rolling forecasting origin is employed. This approach involves using a moving window to train the model and evaluate forecasts, thereby preserving the temporal order and providing a more accurate assessment of forecast performance over time \cite{Hyndman:2018}.
+
+\subsubsection{Conclusion}
+
+Evaluating forecasting models using appropriate accuracy metrics and validation techniques is vital for selecting the most suitable model for a given application. By understanding the strengths and limitations of each metric and employing rigorous validation methods, practitioners can ensure more reliable and accurate forecasts\cite{Hyndman:2018}.
+\section{Idea}
+
+The primary objective of this project is to develop a predictive model capable of accurately forecasting future air passenger numbers in Russia. Time series forecasting plays a vital role in various sectors, particularly in transportation, where understanding trends and anticipating demand is crucial \cite{Timescale_forecasting:2023}.
+
+\subsection{Understanding Historical Trends}
+
+Historical data provides insights into the evolving dynamics of air travel over time. Analyzing past passenger volumes enables identification of growth patterns, anomalies, and the long-term behavior of the air transportation sector \cite{Gozdemadendere:2023}. These insights form the foundation upon which predictive models are constructed.
+
+\subsection{Capturing Seasonality}
+
+Seasonality refers to recurring fluctuations that happen at consistent intervals, such as increased air travel during holidays or summer vacations. Detecting and quantifying these cyclical patterns is essential for improving forecast accuracy. Statistical methods such as SARIMA are especially effective in handling seasonal data \cite{Hyndman:2018}.
+
+\subsection{Modeling and Forecasting}
+
+Forecasting involves applying statistical and machine learning techniques to generate future projections based on historical and seasonal trends. Models such as ARIMA, SARIMA, and Exponential Smoothing are employed to capture both linear and seasonal components of the data. Model performance is evaluated using accuracy metrics to determine the best fit for the forecasting task \cite{Alizahidraja:2024}.
+
+\subsection{Applications of Forecasting Insights}
+
+The insights derived from predictive modeling have valuable real-world applications:
+
+\begin{itemize}
+	\item \textbf{Resource Planning:} Forecasts assist airlines and airports in efficiently allocating resources such as staff, aircraft, and infrastructure \cite{Techtarget_preparation:2023}.
+	
+	\item \textbf{Policy Making:} Government bodies can leverage demand predictions to design policies for infrastructure development and optimize national transportation strategies.
+	
+	\item \textbf{Business Strategy:} Airlines and investors can use forecasts to identify market trends, evaluate expansion opportunities, and make data-informed investment decisions.
+\end{itemize}
+
+Ultimately, this project contributes toward enhancing decision-making processes by offering a robust data-driven approach to understanding and forecasting air travel demand.
+\section{Machine Learning Pipeline}
+
+The machine learning pipeline is a structured framework guiding the development, training, and evaluation of predictive models. For time series forecasting, particularly in predicting air passenger numbers, the pipeline ensures systematic handling of data, rigorous model selection, and reliable forecasting. Each phase in the pipeline is crucial to maintaining data integrity, model accuracy, and ultimately, the quality of predictions \cite{Raja:2023, Hyndman:2018}.
+
+\subsection{Data Ingestion and Initial Processing}
+
+The first stage involves acquiring the dataset from the source—in this case, a historical record of Russian air passenger data spanning from 2007 to 2020. This raw data is usually stored in formats such as CSV or databases and must be loaded into the analysis environment (e.g., Python or R) \cite{Timescale_forecasting:2023}.
+
+During ingestion, it is essential to parse the date or time information correctly, as the temporal dimension forms the backbone of any time series analysis. Setting the appropriate datetime index allows for efficient manipulation and slicing of the dataset by time intervals. This process includes verifying data completeness and integrity, checking for duplicate entries, and ensuring the time series is continuous and regular \cite{Techtarget_preparation:2023}.
+
+\subsection{Data Preprocessing}
+
+Raw data often contains inconsistencies, missing values, or noise, which can adversely affect model performance. Data preprocessing aims to clean and transform the data into a format suitable for modeling. Key tasks in this phase include:
+
+\begin{itemize}
+	\item \textbf{Handling Missing Values:} Depending on the nature and extent of missing data, techniques such as interpolation, forward/backward filling, or imputation based on statistical methods are applied to maintain the continuity of the time series \cite{Techtarget_preparation:2024}.
+	\item \textbf{Data Type Correction:} Ensuring all variables have appropriate data types, especially time variables, to avoid computational errors \cite{Techtarget_preparation:2023}.
+	\item \textbf{Feature Engineering:} Additional features can be created to capture temporal patterns better. Common examples include extracting month, quarter, day of the week, or holidays, which can help the model learn seasonality and cyclical behaviors \cite{Raja:2023}.
+	\item \textbf{Normalization/Scaling:} While not always required for time series models, scaling features can be useful when combining multiple data sources or when models like neural networks are employed \cite{Raja:2023}.
+\end{itemize}
+
+\subsection{Exploratory Data Analysis (EDA)}
+
+EDA involves a detailed investigation of the dataset to understand underlying patterns and characteristics. Visualization techniques such as line plots, seasonal subseries plots, and autocorrelation plots help reveal trends, seasonal cycles, and irregular fluctuations \cite{Madendere_eda_visualization:2023}.
+
+Statistical summaries provide insights into the central tendency, variability, and distribution of the data, highlighting anomalies or outliers that may need special treatment.
+
+This step informs subsequent modeling choices by clarifying the complexity and nature of the time series \cite{Hyndman:2018}.
+
+\subsection{Stationarity Testing and Transformation}
+
+Most time series forecasting models require the data to be stationary—meaning the statistical properties (mean, variance) do not change over time. Stationarity is checked using:
+
+\begin{itemize}
+	\item \textbf{Rolling Statistics:} Calculating moving averages and moving standard deviations over fixed windows to observe stability \cite{Hyndman:2018}.
+	\item \textbf{Statistical Tests:} The Augmented Dickey-Fuller (ADF) test is commonly used to quantitatively assess stationarity by testing the presence of unit roots \cite{Hyndman:2018}.
+\end{itemize}
+
+If the series is non-stationary, transformations such as differencing, logarithmic transformation, or detrending are applied to stabilize the mean and variance \cite{Hyndman:2018}.
+
+\subsection{Model Selection and Training}
+
+Model selection is guided by the nature of the data and insights from EDA. Common models for time series forecasting include:
+
+\begin{itemize}
+	\item \textbf{ARIMA (AutoRegressive Integrated Moving Average):} Suitable for univariate time series with stationarity achieved via differencing \cite{Hyndman:2018}.
+	\item \textbf{SARIMA (Seasonal ARIMA):} Extends ARIMA to handle seasonal components \cite{Hyndman:2018}.
+	\item \textbf{Exponential Smoothing Models:} Such as Holt-Winters, which capture trends and seasonality through smoothing parameters \cite{Hyndman:2018}.
+	\item \textbf{Machine Learning Models:} Such as Random Forests or Neural Networks, applied after feature engineering \cite{Raja:2023}.
+\end{itemize}
+
+Training involves fitting the selected model to the historical data and tuning hyperparameters. Tools like grid search and analyzing Autocorrelation Function (ACF) and Partial Autocorrelation Function (PACF) plots aid in identifying optimal parameters (e.g., lag orders p, d, q in ARIMA) \cite{Raja:2023}.
+
+Model diagnostics, including residual analysis, help assess goodness-of-fit and identify model inadequacies \cite{Hyndman:2018}.
+
+\subsection{Forecasting}
+
+After training, the model is used to generate predictions for future time points. Forecast horizons can vary depending on the application, ranging from short-term (weeks or months) to long-term (years) \cite{Timescale_forecasting:2023}.
+
+Forecast outputs include point estimates as well as confidence intervals to quantify uncertainty.
+
+Visualizations of the forecasts against actual historical data aid in interpreting the model's predictive power and seasonal trends \cite{Madendere_eda_visualization:2023}.
+
+\subsection{Evaluation}
+
+Evaluation of forecasting models is vital to understand their accuracy and reliability. Common metrics include:
+
+\begin{itemize}
+	\item \textbf{Mean Absolute Error (MAE):} Average absolute difference between predicted and actual values \cite{Hyndman:2018}.
+	\item \textbf{Root Mean Squared Error (RMSE):} Penalizes larger errors more heavily, providing a sense of variance in predictions \cite{Hyndman:2018}.
+	\item \textbf{Mean Absolute Percentage Error (MAPE):} Expresses accuracy as a percentage, allowing intuitive comparison across datasets \cite{Hyndman:2018}.
+\end{itemize}
+
+Cross-validation techniques, such as rolling or sliding windows, are used to mimic real-world forecasting scenarios by training and testing on different time segments \cite{Hyndman:2018}.
+
+The evaluation phase informs decisions on model improvements or the need to explore alternative modeling approaches \cite{Raja:2023}.

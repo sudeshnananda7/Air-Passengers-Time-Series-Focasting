@@ -1,0 +1,975 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_namespace_air_passengerscode__doxygen__full" xml:lang="en-US">
+<title>AirPassengerscode_doxygen_full Namespace Reference</title>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary></indexterm>
+<simplesect>
+    <title>Functions    </title>
+        <itemizedlist>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1a313d598a9e97ca2f43c7cb3ffd04902c">create_dashboard</link> (<link linkend="_namespace_air_passengerscode__doxygen__full_1ac240cd5527c8b6070d2b2e08ca1e2fb9">png_files</link>, output_file=&apos;passenger_analysis_dashboard.html&apos;)</para>
+
+<para>Brief description of the <computeroutput>create_dashboard</computeroutput> function. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<simplesect>
+    <title>Variables    </title>
+        <itemizedlist>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1a32a75b44fa28504440c8306afe15c906">df</link> = pd.read_csv(&apos;russian_passenger_air_service_2.csv&apos;, parse_dates=[&apos;Month&apos;])</para>
+
+<para>Load dataset from CSV with appropriate error handling. </para>
+</listitem>
+            <listitem><para>list <link linkend="_namespace_air_passengerscode__doxygen__full_1a45e04ef88462eaa8997fccc5152b15f1">monthly_data</link> = []</para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1a58b192f21b9f711d4d53046190e1452f">month_name</link> = pd.to_datetime(str(month_num), <link linkend="_namespace_air_passengerscode__doxygen__full_1a4d7352bd70c55a7169bbba8d25932cd1">format</link>=&apos;%m&apos;).strftime(&apos;%B&apos;)</para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1a299959b4c7b77645f9e7a1609054be1f">month_df</link> = <link linkend="_namespace_air_passengerscode__doxygen__full_1a32a75b44fa28504440c8306afe15c906">df</link>[[&apos;Airport name&apos;, &apos;Year&apos;, <link linkend="_namespace_air_passengerscode__doxygen__full_1a58b192f21b9f711d4d53046190e1452f">month_name</link>]].copy()</para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1a4d7352bd70c55a7169bbba8d25932cd1">format</link></para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1aadb62ceead1971db8bfca3e3cf34ede1">errors</link></para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1a84f184619919d79c46a01a4c9a92b43f">figsize</link></para>
+
+<para>Visualization block. </para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1aa51cf8480472465c2f8baf9ac2fff677">bins</link></para>
+
+<para>Visualization block. </para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1a195e98b63c60344d07e6c775f82b5de8">airport_data</link> = <link linkend="_namespace_air_passengerscode__doxygen__full_1a32a75b44fa28504440c8306afe15c906">df</link>[<link linkend="_namespace_air_passengerscode__doxygen__full_1a32a75b44fa28504440c8306afe15c906">df</link>[&apos;Airport name&apos;] == airport]</para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1ae986902a94d35b81a68c2381cc8cd6dd">label</link></para>
+
+<para>Visualization block. </para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1a291a23bdcea593cae2143df64515bcf6">rotation</link></para>
+
+<para>Visualization block. </para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1a48b924b2bcf693a6ad7e1eebf13dc466">result</link> = seasonal_decompose(<link linkend="_namespace_air_passengerscode__doxygen__full_1a32a75b44fa28504440c8306afe15c906">df</link>[&apos;Passengers&apos;], <link linkend="_namespace_air_passengerscode__doxygen__full_1a2f3277d127fdcff330fc64119a28a097">model</link>=&apos;additive&apos;, period=12)</para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1abbfee608f4cb0d4a67749ff7612c280a">train</link></para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1a01c10bb586c7475fbeb8918352e87898">test</link></para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1a395a92d74f3cdc71ac8efae50cddb38f">test_size</link></para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1ab76457f5de15bcc2c40e6eff25ca378c">shuffle</link></para>
+</listitem>
+            <listitem><para>tuple <link linkend="_namespace_air_passengerscode__doxygen__full_1a3b8b76123ac0404ef4edf2977572d4ba">order</link> = (1, 1, 1)</para>
+
+<para>SARIMA model non-seasonal order (p, d, q). </para>
+</listitem>
+            <listitem><para>tuple <link linkend="_namespace_air_passengerscode__doxygen__full_1a04468a919d80cf51b3e0ced2e0faebeb">seasonal_order</link> = (1, 1, 1, 12)</para>
+
+<para>SARIMA model seasonal order (P, D, Q, s). </para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1a2f3277d127fdcff330fc64119a28a097">model</link> = SARIMAX(<link linkend="_namespace_air_passengerscode__doxygen__full_1abbfee608f4cb0d4a67749ff7612c280a">train</link>[&apos;Passengers_diff&apos;], <link linkend="_namespace_air_passengerscode__doxygen__full_1a3b8b76123ac0404ef4edf2977572d4ba">order</link>=<link linkend="_namespace_air_passengerscode__doxygen__full_1a3b8b76123ac0404ef4edf2977572d4ba">order</link>, <link linkend="_namespace_air_passengerscode__doxygen__full_1a04468a919d80cf51b3e0ced2e0faebeb">seasonal_order</link>=<link linkend="_namespace_air_passengerscode__doxygen__full_1a04468a919d80cf51b3e0ced2e0faebeb">seasonal_order</link>)</para>
+
+<para>Define and instantiate the SARIMAX model. </para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1a0f2efad90f99136988579a76853a9470">results</link> = model.fit(maxiter=100)</para>
+
+<para>Fit the SARIMA model to training data. </para>
+</listitem>
+            <listitem><para>list <link linkend="_namespace_air_passengerscode__doxygen__full_1ac24e51921a7cdcc5abf5147b390c5160">p</link> = [0, 1, 2]</para>
+</listitem>
+            <listitem><para>list <link linkend="_namespace_air_passengerscode__doxygen__full_1a8d71025561ee9957e5896c4cf3996b78">d</link> = [0, 1]</para>
+</listitem>
+            <listitem><para>list <link linkend="_namespace_air_passengerscode__doxygen__full_1a484f2d6e32344f4b2bc3ae25f8956b77">q</link> = [0, 1, 2]</para>
+</listitem>
+            <listitem><para>list <link linkend="_namespace_air_passengerscode__doxygen__full_1a39f51963ddebc44b47a25788547d7906">P</link> = [0, 1]</para>
+</listitem>
+            <listitem><para>list <link linkend="_namespace_air_passengerscode__doxygen__full_1a3b8718bb3df01db286dacd5840467115">D</link> = [0, 1]</para>
+</listitem>
+            <listitem><para>list <link linkend="_namespace_air_passengerscode__doxygen__full_1a1df58df65db0175ed7268de90bc08c79">Q</link> = [0, 1]</para>
+</listitem>
+            <listitem><para>list <link linkend="_namespace_air_passengerscode__doxygen__full_1a85f707e762df969239d5c5cbf5c55b45">s</link> = [12]</para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1ac84782906de4b875b3a0ceb94d09c0f2">pdq</link> = list(itertools.product(<link linkend="_namespace_air_passengerscode__doxygen__full_1ac24e51921a7cdcc5abf5147b390c5160">p</link>, <link linkend="_namespace_air_passengerscode__doxygen__full_1a8d71025561ee9957e5896c4cf3996b78">d</link>, <link linkend="_namespace_air_passengerscode__doxygen__full_1a484f2d6e32344f4b2bc3ae25f8956b77">q</link>))</para>
+</listitem>
+            <listitem><para>list <link linkend="_namespace_air_passengerscode__doxygen__full_1a34ceb0f534583cd736019d3fc6e056bb">seasonal_pdq</link> = [(<link linkend="_namespace_air_passengerscode__doxygen__full_1ac519730eb7a6700320b6304d442c1600">x</link>[0], <link linkend="_namespace_air_passengerscode__doxygen__full_1ac519730eb7a6700320b6304d442c1600">x</link>[1], <link linkend="_namespace_air_passengerscode__doxygen__full_1ac519730eb7a6700320b6304d442c1600">x</link>[2], 12) for <link linkend="_namespace_air_passengerscode__doxygen__full_1ac519730eb7a6700320b6304d442c1600">x</link> in list(itertools.product(<link linkend="_namespace_air_passengerscode__doxygen__full_1a39f51963ddebc44b47a25788547d7906">P</link>, <link linkend="_namespace_air_passengerscode__doxygen__full_1a3b8718bb3df01db286dacd5840467115">D</link>, <link linkend="_namespace_air_passengerscode__doxygen__full_1a1df58df65db0175ed7268de90bc08c79">Q</link>))]</para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1a6f4add299d2f1764ccb9224c4ddff2e2">best_params</link> = None</para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1ad0e45dc23a5d463b214aea0819aada1f">best_rmse</link> = float(&apos;inf&apos;)</para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1aaf724b9487eba2b6bf7323cea885e8fc">pred</link> = results.get_prediction(start=len(<link linkend="_namespace_air_passengerscode__doxygen__full_1abbfee608f4cb0d4a67749ff7612c280a">train</link>), end=len(<link linkend="_namespace_air_passengerscode__doxygen__full_1a32a75b44fa28504440c8306afe15c906">df</link>)-1)</para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1a8d2ce44273a0199dec5ce6ee27fa2459">predictions</link> = pred.predicted_mean</para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1a637845e496c57974ebf8b04efa6f8df4">rmse</link> = np.sqrt(mean_squared_error(<link linkend="_namespace_air_passengerscode__doxygen__full_1a01c10bb586c7475fbeb8918352e87898">test</link>[&apos;Passengers_diff&apos;], <link linkend="_namespace_air_passengerscode__doxygen__full_1a8d2ce44273a0199dec5ce6ee27fa2459">predictions</link>))</para>
+</listitem>
+            <listitem><para>dict <link linkend="_namespace_air_passengerscode__doxygen__full_1a76901be83a42aa1de68f55b99e2f0b85">data</link></para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1af8133e62ebbd762d80dc429193619578">kde</link></para>
+
+<para>Visualization block. </para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1ae9e4d999eb8516b722131fceeac12b63">True</link></para>
+
+<para>Visualization block. </para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1a8e6bf62bd351bbf0384092020a08b2d2">color</link></para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1ac519730eb7a6700320b6304d442c1600">x</link></para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1a1f24a98c79571966275fff4e6afa2d3c">palette</link></para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1ad978ecea1c840d3024e68e58c28b79ab">fig1</link></para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1ada99186f3253d18fa35ef0970a599a82">ax1</link></para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1a6a5e2000e8c45eff823fb9cadfcba98d">ax</link></para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1ac85568adc32b8209b5c04c7e5e074d3f">fig2</link></para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1a86c11c3189aab16c8ce384975361691b">ax2</link></para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1aaf1c2e06a9c61b167b780a59bba7eb9d">fig3</link> = result.plot()</para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1a1c28bfe0c78a3743684d21818cbfcc3a">y</link></para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1a54240dab911e8d16b7ca2c4d17e8c51b">rect</link></para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1a346c948744c241e9d6949164b12b1f3a">fig4</link></para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1a812252319644b686312a61529dbfe7f8">ax4</link></para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1ab3339caf89bfb3122330a9a59f359a7d">train_data</link> = <link linkend="_namespace_air_passengerscode__doxygen__full_1a32a75b44fa28504440c8306afe15c906">df</link>[&apos;Passengers&apos;]</para>
+
+<para>Suppress warnings during model fitting or processing. </para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1a2aad746163aacb29efa51dac2b08978c">fitted_model</link> = model.fit(disp=False)</para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1aa218d7ae14ab6c381bd0566da4a2838a">forecast_1_year</link> = fitted_model.get_forecast(steps=12)</para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1a550436669d73cd898ebc511b94f28ed1">forecast_3_years</link> = fitted_model.get_forecast(steps=36)</para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1a43c0ed5c9968baf9c2685e3345add94e">forecast_5_years</link> = fitted_model.get_forecast(steps=60)</para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1ad88a479229aed062fa0280937fb75b79">freq</link> = df.index.freq</para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1a985a83933836a63aeb925f8365573a15">forecast_start</link> = pd.Timestamp(&apos;2020-01-01&apos;)</para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1a27a9743ffa8f2de6374a016b8b66df73">forecast_dates_1yr</link> = pd.date_range(start=<link linkend="_namespace_air_passengerscode__doxygen__full_1a985a83933836a63aeb925f8365573a15">forecast_start</link>, periods=12, <link linkend="_namespace_air_passengerscode__doxygen__full_1ad88a479229aed062fa0280937fb75b79">freq</link>=<link linkend="_namespace_air_passengerscode__doxygen__full_1ad88a479229aed062fa0280937fb75b79">freq</link>)</para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1ab0082311ffeadf0b9265e995b43d5908">forecast_dates_3yr</link> = pd.date_range(start=<link linkend="_namespace_air_passengerscode__doxygen__full_1a985a83933836a63aeb925f8365573a15">forecast_start</link>, periods=36, <link linkend="_namespace_air_passengerscode__doxygen__full_1ad88a479229aed062fa0280937fb75b79">freq</link>=<link linkend="_namespace_air_passengerscode__doxygen__full_1ad88a479229aed062fa0280937fb75b79">freq</link>)</para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1a3bf28b610d15b6c38f392cbf36b76148">forecast_dates_5yr</link> = pd.date_range(start=<link linkend="_namespace_air_passengerscode__doxygen__full_1a985a83933836a63aeb925f8365573a15">forecast_start</link>, periods=60, <link linkend="_namespace_air_passengerscode__doxygen__full_1ad88a479229aed062fa0280937fb75b79">freq</link>=<link linkend="_namespace_air_passengerscode__doxygen__full_1ad88a479229aed062fa0280937fb75b79">freq</link>)</para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1a9b03b64ef59282c42c8c5a20ec2b4929">fig</link></para>
+
+<para>Visualization block. </para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1a002ffc4ebc8ba7dec795af92a357c887">axes</link></para>
+
+<para>Visualization block. </para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1a98f96d3ebc9a65d4791770b51125159e">fontsize</link></para>
+
+<para>Visualization block. </para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1afdfee8802879cdf625d60e04c42a9fe5">fontweight</link></para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1a61f7ac1490a92adeb1870cc3eebcfd45">recent_data</link> = df.loc[df.index &gt;= &apos;2015-01-01&apos;] if any(df.index &gt;= &apos;2015-01-01&apos;) else df.iloc[-60:]</para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1adf2bc77d1bb73fb500f85eb0e7bcc8f7">linewidth</link></para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1a79db62e33bc7f5c6e6b45b3d1855d308">linestyle</link></para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1aa17acfdd3948e0be8a89f9403881b3c8">alpha</link></para>
+
+<para>Visualization block. </para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1ac7fd197ce8b0cbed52637ed404e54a3e">markersize</link></para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1a57b95177177a4406d744270e25c0a6a7">axis</link></para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1a67fc41c9ee544573439ddd69679419e1">dpi</link></para>
+
+<para>Visualization block. </para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1a8979bbb5aa22fa72e6da5a92414bb5c7">bbox_inches</link></para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1acb65c0fa233f48f5ebe99df4c46ba0f7">forecast_2021_2022</link> = forecast_3_years.predicted_mean[12:36]</para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1ad8d094e8a6a82a2eeb2ae6aefb77c8f4">forecast_2023_2024</link> = forecast_5_years.predicted_mean[36:60]</para>
+</listitem>
+            <listitem><para>dict <link linkend="_namespace_air_passengerscode__doxygen__full_1a38d19705d47b07b9126c43744915321d">yearly_forecasts</link></para>
+</listitem>
+            <listitem><para>list <link linkend="_namespace_air_passengerscode__doxygen__full_1ac240cd5527c8b6070d2b2e08ca1e2fb9">png_files</link></para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1ab6dd6877ac268d997c18e2aebb4b3de4">dashboard_file</link> = <link linkend="_namespace_air_passengerscode__doxygen__full_1a313d598a9e97ca2f43c7cb3ffd04902c">create_dashboard</link>(<link linkend="_namespace_air_passengerscode__doxygen__full_1ac240cd5527c8b6070d2b2e08ca1e2fb9">png_files</link>)</para>
+
+<para>Generate an interactive HTML dashboard from saved plot images. </para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1a326159211358b4407ab6829ef353c44a">encoding</link></para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1a8ac5bc843c0bb51d048e4b7c6d40c6a5">html_content</link> = f.read()</para>
+</listitem>
+            <listitem><para><link linkend="_namespace_air_passengerscode__doxygen__full_1a54001f1e7352b4af98126188a4bade97">file_path</link> = os.path.abspath(<link linkend="_namespace_air_passengerscode__doxygen__full_1ab6dd6877ac268d997c18e2aebb4b3de4">dashboard_file</link>)</para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<section>
+<title>Function Documentation</title>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a313d598a9e97ca2f43c7cb3ffd04902c"/><section>
+    <title>create_dashboard()</title>
+<indexterm><primary>create_dashboard</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>create_dashboard</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.create_dashboard ( png_files,  output_file = <computeroutput>&apos;passenger_analysis_dashboard.html&apos;</computeroutput>
+)</computeroutput></para><para>
+
+<para>Brief description of the <computeroutput>create_dashboard</computeroutput> function. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>png_files</entry><entry>
+<para>Description of png_files. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>output_file=&apos;passenger_analysis_dashboard.html&apos;</entry><entry>
+<para>Description of output_file=&apos;passenger_analysis_dashboard.html&apos;. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>Description of the return value.</para>
+</formalpara>
+<literallayout><computeroutput>Creates an interactive dashboard HTML file displaying PNG images
+
+Args:
+    png_files (list): List of PNG file paths
+    output_file (str): Output HTML file name
+</computeroutput></literallayout> </para>
+<para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00857">857</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+</section>
+<section>
+<title>Variable Documentation</title>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a195e98b63c60344d07e6c775f82b5de8"/><section>
+    <title>airport_data</title>
+<indexterm><primary>airport_data</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>airport_data</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.airport_data = <link linkend="_namespace_air_passengerscode__doxygen__full_1a32a75b44fa28504440c8306afe15c906">df</link>[<link linkend="_namespace_air_passengerscode__doxygen__full_1a32a75b44fa28504440c8306afe15c906">df</link>[&apos;Airport name&apos;] == airport]</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00141">141</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1aa17acfdd3948e0be8a89f9403881b3c8"/><section>
+    <title>alpha</title>
+<indexterm><primary>alpha</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>alpha</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.alpha</computeroutput></para><para>
+
+<para>Visualization block. </para>
+</para>
+
+<para>Visualization block.</para>
+
+<para>Visualization block.</para>
+
+<para>Visualization block. </para>
+<para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00685">685</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a6a5e2000e8c45eff823fb9cadfcba98d"/><section>
+    <title>ax</title>
+<indexterm><primary>ax</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>ax</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.ax</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00571">571</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1ada99186f3253d18fa35ef0970a599a82"/><section>
+    <title>ax1</title>
+<indexterm><primary>ax1</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>ax1</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.ax1</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00570">570</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a86c11c3189aab16c8ce384975361691b"/><section>
+    <title>ax2</title>
+<indexterm><primary>ax2</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>ax2</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.ax2</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00578">578</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a812252319644b686312a61529dbfe7f8"/><section>
+    <title>ax4</title>
+<indexterm><primary>ax4</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>ax4</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.ax4</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00598">598</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a002ffc4ebc8ba7dec795af92a357c887"/><section>
+    <title>axes</title>
+<indexterm><primary>axes</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>axes</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.axes</computeroutput></para><para>
+
+<para>Visualization block. </para>
+</para>
+<para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00673">673</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a57b95177177a4406d744270e25c0a6a7"/><section>
+    <title>axis</title>
+<indexterm><primary>axis</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>axis</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.axis</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00741">741</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a8979bbb5aa22fa72e6da5a92414bb5c7"/><section>
+    <title>bbox_inches</title>
+<indexterm><primary>bbox_inches</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>bbox_inches</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.bbox_inches</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00746">746</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a6f4add299d2f1764ccb9224c4ddff2e2"/><section>
+    <title>best_params</title>
+<indexterm><primary>best_params</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>best_params</secondary></indexterm>
+<para><computeroutput>tuple AirPassengerscode_doxygen_full.best_params = None</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00268">268</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1ad0e45dc23a5d463b214aea0819aada1f"/><section>
+    <title>best_rmse</title>
+<indexterm><primary>best_rmse</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>best_rmse</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.best_rmse = float(&apos;inf&apos;)</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00269">269</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1aa51cf8480472465c2f8baf9ac2fff677"/><section>
+    <title>bins</title>
+<indexterm><primary>bins</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>bins</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.bins</computeroutput></para><para>
+
+<para>Visualization block. </para>
+</para>
+<para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00127">127</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a8e6bf62bd351bbf0384092020a08b2d2"/><section>
+    <title>color</title>
+<indexterm><primary>color</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>color</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.color</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00352">352</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a3b8718bb3df01db286dacd5840467115"/><section>
+    <title>D</title>
+<indexterm><primary>D</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>D</secondary></indexterm>
+<para><computeroutput>list AirPassengerscode_doxygen_full.D = [0, 1]</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00260">260</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a8d71025561ee9957e5896c4cf3996b78"/><section>
+    <title>d</title>
+<indexterm><primary>d</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>d</secondary></indexterm>
+<para><computeroutput>list AirPassengerscode_doxygen_full.d = [0, 1]</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00257">257</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1ab6dd6877ac268d997c18e2aebb4b3de4"/><section>
+    <title>dashboard_file</title>
+<indexterm><primary>dashboard_file</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>dashboard_file</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.dashboard_file = <link linkend="_namespace_air_passengerscode__doxygen__full_1a313d598a9e97ca2f43c7cb3ffd04902c">create_dashboard</link>(<link linkend="_namespace_air_passengerscode__doxygen__full_1ac240cd5527c8b6070d2b2e08ca1e2fb9">png_files</link>)</computeroutput></para><para>
+
+<para>Generate an interactive HTML dashboard from saved plot images. </para>
+</para>
+<para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l01268">1268</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a76901be83a42aa1de68f55b99e2f0b85"/><section>
+    <title>data</title>
+<indexterm><primary>data</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>data</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.data</computeroutput></para><emphasis role="strong">Initial value:</emphasis><programlisting linenumbering="unnumbered">00001 =&#32;&#32;{<emphasis role="stringliteral">&apos;col1&apos;</emphasis>:&#32;np.random.rand(100),
+00002 &#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<emphasis role="stringliteral">&apos;col2&apos;</emphasis>:&#32;np.random.randint(0,&#32;10,&#32;100),
+00003 &#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<emphasis role="stringliteral">&apos;col3&apos;</emphasis>:&#32;np.random.choice([<emphasis role="stringliteral">&apos;A&apos;</emphasis>,&#32;<emphasis role="stringliteral">&apos;B&apos;</emphasis>,&#32;<emphasis role="stringliteral">&apos;C&apos;</emphasis>],&#32;100)}
+</programlisting><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00332">332</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a32a75b44fa28504440c8306afe15c906"/><section>
+    <title>df</title>
+<indexterm><primary>df</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>df</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.df = pd.read_csv(&apos;russian_passenger_air_service_2.csv&apos;, parse_dates=[&apos;Month&apos;])</computeroutput></para><para>
+
+<para>Load dataset from CSV with appropriate error handling. </para>
+</para>
+
+<para>Visualization block.</para>
+
+<para>Concatenate monthly data into a unified DataFrame.</para>
+
+<para>Visualization block.</para>
+
+<para>Load dataset from CSV with appropriate error handling. </para>
+<para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00011">11</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a67fc41c9ee544573439ddd69679419e1"/><section>
+    <title>dpi</title>
+<indexterm><primary>dpi</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>dpi</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.dpi</computeroutput></para><para>
+
+<para>Visualization block. </para>
+</para>
+
+<para>Visualization block.</para>
+
+<para>Visualization block.</para>
+
+<para>Visualization block. </para>
+<para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00746">746</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a326159211358b4407ab6829ef353c44a"/><section>
+    <title>encoding</title>
+<indexterm><primary>encoding</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>encoding</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.encoding</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l01274">1274</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1aadb62ceead1971db8bfca3e3cf34ede1"/><section>
+    <title>errors</title>
+<indexterm><primary>errors</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>errors</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.errors</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00084">84</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a9b03b64ef59282c42c8c5a20ec2b4929"/><section>
+    <title>fig</title>
+<indexterm><primary>fig</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>fig</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.fig</computeroutput></para><para>
+
+<para>Visualization block. </para>
+</para>
+<para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00673">673</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1ad978ecea1c840d3024e68e58c28b79ab"/><section>
+    <title>fig1</title>
+<indexterm><primary>fig1</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>fig1</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.fig1</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00570">570</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1ac85568adc32b8209b5c04c7e5e074d3f"/><section>
+    <title>fig2</title>
+<indexterm><primary>fig2</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>fig2</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.fig2</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00578">578</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1aaf1c2e06a9c61b167b780a59bba7eb9d"/><section>
+    <title>fig3</title>
+<indexterm><primary>fig3</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>fig3</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.fig3 = result.plot()</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00592">592</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a346c948744c241e9d6949164b12b1f3a"/><section>
+    <title>fig4</title>
+<indexterm><primary>fig4</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>fig4</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.fig4</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00598">598</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a84f184619919d79c46a01a4c9a92b43f"/><section>
+    <title>figsize</title>
+<indexterm><primary>figsize</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>figsize</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.figsize</computeroutput></para><para>
+
+<para>Visualization block. </para>
+</para>
+
+<para>Visualization block.</para>
+
+<para>Visualization block.</para>
+
+<para>Visualization block.</para>
+
+<para>Visualization block.</para>
+
+<para>Visualization block.</para>
+
+<para>Visualization block.</para>
+
+<para>Visualization block. </para>
+<para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00125">125</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a54001f1e7352b4af98126188a4bade97"/><section>
+    <title>file_path</title>
+<indexterm><primary>file_path</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>file_path</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.file_path = os.path.abspath(<link linkend="_namespace_air_passengerscode__doxygen__full_1ab6dd6877ac268d997c18e2aebb4b3de4">dashboard_file</link>)</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l01284">1284</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a2aad746163aacb29efa51dac2b08978c"/><section>
+    <title>fitted_model</title>
+<indexterm><primary>fitted_model</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>fitted_model</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.fitted_model = model.fit(disp=False)</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00645">645</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a98f96d3ebc9a65d4791770b51125159e"/><section>
+    <title>fontsize</title>
+<indexterm><primary>fontsize</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>fontsize</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.fontsize</computeroutput></para><para>
+
+<para>Visualization block. </para>
+</para>
+<para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00674">674</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1afdfee8802879cdf625d60e04c42a9fe5"/><section>
+    <title>fontweight</title>
+<indexterm><primary>fontweight</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>fontweight</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.fontweight</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00674">674</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1aa218d7ae14ab6c381bd0566da4a2838a"/><section>
+    <title>forecast_1_year</title>
+<indexterm><primary>forecast_1_year</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>forecast_1_year</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.forecast_1_year = fitted_model.get_forecast(steps=12)</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00649">649</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1acb65c0fa233f48f5ebe99df4c46ba0f7"/><section>
+    <title>forecast_2021_2022</title>
+<indexterm><primary>forecast_2021_2022</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>forecast_2021_2022</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.forecast_2021_2022 = forecast_3_years.predicted_mean[12:36]</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00809">809</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1ad8d094e8a6a82a2eeb2ae6aefb77c8f4"/><section>
+    <title>forecast_2023_2024</title>
+<indexterm><primary>forecast_2023_2024</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>forecast_2023_2024</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.forecast_2023_2024 = forecast_5_years.predicted_mean[36:60]</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00815">815</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a550436669d73cd898ebc511b94f28ed1"/><section>
+    <title>forecast_3_years</title>
+<indexterm><primary>forecast_3_years</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>forecast_3_years</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.forecast_3_years = fitted_model.get_forecast(steps=36)</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00650">650</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a43c0ed5c9968baf9c2685e3345add94e"/><section>
+    <title>forecast_5_years</title>
+<indexterm><primary>forecast_5_years</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>forecast_5_years</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.forecast_5_years = fitted_model.get_forecast(steps=60)</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00651">651</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a27a9743ffa8f2de6374a016b8b66df73"/><section>
+    <title>forecast_dates_1yr</title>
+<indexterm><primary>forecast_dates_1yr</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>forecast_dates_1yr</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.forecast_dates_1yr = pd.date_range(start=<link linkend="_namespace_air_passengerscode__doxygen__full_1a985a83933836a63aeb925f8365573a15">forecast_start</link>, periods=12, <link linkend="_namespace_air_passengerscode__doxygen__full_1ad88a479229aed062fa0280937fb75b79">freq</link>=<link linkend="_namespace_air_passengerscode__doxygen__full_1ad88a479229aed062fa0280937fb75b79">freq</link>)</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00662">662</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1ab0082311ffeadf0b9265e995b43d5908"/><section>
+    <title>forecast_dates_3yr</title>
+<indexterm><primary>forecast_dates_3yr</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>forecast_dates_3yr</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.forecast_dates_3yr = pd.date_range(start=<link linkend="_namespace_air_passengerscode__doxygen__full_1a985a83933836a63aeb925f8365573a15">forecast_start</link>, periods=36, <link linkend="_namespace_air_passengerscode__doxygen__full_1ad88a479229aed062fa0280937fb75b79">freq</link>=<link linkend="_namespace_air_passengerscode__doxygen__full_1ad88a479229aed062fa0280937fb75b79">freq</link>)</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00663">663</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a3bf28b610d15b6c38f392cbf36b76148"/><section>
+    <title>forecast_dates_5yr</title>
+<indexterm><primary>forecast_dates_5yr</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>forecast_dates_5yr</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.forecast_dates_5yr = pd.date_range(start=<link linkend="_namespace_air_passengerscode__doxygen__full_1a985a83933836a63aeb925f8365573a15">forecast_start</link>, periods=60, <link linkend="_namespace_air_passengerscode__doxygen__full_1ad88a479229aed062fa0280937fb75b79">freq</link>=<link linkend="_namespace_air_passengerscode__doxygen__full_1ad88a479229aed062fa0280937fb75b79">freq</link>)</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00664">664</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a985a83933836a63aeb925f8365573a15"/><section>
+    <title>forecast_start</title>
+<indexterm><primary>forecast_start</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>forecast_start</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.forecast_start = pd.Timestamp(&apos;2020-01-01&apos;)</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00661">661</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a4d7352bd70c55a7169bbba8d25932cd1"/><section>
+    <title>format</title>
+<indexterm><primary>format</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>format</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.format</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00055">55</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1ad88a479229aed062fa0280937fb75b79"/><section>
+    <title>freq</title>
+<indexterm><primary>freq</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>freq</secondary></indexterm>
+<para><computeroutput>str AirPassengerscode_doxygen_full.freq = df.index.freq</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00656">656</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a8ac5bc843c0bb51d048e4b7c6d40c6a5"/><section>
+    <title>html_content</title>
+<indexterm><primary>html_content</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>html_content</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.html_content = f.read()</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l01275">1275</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1af8133e62ebbd762d80dc429193619578"/><section>
+    <title>kde</title>
+<indexterm><primary>kde</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>kde</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.kde</computeroutput></para><para>
+
+<para>Visualization block. </para>
+</para>
+
+<para>Visualization block. </para>
+<para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00352">352</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1ae986902a94d35b81a68c2381cc8cd6dd"/><section>
+    <title>label</title>
+<indexterm><primary>label</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>label</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.label</computeroutput></para><para>
+
+<para>Visualization block. </para>
+</para>
+<para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00143">143</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a79db62e33bc7f5c6e6b45b3d1855d308"/><section>
+    <title>linestyle</title>
+<indexterm><primary>linestyle</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>linestyle</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.linestyle</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00681">681</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1adf2bc77d1bb73fb500f85eb0e7bcc8f7"/><section>
+    <title>linewidth</title>
+<indexterm><primary>linewidth</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>linewidth</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.linewidth</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00679">679</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1ac7fd197ce8b0cbed52637ed404e54a3e"/><section>
+    <title>markersize</title>
+<indexterm><primary>markersize</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>markersize</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.markersize</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00727">727</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a2f3277d127fdcff330fc64119a28a097"/><section>
+    <title>model</title>
+<indexterm><primary>model</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>model</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.model = SARIMAX(<link linkend="_namespace_air_passengerscode__doxygen__full_1abbfee608f4cb0d4a67749ff7612c280a">train</link>[&apos;Passengers_diff&apos;], <link linkend="_namespace_air_passengerscode__doxygen__full_1a3b8b76123ac0404ef4edf2977572d4ba">order</link>=<link linkend="_namespace_air_passengerscode__doxygen__full_1a3b8b76123ac0404ef4edf2977572d4ba">order</link>, <link linkend="_namespace_air_passengerscode__doxygen__full_1a04468a919d80cf51b3e0ced2e0faebeb">seasonal_order</link>=<link linkend="_namespace_air_passengerscode__doxygen__full_1a04468a919d80cf51b3e0ced2e0faebeb">seasonal_order</link>)</computeroutput></para><para>
+
+<para>Define and instantiate the SARIMAX model. </para>
+</para>
+
+<para>Suppress warnings during model fitting or processing.</para>
+
+<para>Grid search over SARIMA parameters to find the best model.</para>
+
+<para>Define and instantiate the SARIMAX model. </para>
+<para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00234">234</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a299959b4c7b77645f9e7a1609054be1f"/><section>
+    <title>month_df</title>
+<indexterm><primary>month_df</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>month_df</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.month_df = <link linkend="_namespace_air_passengerscode__doxygen__full_1a32a75b44fa28504440c8306afe15c906">df</link>[[&apos;Airport name&apos;, &apos;Year&apos;, <link linkend="_namespace_air_passengerscode__doxygen__full_1a58b192f21b9f711d4d53046190e1452f">month_name</link>]].copy()</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00054">54</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a58b192f21b9f711d4d53046190e1452f"/><section>
+    <title>month_name</title>
+<indexterm><primary>month_name</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>month_name</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.month_name = pd.to_datetime(str(month_num), <link linkend="_namespace_air_passengerscode__doxygen__full_1a4d7352bd70c55a7169bbba8d25932cd1">format</link>=&apos;%m&apos;).strftime(&apos;%B&apos;)</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00053">53</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a45e04ef88462eaa8997fccc5152b15f1"/><section>
+    <title>monthly_data</title>
+<indexterm><primary>monthly_data</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>monthly_data</secondary></indexterm>
+<para><computeroutput>list AirPassengerscode_doxygen_full.monthly_data = []</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00051">51</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a3b8b76123ac0404ef4edf2977572d4ba"/><section>
+    <title>order</title>
+<indexterm><primary>order</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>order</secondary></indexterm>
+<para><computeroutput>tuple AirPassengerscode_doxygen_full.order = (1, 1, 1)</computeroutput></para><para>
+
+<para>SARIMA model non-seasonal order (p, d, q). </para>
+</para>
+<para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00227">227</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a39f51963ddebc44b47a25788547d7906"/><section>
+    <title>P</title>
+<indexterm><primary>P</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>P</secondary></indexterm>
+<para><computeroutput>list AirPassengerscode_doxygen_full.P = [0, 1]</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00259">259</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1ac24e51921a7cdcc5abf5147b390c5160"/><section>
+    <title>p</title>
+<indexterm><primary>p</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>p</secondary></indexterm>
+<para><computeroutput>list AirPassengerscode_doxygen_full.p = [0, 1, 2]</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00256">256</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a1f24a98c79571966275fff4e6afa2d3c"/><section>
+    <title>palette</title>
+<indexterm><primary>palette</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>palette</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.palette</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00369">369</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1ac84782906de4b875b3a0ceb94d09c0f2"/><section>
+    <title>pdq</title>
+<indexterm><primary>pdq</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>pdq</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.pdq = list(itertools.product(<link linkend="_namespace_air_passengerscode__doxygen__full_1ac24e51921a7cdcc5abf5147b390c5160">p</link>, <link linkend="_namespace_air_passengerscode__doxygen__full_1a8d71025561ee9957e5896c4cf3996b78">d</link>, <link linkend="_namespace_air_passengerscode__doxygen__full_1a484f2d6e32344f4b2bc3ae25f8956b77">q</link>))</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00265">265</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1ac240cd5527c8b6070d2b2e08ca1e2fb9"/><section>
+    <title>png_files</title>
+<indexterm><primary>png_files</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>png_files</secondary></indexterm>
+<para><computeroutput>list AirPassengerscode_doxygen_full.png_files</computeroutput></para><emphasis role="strong">Initial value:</emphasis><programlisting linenumbering="unnumbered">00001 =&#32;&#32;[
+00002 &#32;&#32;&#32;&#32;<emphasis role="stringliteral">&apos;distribution_of_passengers_after_cleaning.png&apos;</emphasis>,
+00003 &#32;&#32;&#32;&#32;<emphasis role="stringliteral">&apos;passenger_count_over_time_after_cleaning.png&apos;</emphasis>,
+00004 &#32;&#32;&#32;&#32;<emphasis role="stringliteral">&apos;seasonal_decomposition.png&apos;</emphasis>,
+00005 &#32;&#32;&#32;&#32;<emphasis role="stringliteral">&apos;differenced_passenger_count_over_time.png&apos;</emphasis>,
+00006 &#32;&#32;&#32;&#32;<emphasis role="stringliteral">&apos;sarima_forecast_2020_2025.png&apos;</emphasis>,&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<emphasis role="comment">#&#32;New&#32;comprehensive&#32;forecast&#32;plot</emphasis>
+00007 &#32;&#32;&#32;&#32;<emphasis role="stringliteral">&apos;sarima_forecast_focus_2020_2025.png&apos;</emphasis>&#32;&#32;&#32;<emphasis role="comment">#&#32;New&#32;focused&#32;forecast&#32;plot</emphasis>
+00008 ]
+</programlisting><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l01257">1257</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1aaf724b9487eba2b6bf7323cea885e8fc"/><section>
+    <title>pred</title>
+<indexterm><primary>pred</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>pred</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.pred = results.get_prediction(start=len(<link linkend="_namespace_air_passengerscode__doxygen__full_1abbfee608f4cb0d4a67749ff7612c280a">train</link>), end=len(<link linkend="_namespace_air_passengerscode__doxygen__full_1a32a75b44fa28504440c8306afe15c906">df</link>)-1)</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00285">285</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a8d2ce44273a0199dec5ce6ee27fa2459"/><section>
+    <title>predictions</title>
+<indexterm><primary>predictions</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>predictions</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.predictions = pred.predicted_mean</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00286">286</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a1df58df65db0175ed7268de90bc08c79"/><section>
+    <title>Q</title>
+<indexterm><primary>Q</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>Q</secondary></indexterm>
+<para><computeroutput>list AirPassengerscode_doxygen_full.Q = [0, 1]</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00261">261</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a484f2d6e32344f4b2bc3ae25f8956b77"/><section>
+    <title>q</title>
+<indexterm><primary>q</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>q</secondary></indexterm>
+<para><computeroutput>list AirPassengerscode_doxygen_full.q = [0, 1, 2]</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00258">258</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a61f7ac1490a92adeb1870cc3eebcfd45"/><section>
+    <title>recent_data</title>
+<indexterm><primary>recent_data</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>recent_data</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.recent_data = df.loc[df.index &gt;= &apos;2015-01-01&apos;] if any(df.index &gt;= &apos;2015-01-01&apos;) else df.iloc[-60:]</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00677">677</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a54240dab911e8d16b7ca2c4d17e8c51b"/><section>
+    <title>rect</title>
+<indexterm><primary>rect</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>rect</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.rect</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00594">594</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a48b924b2bcf693a6ad7e1eebf13dc466"/><section>
+    <title>result</title>
+<indexterm><primary>result</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>result</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.result = seasonal_decompose(<link linkend="_namespace_air_passengerscode__doxygen__full_1a32a75b44fa28504440c8306afe15c906">df</link>[&apos;Passengers&apos;], <link linkend="_namespace_air_passengerscode__doxygen__full_1a2f3277d127fdcff330fc64119a28a097">model</link>=&apos;additive&apos;, period=12)</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00189">189</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a0f2efad90f99136988579a76853a9470"/><section>
+    <title>results</title>
+<indexterm><primary>results</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>results</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.results = model.fit(maxiter=100)</computeroutput></para><para>
+
+<para>Fit the SARIMA model to training data. </para>
+</para>
+<para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00238">238</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a637845e496c57974ebf8b04efa6f8df4"/><section>
+    <title>rmse</title>
+<indexterm><primary>rmse</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>rmse</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.rmse = np.sqrt(mean_squared_error(<link linkend="_namespace_air_passengerscode__doxygen__full_1a01c10bb586c7475fbeb8918352e87898">test</link>[&apos;Passengers_diff&apos;], <link linkend="_namespace_air_passengerscode__doxygen__full_1a8d2ce44273a0199dec5ce6ee27fa2459">predictions</link>))</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00289">289</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a291a23bdcea593cae2143df64515bcf6"/><section>
+    <title>rotation</title>
+<indexterm><primary>rotation</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>rotation</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.rotation</computeroutput></para><para>
+
+<para>Visualization block. </para>
+</para>
+
+<para>Visualization block.</para>
+
+<para>Visualization block.</para>
+
+<para>Visualization block.</para>
+
+<para>Visualization block. </para>
+<para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00154">154</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a85f707e762df969239d5c5cbf5c55b45"/><section>
+    <title>s</title>
+<indexterm><primary>s</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>s</secondary></indexterm>
+<para><computeroutput>list AirPassengerscode_doxygen_full.s = [12]</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00262">262</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a04468a919d80cf51b3e0ced2e0faebeb"/><section>
+    <title>seasonal_order</title>
+<indexterm><primary>seasonal_order</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>seasonal_order</secondary></indexterm>
+<para><computeroutput>tuple AirPassengerscode_doxygen_full.seasonal_order = (1, 1, 1, 12)</computeroutput></para><para>
+
+<para>SARIMA model seasonal order (P, D, Q, s). </para>
+</para>
+<para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00229">229</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a34ceb0f534583cd736019d3fc6e056bb"/><section>
+    <title>seasonal_pdq</title>
+<indexterm><primary>seasonal_pdq</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>seasonal_pdq</secondary></indexterm>
+<para><computeroutput>list AirPassengerscode_doxygen_full.seasonal_pdq = [(<link linkend="_namespace_air_passengerscode__doxygen__full_1ac519730eb7a6700320b6304d442c1600">x</link>[0], <link linkend="_namespace_air_passengerscode__doxygen__full_1ac519730eb7a6700320b6304d442c1600">x</link>[1], <link linkend="_namespace_air_passengerscode__doxygen__full_1ac519730eb7a6700320b6304d442c1600">x</link>[2], 12) for <link linkend="_namespace_air_passengerscode__doxygen__full_1ac519730eb7a6700320b6304d442c1600">x</link> in list(itertools.product(<link linkend="_namespace_air_passengerscode__doxygen__full_1a39f51963ddebc44b47a25788547d7906">P</link>, <link linkend="_namespace_air_passengerscode__doxygen__full_1a3b8718bb3df01db286dacd5840467115">D</link>, <link linkend="_namespace_air_passengerscode__doxygen__full_1a1df58df65db0175ed7268de90bc08c79">Q</link>))]</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00266">266</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1ab76457f5de15bcc2c40e6eff25ca378c"/><section>
+    <title>shuffle</title>
+<indexterm><primary>shuffle</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>shuffle</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.shuffle</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00215">215</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a01c10bb586c7475fbeb8918352e87898"/><section>
+    <title>test</title>
+<indexterm><primary>test</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>test</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.test</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00215">215</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a395a92d74f3cdc71ac8efae50cddb38f"/><section>
+    <title>test_size</title>
+<indexterm><primary>test_size</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>test_size</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.test_size</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00215">215</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1abbfee608f4cb0d4a67749ff7612c280a"/><section>
+    <title>train</title>
+<indexterm><primary>train</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>train</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.train</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00215">215</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1ab3339caf89bfb3122330a9a59f359a7d"/><section>
+    <title>train_data</title>
+<indexterm><primary>train_data</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>train_data</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.train_data = <link linkend="_namespace_air_passengerscode__doxygen__full_1a32a75b44fa28504440c8306afe15c906">df</link>[&apos;Passengers&apos;]</computeroutput></para><para>
+
+<para>Suppress warnings during model fitting or processing. </para>
+</para>
+<para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00637">637</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1ae9e4d999eb8516b722131fceeac12b63"/><section>
+    <title>True</title>
+<indexterm><primary>True</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>True</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.True</computeroutput></para><para>
+
+<para>Visualization block. </para>
+</para>
+
+<para>Visualization block.</para>
+
+<para>Visualization block.</para>
+
+<para>Visualization block. </para>
+<para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00352">352</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1ac519730eb7a6700320b6304d442c1600"/><section>
+    <title>x</title>
+<indexterm><primary>x</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>x</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.x</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00369">369</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a1c28bfe0c78a3743684d21818cbfcc3a"/><section>
+    <title>y</title>
+<indexterm><primary>y</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>y</secondary></indexterm>
+<para><computeroutput>AirPassengerscode_doxygen_full.y</computeroutput></para><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00593">593</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+<anchor xml:id="_namespace_air_passengerscode__doxygen__full_1a38d19705d47b07b9126c43744915321d"/><section>
+    <title>yearly_forecasts</title>
+<indexterm><primary>yearly_forecasts</primary><secondary>AirPassengerscode_doxygen_full</secondary></indexterm>
+<indexterm><primary>AirPassengerscode_doxygen_full</primary><secondary>yearly_forecasts</secondary></indexterm>
+<para><computeroutput>dict AirPassengerscode_doxygen_full.yearly_forecasts</computeroutput></para><emphasis role="strong">Initial value:</emphasis><programlisting linenumbering="unnumbered">00001 =&#32;&#32;{
+00002 &#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;2020:&#32;forecast_1_year.predicted_mean.mean(),
+00003 &#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;2021:&#32;forecast_3_years.predicted_mean[12:24].mean(),
+00004 &#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;2022:&#32;forecast_3_years.predicted_mean[24:36].mean(),
+00005 &#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;2023:&#32;forecast_5_years.predicted_mean[36:48].mean(),
+00006 &#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;2024:&#32;forecast_5_years.predicted_mean[48:60].mean()
+00007 &#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;}
+</programlisting><para>
+Definition at line <link linkend="__air_passengerscode__doxygen__full_8py_source_1l00822">822</link> of file <link linkend="__air_passengerscode__doxygen__full_8py_source">AirPassengerscode_doxygen_full.py</link>.</para>
+</section>
+</section>
+</section>

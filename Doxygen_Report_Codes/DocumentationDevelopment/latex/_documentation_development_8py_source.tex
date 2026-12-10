@@ -1,0 +1,34 @@
+\doxysection{Documentation\+Development.\+py}
+\hypertarget{_documentation_development_8py_source}{}\label{_documentation_development_8py_source}\mbox{\hyperlink{_documentation_development_8py}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{_documentation_development_8py_source_l00001}\mbox{\hyperlink{namespace_documentation_development}{00001}}\ }
+\DoxyCodeLine{\Hypertarget{_documentation_development_8py_source_l00005}00005\ }
+\DoxyCodeLine{\Hypertarget{_documentation_development_8py_source_l00006}00006\ \textcolor{keyword}{from}\ sklearn.linear\_model\ \textcolor{keyword}{import}\ LogisticRegression}
+\DoxyCodeLine{\Hypertarget{_documentation_development_8py_source_l00007}00007\ \textcolor{keyword}{from}\ sklearn.model\_selection\ \textcolor{keyword}{import}\ train\_test\_split}
+\DoxyCodeLine{\Hypertarget{_documentation_development_8py_source_l00008}00008\ \textcolor{keyword}{from}\ sklearn.metrics\ \textcolor{keyword}{import}\ accuracy\_score}
+\DoxyCodeLine{\Hypertarget{_documentation_development_8py_source_l00009}00009\ \textcolor{keyword}{import}\ pandas\ \textcolor{keyword}{as}\ pd}
+\DoxyCodeLine{\Hypertarget{_documentation_development_8py_source_l00010}00010\ }
+\DoxyCodeLine{\Hypertarget{_documentation_development_8py_source_l00011}00011\ }
+\DoxyCodeLine{\Hypertarget{_documentation_development_8py_source_l00012}\mbox{\hyperlink{namespace_documentation_development_abd88da818da89fcf80ac3f7cd4a3a326}{00012}}\ data\ =\ pd.read\_csv(\textcolor{stringliteral}{'data.csv'})}
+\DoxyCodeLine{\Hypertarget{_documentation_development_8py_source_l00013}00013\ }
+\DoxyCodeLine{\Hypertarget{_documentation_development_8py_source_l00014}00014\ }
+\DoxyCodeLine{\Hypertarget{_documentation_development_8py_source_l00015}\mbox{\hyperlink{namespace_documentation_development_af40d0ed926563575b71301a330856e0b}{00015}}\ X\ =\ data.drop(\textcolor{stringliteral}{'label'},\ axis=1)\ \ \textcolor{comment}{\#:\ Feature\ variables}}
+\DoxyCodeLine{\Hypertarget{_documentation_development_8py_source_l00016}\mbox{\hyperlink{namespace_documentation_development_a01c28a163b9ca3044fe16ff2cf4b7918}{00016}}\ y\ =\ data[\textcolor{stringliteral}{'label'}]\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#:\ Target\ labels}}
+\DoxyCodeLine{\Hypertarget{_documentation_development_8py_source_l00017}00017\ }
+\DoxyCodeLine{\Hypertarget{_documentation_development_8py_source_l00018}00018\ }
+\DoxyCodeLine{\Hypertarget{_documentation_development_8py_source_l00019}\mbox{\hyperlink{namespace_documentation_development_ab5afc595c769ffe7e1dbb7eb1cea8e66}{00019}}\ X\_train,\ X\_test,\ y\_train,\ y\_test\ =\ train\_test\_split(}
+\DoxyCodeLine{\Hypertarget{_documentation_development_8py_source_l00020}\mbox{\hyperlink{namespace_documentation_development_a2ae9cb38025014d968a7e7b75d1dc060}{00020}}\ \ \ \ \ X,\ y,\ test\_size=0.2,\ random\_state=42}
+\DoxyCodeLine{\Hypertarget{_documentation_development_8py_source_l00021}00021\ )}
+\DoxyCodeLine{\Hypertarget{_documentation_development_8py_source_l00022}00022\ }
+\DoxyCodeLine{\Hypertarget{_documentation_development_8py_source_l00023}00023\ }
+\DoxyCodeLine{\Hypertarget{_documentation_development_8py_source_l00024}\mbox{\hyperlink{namespace_documentation_development_aaac94672f83a9421f0b5f783b0f0ce73}{00024}}\ model\ =\ LogisticRegression()}
+\DoxyCodeLine{\Hypertarget{_documentation_development_8py_source_l00025}00025\ model.fit(X\_train,\ y\_train)}
+\DoxyCodeLine{\Hypertarget{_documentation_development_8py_source_l00026}00026\ }
+\DoxyCodeLine{\Hypertarget{_documentation_development_8py_source_l00027}00027\ }
+\DoxyCodeLine{\Hypertarget{_documentation_development_8py_source_l00028}\mbox{\hyperlink{namespace_documentation_development_ab77df4dd295f0cb67040f54e88354dd8}{00028}}\ y\_pred\ =\ model.predict(X\_test)}
+\DoxyCodeLine{\Hypertarget{_documentation_development_8py_source_l00029}00029\ }
+\DoxyCodeLine{\Hypertarget{_documentation_development_8py_source_l00030}00030\ }
+\DoxyCodeLine{\Hypertarget{_documentation_development_8py_source_l00031}\mbox{\hyperlink{namespace_documentation_development_a67fac4985949fefa60261b6eafd976b1}{00031}}\ accuracy\ =\ accuracy\_score(y\_test,\ y\_pred)}
+\DoxyCodeLine{\Hypertarget{_documentation_development_8py_source_l00032}00032\ print(\textcolor{stringliteral}{'Accuracy:'},\ accuracy)}
+
+\end{DoxyCode}

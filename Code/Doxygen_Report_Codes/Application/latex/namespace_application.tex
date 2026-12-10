@@ -1,0 +1,104 @@
+\doxysection{Application Namespace Reference}
+\hypertarget{namespace_application}{}\label{namespace_application}\index{Application@{Application}}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespace_application_a81ffde3ee001b12c338623860c18ea7a}{monthly\+\_\+columns}} = df.\+columns\mbox{[}2\+:14\mbox{]}
+\begin{DoxyCompactList}\small\item\em Select monthly passenger columns from the Data\+Frame for outlier detection. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_application_a87d1ff6c691d45d195244e53d4307cd6}{z\+\_\+scores}} = np.\+abs(zscore(df\mbox{[}\mbox{\hyperlink{namespace_application_a81ffde3ee001b12c338623860c18ea7a}{monthly\+\_\+columns}}\mbox{]}))
+\begin{DoxyCompactList}\small\item\em Calculate absolute Z-\/scores for each value in monthly columns to detect outliers. \end{DoxyCompactList}\item 
+tuple \mbox{\hyperlink{namespace_application_ae9409ed0b1242e9e601cf955696dcf59}{outliers}} = (\mbox{\hyperlink{namespace_application_a87d1ff6c691d45d195244e53d4307cd6}{z\+\_\+scores}} $>$ 3).any(axis=1)
+\begin{DoxyCompactList}\small\item\em Identify rows with any Z-\/score greater than 3 as potential outliers. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_application_a7e62e5e4c8d2ef1dba2369c46bd5933e}{figsize}}
+\begin{DoxyCompactList}\small\item\em Plot distributions and boxplots for each monthly column. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_application_ad312b5d20a183b6d40e602a1d42f0668}{kde}}
+\begin{DoxyCompactList}\small\item\em Plot histogram with KDE for current month\textquotesingle{}s data. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_application_a2993ccd97a08daf93ce3964a7b3fe163}{x}}
+\begin{DoxyCompactList}\small\item\em Plot boxplot to visualize outliers for current month\textquotesingle{}s data. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{namespace_application_a7e62e5e4c8d2ef1dba2369c46bd5933e}\index{Application@{Application}!figsize@{figsize}}
+\index{figsize@{figsize}!Application@{Application}}
+\doxysubsubsection{\texorpdfstring{figsize}{figsize}}
+{\footnotesize\ttfamily \label{namespace_application_a7e62e5e4c8d2ef1dba2369c46bd5933e} 
+Application.\+figsize}
+
+
+
+Plot distributions and boxplots for each monthly column. 
+
+
+
+Definition at line \mbox{\hyperlink{_application_8py_source_l00017}{17}} of file \mbox{\hyperlink{_application_8py_source}{Application.\+py}}.
+
+\Hypertarget{namespace_application_ad312b5d20a183b6d40e602a1d42f0668}\index{Application@{Application}!kde@{kde}}
+\index{kde@{kde}!Application@{Application}}
+\doxysubsubsection{\texorpdfstring{kde}{kde}}
+{\footnotesize\ttfamily \label{namespace_application_ad312b5d20a183b6d40e602a1d42f0668} 
+Application.\+kde}
+
+
+
+Plot histogram with KDE for current month\textquotesingle{}s data. 
+
+
+
+Definition at line \mbox{\hyperlink{_application_8py_source_l00021}{21}} of file \mbox{\hyperlink{_application_8py_source}{Application.\+py}}.
+
+\Hypertarget{namespace_application_a81ffde3ee001b12c338623860c18ea7a}\index{Application@{Application}!monthly\_columns@{monthly\_columns}}
+\index{monthly\_columns@{monthly\_columns}!Application@{Application}}
+\doxysubsubsection{\texorpdfstring{monthly\_columns}{monthly\_columns}}
+{\footnotesize\ttfamily \label{namespace_application_a81ffde3ee001b12c338623860c18ea7a} 
+Application.\+monthly\+\_\+columns = df.\+columns\mbox{[}2\+:14\mbox{]}}
+
+
+
+Select monthly passenger columns from the Data\+Frame for outlier detection. 
+
+
+
+Definition at line \mbox{\hyperlink{_application_8py_source_l00006}{6}} of file \mbox{\hyperlink{_application_8py_source}{Application.\+py}}.
+
+\Hypertarget{namespace_application_ae9409ed0b1242e9e601cf955696dcf59}\index{Application@{Application}!outliers@{outliers}}
+\index{outliers@{outliers}!Application@{Application}}
+\doxysubsubsection{\texorpdfstring{outliers}{outliers}}
+{\footnotesize\ttfamily \label{namespace_application_ae9409ed0b1242e9e601cf955696dcf59} 
+tuple Application.\+outliers = (\mbox{\hyperlink{namespace_application_a87d1ff6c691d45d195244e53d4307cd6}{z\+\_\+scores}} $>$ 3).any(axis=1)}
+
+
+
+Identify rows with any Z-\/score greater than 3 as potential outliers. 
+
+
+
+Definition at line \mbox{\hyperlink{_application_8py_source_l00012}{12}} of file \mbox{\hyperlink{_application_8py_source}{Application.\+py}}.
+
+\Hypertarget{namespace_application_a2993ccd97a08daf93ce3964a7b3fe163}\index{Application@{Application}!x@{x}}
+\index{x@{x}!Application@{Application}}
+\doxysubsubsection{\texorpdfstring{x}{x}}
+{\footnotesize\ttfamily \label{namespace_application_a2993ccd97a08daf93ce3964a7b3fe163} 
+Application.\+x}
+
+
+
+Plot boxplot to visualize outliers for current month\textquotesingle{}s data. 
+
+
+
+Definition at line \mbox{\hyperlink{_application_8py_source_l00026}{26}} of file \mbox{\hyperlink{_application_8py_source}{Application.\+py}}.
+
+\Hypertarget{namespace_application_a87d1ff6c691d45d195244e53d4307cd6}\index{Application@{Application}!z\_scores@{z\_scores}}
+\index{z\_scores@{z\_scores}!Application@{Application}}
+\doxysubsubsection{\texorpdfstring{z\_scores}{z\_scores}}
+{\footnotesize\ttfamily \label{namespace_application_a87d1ff6c691d45d195244e53d4307cd6} 
+Application.\+z\+\_\+scores = np.\+abs(zscore(df\mbox{[}\mbox{\hyperlink{namespace_application_a81ffde3ee001b12c338623860c18ea7a}{monthly\+\_\+columns}}\mbox{]}))}
+
+
+
+Calculate absolute Z-\/scores for each value in monthly columns to detect outliers. 
+
+
+
+Definition at line \mbox{\hyperlink{_application_8py_source_l00009}{9}} of file \mbox{\hyperlink{_application_8py_source}{Application.\+py}}.
+

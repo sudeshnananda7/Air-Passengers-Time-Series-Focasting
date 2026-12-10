@@ -1,0 +1,34 @@
+\doxysection{Documentation\+Development.\+py File Reference}
+\hypertarget{_documentation_development_8py}{}\label{_documentation_development_8py}\index{DocumentationDevelopment.py@{DocumentationDevelopment.py}}
+\doxysubsubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+namespace \mbox{\hyperlink{namespace_documentation_development}{Documentation\+Development}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespace_documentation_development_abd88da818da89fcf80ac3f7cd4a3a326}{Documentation\+Development.\+data}} = pd.\+read\+\_\+csv(\textquotesingle{}data.\+csv\textquotesingle{})
+\begin{DoxyCompactList}\small\item\em Load dataset from a CSV file. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_documentation_development_af40d0ed926563575b71301a330856e0b}{Documentation\+Development.\+X}} = data.\+drop(\textquotesingle{}label\textquotesingle{}, axis=1)
+\begin{DoxyCompactList}\small\item\em Feature matrix (X) and target vector (y). \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_documentation_development_a01c28a163b9ca3044fe16ff2cf4b7918}{Documentation\+Development.\+y}} = \mbox{\hyperlink{namespace_documentation_development_abd88da818da89fcf80ac3f7cd4a3a326}{data}}\mbox{[}\textquotesingle{}label\textquotesingle{}\mbox{]}
+\item 
+\mbox{\hyperlink{namespace_documentation_development_a87961ffe5bc73a1c906002ab0f963362}{Documentation\+Development.\+X\+\_\+train}}
+\begin{DoxyCompactList}\small\item\em Split the data into training and testing sets. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_documentation_development_ab5afc595c769ffe7e1dbb7eb1cea8e66}{Documentation\+Development.\+X\+\_\+test}}
+\begin{DoxyCompactList}\small\item\em Split the data into training and testing sets. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_documentation_development_a06e8888c7e05df8f45db5bdcd2ad52cc}{Documentation\+Development.\+y\+\_\+train}}
+\begin{DoxyCompactList}\small\item\em Split the data into training and testing sets. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_documentation_development_aa20e12442ac83113a627ddb3d1a04ec4}{Documentation\+Development.\+y\+\_\+test}}
+\begin{DoxyCompactList}\small\item\em Split the data into training and testing sets. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_documentation_development_a65cec37b13664711e7eb5fd3bf541d8c}{Documentation\+Development.\+test\+\_\+size}}
+\item 
+\mbox{\hyperlink{namespace_documentation_development_a2ae9cb38025014d968a7e7b75d1dc060}{Documentation\+Development.\+random\+\_\+state}}
+\item 
+\mbox{\hyperlink{namespace_documentation_development_aaac94672f83a9421f0b5f783b0f0ce73}{Documentation\+Development.\+model}} = Logistic\+Regression()
+\begin{DoxyCompactList}\small\item\em Initialize and train the Logistic Regression model. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_documentation_development_ab77df4dd295f0cb67040f54e88354dd8}{Documentation\+Development.\+y\+\_\+pred}} = model.\+predict(\mbox{\hyperlink{namespace_documentation_development_ab5afc595c769ffe7e1dbb7eb1cea8e66}{X\+\_\+test}})
+\begin{DoxyCompactList}\small\item\em Predict labels for the test set. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_documentation_development_a67fac4985949fefa60261b6eafd976b1}{Documentation\+Development.\+accuracy}} = accuracy\+\_\+score(\mbox{\hyperlink{namespace_documentation_development_aa20e12442ac83113a627ddb3d1a04ec4}{y\+\_\+test}}, \mbox{\hyperlink{namespace_documentation_development_ab77df4dd295f0cb67040f54e88354dd8}{y\+\_\+pred}})
+\begin{DoxyCompactList}\small\item\em Evaluate the model and print accuracy. \end{DoxyCompactList}\end{DoxyCompactItemize}

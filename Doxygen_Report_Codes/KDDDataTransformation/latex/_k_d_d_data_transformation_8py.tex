@@ -1,0 +1,20 @@
+\doxysection{KDDData\+Transformation.\+py File Reference}
+\hypertarget{_k_d_d_data_transformation_8py}{}\label{_k_d_d_data_transformation_8py}\index{KDDDataTransformation.py@{KDDDataTransformation.py}}
+\doxysubsubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+namespace \mbox{\hyperlink{namespace_k_d_d_data_transformation}{KDDData\+Transformation}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+str \mbox{\hyperlink{namespace_k_d_d_data_transformation_a639091c56e6caa08eda1514de50e5378}{KDDData\+Transformation.\+url}} = \textquotesingle{}https\+://example.\+com/russian-\/air-\/passengers.\+csv\textquotesingle{}
+\begin{DoxyCompactList}\small\item\em URL to the CSV dataset containing Russian air passenger data. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_k_d_d_data_transformation_aef3bc947ab2e2676ea7fab851f35ea69}{KDDData\+Transformation.\+df}} = pd.\+read\+\_\+csv(\mbox{\hyperlink{namespace_k_d_d_data_transformation_a639091c56e6caa08eda1514de50e5378}{url}})
+\begin{DoxyCompactList}\small\item\em Load the dataset into a pandas Data\+Frame. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_k_d_d_data_transformation_a712fd2bf27c47ab0a781dd95b61d004c}{KDDData\+Transformation.\+inplace}}
+\begin{DoxyCompactList}\small\item\em Drop rows with NaN values generated due to lagging. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_k_d_d_data_transformation_ad652dd851c442c5a14a807d8a8c66f37}{KDDData\+Transformation.\+method}}
+\begin{DoxyCompactList}\small\item\em Handle missing values by linear interpolation. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_k_d_d_data_transformation_a2645be9ce8cf26fdbeca7e2e8c5947dc}{KDDData\+Transformation.\+scaler}} = Min\+Max\+Scaler()
+\begin{DoxyCompactList}\small\item\em Initialize Min\+Max\+Scaler and scale all features. \end{DoxyCompactList}\end{DoxyCompactItemize}

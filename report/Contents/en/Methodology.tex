@@ -1,0 +1,279 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Lavanya $
+% $Datum: 2025-04-13 06:28:07Z $
+% $Pfad: D:/Github SS Main/BA25-06-Time-Series/report/Contents/en/IntroductionTimeSeries.tex $
+% $Version: 1 $
+%
+% !TeX encoding = utf8
+% !TeX root = Rename
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\chapter{Methodology}\label{Methodology}
+
+\section{Methodology}
+
+\subsection{CRISP-DM}
+The CRISP-DM (Cross-Industry Standard Process for Data Mining) methodology was followed through the following steps\,\cite{Shearer:2000}:
+
+\begin{enumerate}
+	\item \textbf{Business Understanding:} The primary objective was to analyze the trends in Russian passenger air travel from 2007 to 2020, with a focus on identifying growth patterns and the impact of events such as the COVID-19 pandemic\cite{Shearer:2000}.
+	\item \textbf{Data Understanding:} The dataset was explored to understand its structure, contents, and potential insights. It includes monthly and yearly passenger data segmented by airport and region\cite{Shearer:2000}.
+	\item \textbf{Data Preparation:} This involved handling missing values, renaming columns, converting date formats, and aggregating data by year and region to enable effective analysis\cite{Shearer:2000}.
+	\item \textbf{Modeling:} Although no predictive model was developed, time-series trend analysis and data visualizations were used to explore temporal patterns\cite{Shearer:2000}.
+	\item \textbf{Evaluation:} The analysis was evaluated based on its ability to reveal key patterns, such as seasonal fluctuations, regional traffic volumes, and the sharp decline in 2020\cite{Shearer:2000}.
+	\item \textbf{Deployment:} The results were documented in a Jupyter notebook format with clear visualizations, suitable for sharing and presentation\cite{Shearer:2000}.
+\end{enumerate}
+
+\begin{center}
+	\begin{tikzpicture}[
+		node distance=0.8cm,
+		every node/.style={font=\sffamily, text width=6.2cm, align=center},
+		phase/.style={rectangle, draw=blue!50, fill=blue!10, rounded corners,
+			minimum height=1.2cm, inner sep=6pt},
+		arrow/.style={->, thick}
+		]
+		
+		% Nodes
+		\node[phase] (bu)  {\textbf{1. Business Understanding}\\Understand goals and context of the problem};
+		\node[phase, below=of bu] (du)  {\textbf{2. Data Understanding}\\Explore the data’s structure and quality};
+		\node[phase, below=of du] (prep)  {\textbf{3. Data Preparation}\\Clean, format, and aggregate data};
+		\node[phase, below=of prep] (mod)  {\textbf{4. Modeling}\\Apply exploratory analysis or predictive methods};
+		\node[phase, below=of mod] (eval) {\textbf{5. Evaluation}\\Assess findings and patterns in the data};
+		\node[phase, below=of eval] (dep)  {\textbf{6. Deployment}\\Deliver results in interpretable format};
+		
+		% Arrows
+		\draw[arrow] (bu) -- (du);
+		\draw[arrow] (du) -- (prep);
+		\draw[arrow] (prep) -- (mod);
+		\draw[arrow] (mod) -- (eval);
+		\draw[arrow] (eval) -- (dep);
+		
+	\end{tikzpicture}
+	
+	\vspace{1ex}
+	\textbf{Figure:} CRISP-DM process adapted to the Russian air travel dataset.
+\end{center}
+
+\begin{center}
+	\begin{tikzpicture}[
+		% ---------- node & arrow styles ----------
+		phase/.style={rectangle, rounded corners=3pt,
+			draw=blue!70, fill=blue!50!white,
+			text width=3.2cm, minimum height=1.0cm,
+			align=center, font=\sffamily\small, text=white},
+		cyl/.style  ={cylinder, shape border rotate=90,
+			draw=gray!70, fill=gray!20,
+			minimum height=1.6cm, minimum width=1.4cm},
+		arr/.style  ={->, thick, gray},
+		dbl/.style  ={<->, thick, gray}  % bidirectional
+		]
+		
+		% ---------- outer circular arrow (split into 4 arcs) -------
+		\def\R{5.0}   % radius
+		\draw[arr, line width=3pt] (90:\R)  arc ( 90:  0:\R);
+		\draw[arr, line width=3pt] ( 0:\R)  arc (  0: -90:\R);
+		\draw[arr, line width=3pt] (-90:\R) arc (-90:-180:\R);
+		\draw[arr, line width=3pt] (-180:\R) arc (-180:-270:\R);
+		
+		% ---------- central data cylinder -------------------------
+		\node[cyl]   (data) at (0,0) {};
+		\node[font=\sffamily\bfseries, below=1pt of data] {Data};
+		
+		% ---------- phase nodes (coordinates chosen by eye) -------
+		\node[phase] (bu)  at (-3,  2.7) {Business\\Understanding};
+		\node[phase] (du)  at ( 3,  2.7) {Data\\Understanding};
+		\node[phase] (dp)  at ( 3,  0.5) {Data\\Preparation};
+		\node[phase] (mod) at ( 3, -1.7) {Modeling};
+		\node[phase] (eval)at ( 0, -3 )  {Evaluation};
+		\node[phase] (dep) at (-3,  0.5) {Deployment};
+		
+		% ---------- inner workflow arrows -------------------------
+		\draw[dbl] (bu.east) -- (du.west);          % BU ⇄ DU
+		\draw[arr] (du.south) -- (dp.north);        % DU → DP
+		\draw[dbl] (dp.south) -- (mod.north);       % DP ⇄ MOD
+		\draw[arr] (mod.west) to[out=180,in=-45] (eval.south east); % MOD → EVAL
+		\draw[arr] (eval.west) to[out=135,in=-90] (dep.south);       % EVAL → DEP
+		\draw[arr] (dep.north) to[out=90, in=225] (bu.west);         % DEP → BU
+		
+	\end{tikzpicture}
+	
+	\vspace{0.5ex}
+	\textbf{Figure:} The CRISP-DM life-cycle (adapted from Chapman \textit{et al.}, 2000).
+\end{center}
+
+
+\subsection{KDD Process}
+The Knowledge Discovery in Databases (KDD) process aligns closely with the steps taken in this project\,\cite{Fayyad:1996}:
+%
+\begin{enumerate}
+	\item \textbf{Selection:} The dataset was obtained from Kaggle, covering Russian air passenger data from 2007 to 2020.
+	\item \textbf{Preprocessing:} Data cleaning included removal of missing or irrelevant values, conversion of data types, and formatting\cite{Fayyad:1996}.
+	\item \textbf{Transformation:} The data was aggregated and normalized to analyze trends across years and regions.
+	\item \textbf{Data Mining:} Exploratory data analysis and visual trend detection were conducted to uncover patterns\cite{Fayyad:1996}.
+	\item \textbf{Interpretation/Evaluation:} The results were interpreted to assess regional growth, seasonal variations, and disruptions in passenger traffic\cite{Fayyad:1996}.
+\end{enumerate}
+
+\begin{center}
+	\begin{tikzpicture}[
+		font=\sffamily\small,
+		node distance=1.3cm,
+		stage/.style={
+			rectangle, rounded corners=4pt,
+			minimum width=4.4cm, minimum height=1.4cm,
+			draw=#1!60!black, fill=#1!20, align=center
+		},
+		arrow/.style={-{Latex[length=3mm]}, thick},
+		]
+		
+		% Nodes (vertical stack)
+		\node[stage=orange] (sel)  {\\\textbf{Selection}\\\scriptsize Kaggle dataset 2007--2020};
+		\node[stage=yellow, below=of sel] (prep) {\\\textbf{Preprocessing}\\\scriptsize Clean, format, convert};
+		\node[stage=green, below=of prep] (trans) {\\\textbf{Transformation}\\\scriptsize Aggregate, normalize};
+		\node[stage=yellow, below=of trans] (mine) {\\\textbf{Data Mining}\\\scriptsize EDA, trend patterns};
+		\node[stage=orange, below=of mine] (eval) {\\\textbf{Evaluation}\\\scriptsize Interpret trends};
+		
+		% Arrows
+		\draw[->] (sel) -- (prep);
+		\draw[->] (prep) -- (trans);
+		\draw[->] (trans) -- (mine);
+		\draw[->] (mine) -- (eval);
+		
+	\end{tikzpicture}
+	
+	\vspace{1ex}
+	\textbf{Figure:} KDD process for the air-travel dataset\,\cite{Fayyad:1996}.
+\end{center}
+
+\subsection{ML Pipeline}
+While no machine-learning model was built, a conceptual ML pipeline can be outlined as follows\,\cite{KuhnJohnson:2013}:
+%
+\begin{enumerate}
+	\item \textbf{Data Ingestion}
+	\item \textbf{Preprocessing:} Cleaning, handling missing data, and formatting timestamps\cite{KuhnJohnson:2013}.
+	\item \textbf{Feature Engineering:} Creating features such as month, year, and seasonality indicators.
+	\item \textbf{Modeling (optional):} Future forecasting models like ARIMA or Prophet could be introduced.
+	\item \textbf{Evaluation:} Metrics such as RMSE or MAE could be used if predictive modeling is applied\cite{KuhnJohnson:2013}.
+	\item \textbf{Visualization and Reporting}
+\end{enumerate}
+
+\begin{center}
+	\begin{tikzpicture}[
+		font=\sffamily\scriptsize,
+		box/.style   ={rectangle, rounded corners=3pt, draw, minimum height=1.0cm, align=center},
+		dev/.style   ={box, fill=blue!15},
+		dep/.style   ={box, fill=pink!20},
+		mon/.style   ={box, fill=yellow!20},
+		mine/.style  ={box, fill=green!20},
+		arr/.style   ={->, thick},
+		darr/.style  ={->, thick, red, dashed}
+		]
+		
+		% ============ Background Panel ============
+		\fill[gray!30] (-0.4,3.4) rectangle (14.4,-2.7);
+		\draw[gray, thick] (-0.4,3.4) rectangle (14.4,-2.7);
+		\node[font=\sffamily\bfseries] at (7,3.2) {Domain \hspace{1pt} Problem};
+		
+		% Deployment box (white background)
+		\draw[white, fill=white, rounded corners=2pt] (0,2.6) rectangle (14,0.95);
+		\node[anchor=west, font=\sffamily\bfseries] at (0.2,2.4) {Deployment};
+		
+		% Development box (white background)
+		\draw[white, fill=white, rounded corners=2pt] (0,0.8) rectangle (14,-2.5);
+		\node[anchor=west, font=\sffamily\bfseries] at (0.2,0.6) {Development};
+		
+		% ============ Deployment Elements ============
+		\node[dep] (db) at (1.8,1.8) {Databases};
+		\node[mon] (new)  at (6,1.8) {New\\Data};
+		\node[mon] (mod)  at (9,1.8) {Model,\\Patterns};
+		\node[mon] (res)  at (12,1.8) {Results};
+		
+		% Bigger Monitoring container (red box)
+		\draw[red, thick, rounded corners=2pt] (5,2.45) rectangle (13,1.05);
+		\node[anchor=west, font=\sffamily\scriptsize\bfseries, text=black] at (5.1,2.3) {Monitoring};
+		
+		% Monitoring arrows
+		\draw[arr] (new.east) -- (mod.west);
+		\draw[arr] (mod.east) -- (res.west);
+		
+		% ============ Development Elements ============
+		\node[dev]  (sel)  at (1.8,-0.2)  {Data\\Selection};
+		\node[dev]  (prep) at (4.6,-0.2)  {Data\\Preparation};
+		\node[dev]  (tran) at (7.4,-0.2)  {Data\\Transformation};
+		\node[mine] (mine) at (10.2,-0.2) {Data\\Mining};
+		\node[dev]  (eval) at (13.0,-2.0) {Evaluation,\\Verification};
+		
+		% ============ Main Flow Arrows =============
+		\draw[arr] (sel.east) -- (prep.west);
+		\draw[arr] (prep.east) -- (tran.west);
+		\draw[arr] (tran.east) -- (mine.west);
+		\draw[arr] (mine.south) -- (eval.north);
+		
+		% Feedback from Evaluation
+		\draw[arr] (eval.north) |- (sel.south);
+		\draw[arr] (eval.north) |- (prep.south);
+		\draw[arr] (eval.north) |- (tran.south);
+		
+		% From Databases to Selection
+		\draw[arr] (db.south) -- ++(0,-0.4) |- (sel.north);
+		
+		% From Data Mining to Monitoring
+		\draw[arr] (mine.north) -- ++(0,1.7) |- (mod.south);
+		
+		% Dashed feedback arrows
+		\draw[darr] (db.east) -- ++(1.2,0) |- (new.south);
+		\draw[darr] (res.south) |- (eval.east);
+		
+	\end{tikzpicture}
+	
+	\vspace{1ex}
+	\textbf{Figure:} Process workflow 
+\end{center}
+
+
+\subsection{Other Methodologies}
+Other techniques used include Exploratory Data Analysis (EDA) and basic time-series decomposition. These approaches provided a better understanding of monthly and yearly fluctuations, growth trends, and regional distribution.
+
+\begin{center}
+	\begin{tikzpicture}[
+		font=\sffamily\small,
+		bubble/.style={circle, draw=blue!60!black, fill=blue!15,
+			minimum size=2.8cm, align=center},
+		center/.style={circle, draw=blue!80!black, fill=blue!35,
+			minimum size=3.2cm, font=\sffamily\bfseries\small, text=white, align=center},
+		arrow/.style={->, thick}
+		]
+		
+		% Central EDA node
+		\node[center] (eda) at (0,0) {EDA};
+		
+		% Surrounding bubbles
+		\node[bubble] (dist)  at ( 0, 3.3) {Distribution};
+		\node[bubble] (trend) at ( 3.3, 1.9) {Trend\\Analysis};
+		\node[bubble] (season)at ( 3.3,-1.9) {Seasonality};
+		\node[bubble] (missing)at ( 0, -3.3) {Missing\\Values};
+		\node[bubble] (outlier)at (-3.3,-1.9) {Outlier\\Check};
+		\node[bubble] (corr) at (-3.3, 1.9) {Correlation};
+		
+		% Arrows from center
+		\draw[arrow] (eda) -- (dist);
+		\draw[arrow] (eda) -- (trend);
+		\draw[arrow] (eda) -- (season);
+		\draw[arrow] (eda) -- (missing);
+		\draw[arrow] (eda) -- (outlier);
+		\draw[arrow] (eda) -- (corr);
+		
+	\end{tikzpicture}
+	
+	\vspace{1ex}
+	\textbf{Figure:} Visual summary of key EDA tasks.
+\end{center}
+\subsection{Justification}
+The combination of CRISP-DM, KDD, and an ML-pipeline perspective offers a robust analytical framework.  
+CRISP-DM was especially effective due to its business-centric, iterative nature\,\cite{Shearer:2000}.  
+The KDD process was naturally integrated through transformation and evaluation phases\,\cite{Fayyad:1996}.  
+Although predictive modeling was not the primary focus, the pipeline structure  makes future extensibility straightforward\cite{KuhnJohnson:2013}.  
+This hybrid methodology ensured a comprehensive and actionable understanding of the dataset\cite{KuhnJohnson:2013}.

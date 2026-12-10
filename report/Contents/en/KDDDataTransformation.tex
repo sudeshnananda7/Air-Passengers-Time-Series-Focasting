@@ -1,0 +1,219 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Subash Karapparambu Suresh Kumar $
+% $Datum: 2025-04-07 06:28:07Z $
+% $Pfad: D:/Github SS Main/BA25-06-Time-Series/report/Contents/en/IntroductionTimeSeries.tex $
+% $Version: 1 $
+%
+% !TeX encoding = utf8
+% !TeX root = Rename
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{KDD - Data Transformation}\label{KDDDT}
+\section{Data Transformation}
+
+Data transformation is a vital step in preparing time series data for forecasting tasks, especially in the context of predicting monthly Russian air passenger traffic. The purpose is to clean, enrich, and format the raw data to make it suitable for use in statistical and machine learning models like ARIMA, SARIMA, or XGBoost\cite{Hyndman:2018}.
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[>=latex, font=\small]
+		
+		% ---- nodes (manual y–coordinates) ---------------------------------------
+		\node[draw, rectangle, fill=red!20,
+		text width=4cm, align=center, minimum height=1.1cm]  (n1) at (0,0)   {Raw\\Data};
+		
+		\node[draw, rectangle, fill=orange!20,
+		text width=4cm, align=center, minimum height=1.1cm]  (n2) at (0,-2)  {Cleaning\\(missing values, errors)};
+		
+		\node[draw, rectangle, fill=yellow!25,
+		text width=4cm, align=center, minimum height=1.1cm]  (n3) at (0,-4)  {Normalization\\/ Scaling};
+		
+		\node[draw, rectangle, fill=cyan!20,
+		text width=4cm, align=center, minimum height=1.1cm]  (n4) at (0,-6)  {Categorical\\Encoding};
+		
+		\node[draw, rectangle, fill=blue!20,
+		text width=4cm, align=center, minimum height=1.1cm]  (n5) at (0,-8)  {Feature\\Generation};
+		
+		\node[draw, rectangle, fill=green!25,
+		text width=4cm, align=center, minimum height=1.1cm]  (n6) at (0,-10) {Transformed\\Dataset};
+		
+		% ---- arrows -------------------------------------------------------------
+		\draw[->, thick] (n1) -- (n2);
+		\draw[->, thick] (n2) -- (n3);
+		\draw[->, thick] (n3) -- (n4);
+		\draw[->, thick] (n4) -- (n5);
+		\draw[->, thick] (n5) -- (n6);
+		
+	\end{tikzpicture}
+	\caption{Data-transformation pipeline from raw input to modelling-ready dataset.}
+	\label{fig:vertical_transform}
+\end{figure}
+
+
+\subsection{Handling Missing Values}
+
+In real-world datasets, missing values are common and can affect model performance. Before modeling, the missing data must be handled carefully:
+
+\begin{itemize}
+	\item \textbf{Imputation:} Replace missing passenger values with the mean or median of adjacent months. This is especially effective when values are missing sporadically\cite{Hyndman:2018}.
+	\item \textbf{Linear Interpolation:} Estimate missing values by connecting surrounding data points with a straight line. It maintains temporal continuity without introducing strong bias\cite{Hyndman:2018}.
+	\item \textbf{Forward Fill:} Carry forward the last known value to fill a gap. This is particularly useful for short gaps in otherwise stable time series\cite{Hyndman:2018}.
+\end{itemize}
+
+These approaches ensure that trends and seasonality are preserved while minimizing distortion \cite{Hyndman:2018}. Handling missing values is not only a cleaning step but also a way to prevent loss of temporal integrity, especially when dealing with smaller airports that may not report consistently\cite{Hyndman:2018}.
+
+\subsection{Feature Engineering}
+
+To capture temporal structures and improve model performance, new features are engineered from the date column:
+
+\begin{itemize}
+	\item \textbf{Month, Year, Quarter:} These temporal features help the model learn patterns like seasonality and annual growth.
+	\item \textbf{Lag Features:} Previous month or year passenger counts (e.g., lag-1, lag-12) help models understand autoregressive patterns.
+	\item \textbf{Rolling Averages:} Moving average over 3 or 6 months captures short-term trends and smooths fluctuations\cite{Hyndman:2018}.
+\end{itemize}
+
+Additionally, custom features like \texttt{is\_holiday\_season} or binary indicators for summer or winter months can be created to signal important travel periods\cite{Hyndman:2018}.
+
+\begin{table}[H]
+	\centering
+	\begin{tabular}{|l|l|p{7cm}|}
+		\hline
+		\textbf{Feature} & \textbf{Type} & \textbf{Purpose} \\
+		\hline
+		lag\_1 & Numerical & Previous month's passenger count \\
+		lag\_12 & Numerical & Passenger count one year prior \\
+		rolling\_mean\_3 & Numerical & 3-month average passenger count \\
+		month & Categorical & Seasonal variation recognition \\
+		quarter & Categorical & Quarterly pattern detection \\
+		is\_holiday\_season & Boolean & Flags if the month is during peak travel \\
+		\hline
+	\end{tabular}
+	\caption{Engineered Features for Time Series Learning}
+	\label{tab:feature_eng}
+\end{table}
+
+\subsection{Scaling and Normalization}
+
+Although not strictly necessary for models like ARIMA, scaling is crucial for models like XGBoost or neural networks:
+
+\begin{itemize}
+	\item \textbf{Min-Max Scaling:} Normalize all numeric values to a [0,1] range. It is easy to implement and effective for bounded outputs.
+	\item \textbf{Z-Score Standardization:} Transform values to have mean 0 and standard deviation 1. Suitable when normal distribution of data is assumed.
+\end{itemize}
+
+For ensemble models like random forest or gradient boosting, scaling is optional. But for gradient-based algorithms (e.g., LSTMs), it significantly improves convergence\cite{Hyndman:2018}.
+
+\subsection{Encoding Categorical Variables}
+
+In the air passenger dataset, most variables are numeric. However, if airline company or route types are added later, they must be encoded:
+
+\begin{itemize}
+	\item \textbf{One-Hot Encoding:} Converts categorical variables into binary columns. Prevents implicit ordinal relationships.
+	\item \textbf{Label Encoding:} Assigns an integer to each category. Useful for tree-based algorithms that can handle ordinality\cite{Hyndman:2018}.
+\end{itemize}
+
+When encoding temporal features like month, cyclic encodings (e.g., sine and cosine transforms) may also be employed to preserve the cyclical nature of the calendar\cite{Hyndman:2018}.
+
+\subsection{Time Index Conversion}
+
+The date column must be converted to a datetime index to apply time series operations such as resampling, shifting, and window-based aggregation. This enables more efficient manipulation and integration with time-aware libraries like Pandas, Prophet, and statsmodels\cite{Hyndman:2018}.
+
+\lstinputlisting[style=mypython, caption={Convert Date Column to Time Index}, label={lst:KDD}]{../Doxygen_Report_Codes/KDDDataTransformation/KDDDataTransformation.py}
+
+Proper time indexing is essential to enable lag computation, date filtering, and application of rolling window functions\cite{Hyndman:2018}.
+
+\subsection{Stationarity Check and Transformation}
+
+Many time series models require stationary data. This means constant mean and variance over time. We use the Augmented Dickey-Fuller (ADF) test to verify stationarity:
+
+\begin{itemize}
+	\item If data is non-stationary, differencing (e.g., $y_t - y_{t-1}$) is applied.
+	\item \textbf{Log Transformation:} Used to stabilize variance.
+	\item \textbf{Seasonal Differencing:} Removes repeated seasonal cycles.
+\end{itemize}
+
+ADF results are interpreted using p-values; a p-value less than 0.05 usually indicates stationarity. The combination of transformations is often model-specific\cite{Hyndman:2018}.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.85\textwidth]{Images/stationarity_example.png}
+	\caption{Passenger Count Before and After Differencing}
+	\label{fig:stationarity}
+\end{figure}
+
+\subsection{Outlier Treatment}
+
+Extreme values due to holidays, special events, or data entry errors must be assessed carefully:
+
+\begin{itemize}
+	\item \textbf{Winsorization:} Cap extreme values at a percentile threshold.
+	\item \textbf{Log Scaling:} Compress large spikes.
+	\item \textbf{Event Flagging:} Mark anomalies like COVID-19 or World Cup as event-related\cite{Hyndman:2018}.
+\end{itemize}
+
+Proper treatment of outliers ensures model robustness without discarding informative deviations\cite{Box:2015}.
+
+\subsection{Visualization and Verification}
+
+Data transformation is incomplete without visualization. We employ line plots, histograms, and box plots to verify the effect of:
+
+\begin{itemize}
+	\item Smoothing (e.g., rolling averages)
+	\item Imputation and interpolation
+	\item Normalization and scaling
+\end{itemize}
+
+These diagnostics serve as a visual audit to confirm preprocessing integrity before model training\cite{Box:2015}.
+
+\subsection{Conclusion}
+
+Transforming the Russian air passenger data is essential to build accurate and robust forecasting models. Handling missing values, creating lag and time features, scaling, and checking for stationarity are foundational steps. These transformations ensure the model can learn underlying trends and seasonality effectively, which is critical in aviation traffic forecasting \cite{Box:2015, Hyndman:2018}.
+
+Beyond traditional transformation steps, we also integrate exploratory visualization and model-driven diagnostics to validate our decisions. This transformation pipeline sets the stage for deploying autoregressive and machine learning models in the next phase\cite{Box:2015}.
+
+\subsection{Advanced Transformations}
+
+For more sophisticated time series forecasting scenarios---especially those using deep learning or ensemble methods---additional transformation techniques may be employed\cite{Box:2015}. These are not always necessary but can significantly enhance model accuracy and generalizability:
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[>=latex, font=\small, thick]
+		
+		% Nodes (manually positioned for full control, no external libraries)
+		\node[draw, rectangle, fill=orange!20, text width=5cm, align=center, minimum height=1.2cm] (f1) at (0,0)   {Fourier Terms\\(Seasonal signals via sine/cosine)};
+		\node[draw, rectangle, fill=yellow!20, text width=5cm, align=center, minimum height=1.2cm] (f2) at (0,-2)  {Target Encoding\\(Mean passengers by category)};
+		\node[draw, rectangle, fill=cyan!20, text width=5cm, align=center, minimum height=1.2cm] (f3) at (0,-4)  {Interaction Features\\(e.g., month × region)};
+		\node[draw, rectangle, fill=violet!20, text width=5cm, align=center, minimum height=1.2cm] (f4) at (0,-6)  {PCA\\(Reduce dimensionality)};
+		\node[draw, rectangle, fill=green!25, text width=5cm, align=center, minimum height=1.2cm] (f5) at (0,-8)  {Wavelet Decomposition\\(Separate trend/seasonality/noise)};
+		\node[draw, rectangle, fill=blue!15, text width=5cm, align=center, minimum height=1.2cm] (out) at (0,-10) {Enhanced Feature Set\\(ready for modeling)};
+		
+		% Arrows
+		\draw[->] (f1) -- (f2);
+		\draw[->] (f2) -- (f3);
+		\draw[->] (f3) -- (f4);
+		\draw[->] (f4) -- (f5);
+		\draw[->] (f5) -- (out);
+		
+	\end{tikzpicture}
+	\caption{Advanced transformation techniques used in time series modeling.}
+	\label{fig:advanced_transforms}
+\end{figure}
+
+\begin{itemize}
+	\item \textbf{Fourier Terms:} For capturing complex seasonal patterns using sine and cosine waves with varying frequencies. Useful when seasonal cycles are long or nonlinear \cite{Hyndman:2018}.
+	
+	\item \textbf{Target Encoding:} Averages the target variable by categorical groups (e.g., average passengers per city). This helps incorporate domain knowledge into models, particularly for gradient boosting methods \cite{Chen:2016}.
+	
+	\item \textbf{Categorical Interaction Features:} Combines features like \texttt{month} and \texttt{region} to create interaction terms, which can uncover hidden patterns and heterogeneity across regions \cite{Goodfellow:2016}.
+	
+	\item \textbf{Principal Component Analysis (PCA):} Useful when dealing with high-dimensional lagged features across multiple airports. PCA helps reduce dimensionality while retaining signal-rich components \cite{Aggarwal:2015}.
+	
+	\item \textbf{Wavelet Decomposition:} Used to denoise time series or separate trend, seasonality, and noise components via wavelet transforms---especially helpful in non-stationary or irregular time series \cite{Percival:2000}.
+\end{itemize}
+
+
+
+These transformations are powerful but require careful validation through cross-validation or backtesting to ensure that they add value to the final forecasting model\cite{Raschka:2020}.
+
+\noindent Moreover, it is important to log each transformation step within the preprocessing pipeline for reproducibility and transparency. In production-level forecasting systems, automated data transformation pipelines using frameworks like \texttt{sklearn.pipeline}, \texttt{tsfresh}, or \texttt{Feature-engine} are commonly employed \cite{Raschka:2020}.

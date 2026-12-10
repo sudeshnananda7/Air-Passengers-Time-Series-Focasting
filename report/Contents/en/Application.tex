@@ -1,0 +1,122 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Lavanya Srinivas $
+% $Datum: 2025-04-19 00:36:47Z $
+% $Pfad: GitHub/BA25-03-Time-Series/report/DomainKnowledge.tex $
+% $Version: 1 $
+%
+% !TeX encoding = utf8
+% !TeX root = Rename
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{Application}\label{Application}
+
+Demand for air travel is essentially driven by business and leisure activities. Economic downturns lead to a decrease in demand for both leisure and business travel, which in turn reduces the demand for air transport \cite{Frai:2024}. Conversely, periods of economic growth increase the demand for leisure and business travel, which increases the demand for air transportation. According to the U.S \cite{Frai:2024}. Department of Transportation's Bureau of Transportation Statistics (2024b), from 2000 to 2023, U.S. revenue passenger miles for domestic air travel increased by approximately 87\%. The U.S. economy grew considerably over that same period \cite{Frai:2024}.
+
+Air transport demand forecasting is gaining increasing attention due to its significant economic impact and the inherent challenges of accurately predicting future demand\cite{Frai:2024}. A reliable forecasting system is essential for effective airline decision-making, as it enables precise estimations of passenger demand. Given the complexity of air passenger demand---characterized by irregular patterns, high volatility, and seasonality---time series forecasting is an ideal approach\cite{Frai:2024}. This method uses observed time series data from the past to predict future values over a specified look-ahead horizon, and is widely applied across fields such as finance, economics, and engineering \cite{Frai:2024}.
+
+To enhance forecasting accuracy, both univariate and multivariate time series methods are employed, especially when dealing with correlated time series---multiple interrelated time series that influence one another\cite{Frai:2024}. Forecasting air traffic demand can be approached as a correlated time series problem, where multiple input variables are analyzed in relation to each other\cite{Frai:2024}. This method recognizes that the value of one variable can affect and be affected by others, capturing the interconnected nature of the variables and resulting in more accurate forecasts. Despite its importance, there is a lack of extensive research on forecasting air traffic demand specifically as a correlated time series problem\cite{Frai:2024}. Most existing studies have focused on simpler univariate models or have not fully explored the complexities introduced by multiple interrelated variables. Addressing this gap through more comprehensive studies that consider these correlations could significantly enhance forecasting accuracy and provide more robust tools for the airline industry \cite{Frai:2024}.
+
+Several factors add complexity to time series forecasting, including the sequence of input data, systematic patterns such as seasonality and stationarity, the length of the prediction horizon, and random noise\cite{Frai:2024}. Among quantitative forecasting methods, econometric, statistical, and artificial intelligence approaches are particularly well-known for their application in these complex scenarios\cite{Frai:2024}. Below, we briefly review these techniques in the relevant literature on air passenger demand forecasting \cite{Frai:2024}.
+
+
+\begin{itemize}
+	\item \textbf{Airline Planning:} Efficient scheduling of flights, fleet management, and staffing\cite{Frai:2024}.
+	\item \textbf{Airport Operations:} Resource optimization like baggage handling, security, and gates\cite{Frai:2024}.
+	\item \textbf{Revenue Management:} Demand forecasting supports dynamic pricing strategies\cite{Frai:2024}.
+	\item \textbf{Infrastructure:} Long-term trends help in airport expansion and development planning\cite{Frai:2024}.
+\end{itemize}
+
+\section{Problem}
+
+This project addresses the problem of estimating passenger demand for flights, with a particular focus on the necessity of developing precise forecasts that incorporate intricate and interdependent variables for effective resource planning within the air transport industry\cite{Lundaeva:2024}. This is based on the analysis of historical airline data on dates, departure times, and passenger demand. It reviews international experience in the development of demand forecasting models and their use for resource planning in the industry \cite{Lundaeva:2024}. The developed model was evaluated using historical data on demand for a single turnaround flight operated by an airline\cite{Lundaeva:2024}. It allows for the forecasting of the distribution of potential demand for airline flight destinations in the medium term, utilizing comprehensive historical data on departure times and flight demand by destination \cite{Lundaeva:2024}.
+
+
+Solving this problem helps stakeholders in the aviation industry to:
+
+\begin{itemize}
+	\item Prevent under or overestimation of demand\cite{Lundaeva:2024}.
+	\item Anticipate seasonal variations (e.g., holiday spikes)\cite{Lundaeva:2024}.
+	\item Make data-backed operational and financial decisions\cite{Lundaeva:2024}.
+\end{itemize}
+
+\section{Data Acquisition}
+
+The data was sourced from open governmental and aviation industry records compiled by Vitaliy Malcev and published on Kaggle \cite{Malcev:2021}. It consists of monthly or yearly aggregated passenger numbers across multiple airports in Russia, covering the period from 2007 to 2020\cite{Malcev:2021}.
+
+\section{Data Quantity}
+
+The dataset contains approximately 5,120 records, depending on the level of granularity (per month, per airport)\cite{Malcev:2021}. Columns typically include \texttt{year}, \texttt{month}, \texttt{airport\_name}, and \texttt{passenger\_count}, among others. It spans 14 years of data across more than 100 airports, making it large enough for both time series and cross-sectional analyses \cite{Malcev:2021}.
+
+\section{Data Quality}
+
+The dataset appears largely clean, though potential issues have been identified:
+\begin{itemize}
+	\item Missing data for some airports or months\cite{Malcev:2021}.
+	\item Variability in airport naming conventions\cite{Malcev:2021}.
+	\item Sudden spikes or drops in passenger counts that may reflect reporting errors\cite{Malcev:2021}.
+\end{itemize}
+A preliminary inspection shows that most records are complete, but some fields may require standardization or imputation \cite{Malcev:2021}.
+
+\section{Data Relevance}
+
+The dataset is highly relevant for:
+\begin{itemize}
+	\item Historical trend analysis
+	\item Impact assessments of major events (e.g., global financial crisis, COVID-19 pandemic)
+	\item Regional comparisons of air passenger growth
+\end{itemize}
+However, it might lack detailed demographic or route-specific data, limiting micro-level analyses \cite{Malcev:2021}.
+
+\section{Outliers}
+
+Preliminary visualizations indicate:
+\begin{itemize}
+	\item Significant passenger drops in 2020 (likely due to COVID-19 lockdowns)
+	\item Possible unusually high counts in certain months for major hub airports (could be errors or peak season effects)
+\end{itemize}
+Outliers need to be evaluated in the context of known industry events \cite{Malcev:2021}.
+
+\section{Anomalies}
+
+Potential anomalies include:
+\begin{itemize}
+	\item Passenger counts of zero for operational airports in random months\cite{Malcev:2021}.
+	\item Missing months for certain airports, breaking otherwise continuous time series\cite{Malcev:2021}.
+	\item Duplicate records for the same airport/month combination
+\end{itemize}
+Anomaly detection techniques (e.g., z-score, IQR methods) are recommended to identify and handle such records \cite{Malcev:2021}.
+
+\subsection{Outlier and Anomaly Detection}
+
+In time series forecasting, identifying and handling outliers is a critical preprocessing step\cite{Malcev:2021}. Outliers are data points that significantly deviate from the overall trend and can adversely affect model performance if left unaddressed. In this project, outlier detection was applied to the monthly air passenger count data using both statistical techniques and visual inspection\cite{Malcev:2021}.
+
+\subsubsection*{Method Used: Z-Score Detection}
+
+To identify outliers, the Z-score method was implemented. The Z-score indicates how many standard deviations a data point is from the mean\cite{Malcev:2021}. A commonly accepted threshold of $Z > 3$ was used to classify values as outliers\cite{Malcev:2021}.
+
+The steps carried out were as follows:
+
+\begin{itemize}
+\item The \texttt{pax} (passenger count) column was first converted to numeric, and any missing values were dropped.
+\item Z-scores for each monthly data point were computed using \texttt{scipy.stats.zscore}\cite{Malcev:2021}.
+\item Data points with Z-scores greater than 3 in any month were flagged as outliers\cite{Malcev:2021}.
+\end{itemize}
+
+\subsubsection*{Implementation Code}
+
+\lstinputlisting[style=mypython, caption={Code for Statistical Analysis and Visualization}, label={lst:application}]{../Doxygen_Report_Codes/Application/Application.py}
+
+
+\subsubsection*{Results}
+
+Several data points were identified as outliers using the Z-score method\cite{Malcev:2021}. The analysis reported:
+
+\begin{quote}
+\texttt{Potential outliers (Z-score > 3): 52}
+\end{quote}
+
+These outliers were visualized using distribution plots and boxplots for each month. Red markers in the boxplots highlighted potential anomalies\cite{Malcev:2021}. This visualization aided in determining whether the anomalies should be removed or otherwise treated before proceeding with model training\cite{Malcev:2021}.
+
+The approach effectively supported preliminary anomaly detection and served as a foundation for further residual analysis after model fitting\cite{Malcev:2021}.

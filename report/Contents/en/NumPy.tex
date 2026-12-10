@@ -1,0 +1,267 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Lavanya Srinivas $
+% $Datum: 2025-04-21 20:11:10Z $
+% $Pfad: GitHub/BA25-03-Time-Series/report/Contents/en/Packages.tex $
+% $Version: 1 $
+%
+% !TeX encoding = utf8
+% !TeX root = Rename
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{Packages-NumPy}\label{NumPy}
+
+\section{Overview of NumPy}
+
+NumPy, short for Numerical Python, is an open-source library that provides support for large, multi-dimensional arrays and matrices, along with a collection of mathematical functions to operate on these arrays\cite{pawar:2023}. It's a cornerstone of scientific computing in Python, offering:
+
+\begin{itemize}
+	\item \textbf{Performance:} Operations are executed in C, making them significantly faster than native Python loops\cite{pawar:2023}.
+	\item \textbf{Functionality:} A rich set of mathematical functions for linear algebra, statistics, Fourier transforms, and more\cite{pawar:2023}.
+	\item \textbf{Interoperability:} Seamless integration with libraries like Pandas, SciPy, and TensorFlow.
+\end{itemize}
+
+As discussed in \cite{pawar:2023}, these features make NumPy an essential tool for numerical computing in Python.
+\subsection{Comparison of Python Lists and NumPy Arrays for Performance}
+
+This section compares the performance of Python lists and NumPy arrays when performing a basic operation: multiplying each element of a large collection by 2\cite{pawar:2023}.
+
+\subsection{Code Snippet}
+
+The following code demonstrates the time difference when performing this operation using Python lists and NumPy arrays:
+
+\lstinputlisting[style=mypython, caption={Example}, label={lst:Numpy}]{../Doxygen_Report_Codes/Numpy/Numpy.py}
+
+\subsection{Output}
+When the code is executed, the following output is observed:
+
+\begin{lstlisting}[caption={Execution time comparison between Python list and NumPy array}, label={lst:execution-time}]
+	Python list time: 0.04523 seconds
+	NumPy array time: 0.00123 seconds
+\end{lstlisting}
+
+\subsection{Explanation}
+
+\begin{itemize}
+	\item \textbf{Python List:} The time it took for the list comprehension to iterate over and multiply each element by 2 is significantly higher because Python lists are not optimized for numerical operations\cite{pawar:2023}.
+	\item \textbf{NumPy Array:} The operation is much faster due to NumPy's optimized C-based implementation for array manipulation, which allows it to perform the multiplication in a vectorized manner\cite{pawar:2023}.
+\end{itemize}
+
+\subsection{Key Takeaway}
+NumPy is far more efficient than Python lists for large-scale numerical operations. This is because NumPy uses a C-based implementation and vectorized operations, making it much faster for numerical computations\cite{pawar:2023}.
+
+\section{Introduction to pandas}
+
+Pandas is a powerful and flexible open-source Python library designed for data manipulation and analysis\cite{molin:2021}. It introduces two key data structures: \texttt{Series} (1-dimensional) and \texttt{DataFrame} (2-dimensional), which are optimized for handling labeled and relational data efficiently. These structures provide an intuitive way to clean, explore, and transform data, and they integrate seamlessly with the broader Python data science stack, including libraries such as NumPy, Matplotlib, and scikit-learn \cite{molin:2021}.
+
+According to \cite{molin:2021}, pandas is essential for performing data wrangling tasks such as reshaping datasets, handling missing values, and summarizing data through group operations. The library's ability to handle time series data and its intuitive syntax make it especially popular in domains such as finance, operations, and analytics\cite{molin:2021}.
+
+In \textit{Hands-On Data Analysis with Pandas}, Molin uses real-world datasets to walk readers through tasks like exploratory data analysis (EDA), where pandas is used to generate descriptive statistics and visual summaries\cite{molin:2021}. The book also illustrates how pandas fits into machine learning workflows by preparing and transforming data prior to modeling \cite{molin:2021}.
+
+Moreover, the book emphasizes the versatility of pandas when working with large datasets, highlighting performance optimizations and efficient memory handling techniques\cite{molin:2021}. With its deep integration into Python’s data science ecosystem and its user-friendly syntax, pandas has become a foundational tool for data professionals \cite{molin:2021}.
+\subsection{Basic Example Using pandas}
+
+The example below, adapted from Molin's work, shows how to create a simple pandas \texttt{DataFrame}, display it, and compute the average of a column \cite{molin:2021}.
+
+\lstinputlisting[style=mypython, caption={Example}, label={lst:Numpy_2}]{../Doxygen_Report_Codes/Numpy/Numpy_2.py}
+
+\noindent
+\textbf{Expected Output:}
+\begin{lstlisting}[caption={Sample DataFrame and Average Age Output}, label={lst:df-output}]
+	Name     Age  Occupation
+	0 Alice     25  Engineer
+	1 Bob       30  Doctor
+	2 Charlie   35  Artist
+	Average Age: 30.0
+\end{lstlisting}
+
+
+\section{Introduction to Matplotlib}
+
+Matplotlib is a comprehensive plotting library for the Python programming language, widely used for creating static, animated, and interactive visualizations\cite{kurniawan:2023}. It is especially popular in scientific and data science contexts due to its flexibility and integration with Python libraries such as NumPy and pandas \cite{kurniawan:2023}.
+
+The library offers two main interfaces for generating plots:
+
+\begin{itemize}
+	\item \textbf{Pyplot interface} – a high-level MATLAB-like interface that enables quick and easy plotting\cite{kurniawan:2023}.
+	\item \textbf{Object-oriented API} – provides fine-grained control for creating complex visualizations by directly working with \texttt{Figure} and \texttt{Axes} objects.
+\end{itemize}
+
+Understanding the structure of a Matplotlib plot is essential. The key components include:
+
+\begin{itemize}
+	\item \textbf{Figure} – the entire canvas on which plots are drawn\cite{kurniawan:2023}.
+	\item \textbf{Axes} – the plotting area inside the figure, which may contain multiple subplots\cite{kurniawan:2023}.
+	\item \textbf{Axis} – the x and y (and optionally z) axes\cite{kurniawan:2023}.
+	\item \textbf{Title} – a heading describing the plot\cite{kurniawan:2023}.
+	\item \textbf{Labels} – annotations for the x and y axes\cite{kurniawan:2023}.
+	\item \textbf{Legend} – identifies different data series\cite{kurniawan:2023}.
+	\item \textbf{Grid} – a guide to aid value reading\cite{kurniawan:2023}.
+\end{itemize}
+
+To install Matplotlib, the following command can be used:
+\begin{lstlisting}[language=bash, caption={Installing Matplotlib via pip}, label={lst:pip-matplotlib}]
+	pip install matplotlib
+\end{lstlisting}
+
+
+After installation, you can start using it with:
+\begin{lstlisting}[language=Python]
+	import matplotlib.pyplot as plt
+\end{lstlisting}
+\subsection*{Python Example: Line Plot with Matplotlib}
+
+Below is a simple example of creating a line plot using Matplotlib. The code plots a basic graph of \( x \) vs \( y \), where \( y = x^2 \).
+
+\lstinputlisting[style=mypython, caption={Example}, label={lst:Matplotlib}]{../Doxygen_Report_Codes/Numpy/Matplotlib.py}
+
+This code creates a simple line plot with the x-axis representing values 1 to 5 and the y-axis representing the square of the x-values. The plot is displayed with a title and labeled axes.
+
+\begin{tikzpicture}
+	\begin{axis}[
+		axis lines = middle,
+		title = {Simple Line Plot},
+		xlabel = {X-axis},
+		ylabel = {Y-axis},
+		grid = both
+		]
+		\addplot coordinates {(1,1)(2,4)(3,9)(4,16)(5,25)};
+	\end{axis}
+\end{tikzpicture}
+
+\section{Seaborn: Statistical Data Visualization in Python}
+
+\textbf{Seaborn} is a high-level statistical data visualization library built on top of \texttt{matplotlib}, tightly integrated with \texttt{pandas} data structures\cite{Waskom:2021}. It provides a declarative, dataset-oriented API for building complex visualizations quickly, often requiring only a single line of code to produce informative plots \cite{Waskom:2021}.
+
+Key features include:
+\begin{itemize}
+	\item \textbf{Declarative interface}: Automatically maps variables to visual attributes such as color, shape, and size\cite{Waskom:2021}.
+	\item \textbf{Statistical transformations}: Computes aggregates like mean and median and includes 95\% confidence intervals using bootstrapping\cite{Waskom:2021}.
+	\item \textbf{Faceting}: Supports splitting plots by subgroups into subplots to facilitate comparative analysis.
+	\item \textbf{Theming and style control}: Offers multiple themes and color palettes for publication-quality visuals\cite{Waskom:2021}.
+\end{itemize}
+
+Seaborn supports both exploratory data analysis and the creation of refined visualizations for scientific publication \cite{Waskom:2021}.
+
+\subsection{Python Code}
+
+\lstinputlisting[style=mypython, caption={Example}, label={lst:seaborn}]{../Doxygen_Report_Codes/Numpy/Seaborn.py}
+
+\subsection{Generated Plot}
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.75\textwidth]{seaborn_custom_scatter.png}
+	\caption{Scatter plot of tip vs total bill with style and color indicating sex and smoking status.}
+	\label{fig:seaborn_scatter}
+\end{figure}
+
+\section{Seasonal Decomposition with \texttt{seasonal\_decompose}}
+
+The \texttt{seasonal\_decompose} function from the \texttt{statsmodels} library allows users to break down a time series into three key components: trend, seasonality, and residual\cite{Robertorusso:2023}s. This method is essential for visualizing and understanding temporal structures in data before applying forecasting models \cite{Robertorusso:2023}.
+
+\subsection{Components}
+\begin{itemize}
+	\item \textbf{Trend} component captures the long-term direction in the data.
+	\item \textbf{Seasonality} reveals repeating short-term cycles.
+	\item \textbf{Residuals} highlight the irregular or random noise not captured by trend or seasonality.
+\end{itemize}
+
+\subsection{Models Used}
+There are two main models supported:
+
+\subsubsection{Additive}
+The additive model assumes linear relationships between components, suitable when seasonal effects remain constant over time:
+\[
+Y_t = T_t + S_t + e_t
+\]
+where $Y_t$ is the observed value, $T_t$ is the trend component, $S_t$ is the seasonal component, and $e_t$ is the residual.
+
+\subsubsection{Multiplicative}
+The multiplicative model is suitable when seasonal fluctuations change with the level of the trend:
+\[
+Y_t = T_t \times S_t \times e_t
+\]
+where the components are defined as before.
+
+Choosing the right model depends on the nature of the series \cite{Statsmodels:2024}.
+
+\subsection{Function Signature}
+The function signature for \texttt{seasonal\_decompose} is as follows:
+\begin{flushleft}
+	\texttt{seasonal\_decompose(} \\
+	\hspace*{1.5em}\texttt{x,} \\
+	\hspace*{1.5em}\texttt{model='additive',} \\
+	\hspace*{1.5em}\texttt{period=None,} \\
+	\hspace*{1.5em}\texttt{two\_sided=True,} \\
+	\hspace*{1.5em}\texttt{extrapolate\_trend=0} \\
+	\texttt{)}
+\end{flushleft}
+
+
+\begin{itemize}
+	\item \texttt{x}: Time series data (Pandas Series).
+	\item \texttt{model}: Either \texttt{'additive'} or \texttt{'multiplicative'}.
+	\item \texttt{period}: Required if not inferable; defines the seasonal cycle (e.g., 12 for monthly data).
+	\item \texttt{two\_sided}: Controls whether trend smoothing is centered.
+	\item \texttt{extrapolate\_trend}: Handles missing values at the edges of the trend component.
+\end{itemize}
+
+\subsection{How It Works}
+Internally, \texttt{seasonal\_decompose} uses a moving average to isolate the trend, calculates average seasonal effects by cycle, and then computes residuals \cite{Robertorusso:2023}. It's most effective on stationary seasonal data and is a good first approach to seasonal analysis. However, it’s limited to single-seasonality and requires regular time intervals.
+
+\subsection{Example Usage}
+\begin{lstlisting}[language=Python, caption={Seasonal decomposition of time series using statsmodels}, label={lst:seasonal-decompose}]
+	from statsmodels.tsa.seasonal import seasonal_decompose
+	
+	# Perform seasonal decomposition
+	result = seasonal_decompose(ts,
+	 model='additive', period=12)
+	
+	# Extract components
+	trend = result.trend
+	seasonal = result.seasonal
+	resid = result.resid
+\end{lstlisting}
+
+
+%-----------------------------------------------------------
+\subsection{Future Readings}
+
+To build on the concepts presented in this chapter, the following
+resources are recommended:
+
+\begin{enumerate}
+	\item For an in-depth look at NumPy’s internal design, memory
+	layout, and performance optimisation strategies, see the
+	\textit{Array programming with NumPy} paper by Harris
+	\textit{et al.} \cite{Harris:2020}.
+	
+	\item Wes McKinney’s \textit{Python for Data Analysis} remains a core
+	reference for pandas workflows, integrating NumPy and
+	Matplotlib for practical data wrangling tasks
+	\cite{McKinney:2018}.
+	
+	\item Edward Tufte’s classic \textit{The Visual Display of Quantitative
+		Information} offers timeless principles for designing clear and
+	truthful graphics, applicable regardless of the plotting
+	library used \cite{Tufte:2001}.
+	
+	\item For advanced statistical visualisation patterns, consult the
+	official Seaborn tutorial and API reference
+	\cite{Waskom:2021}.
+	
+	\item Hyndman and Athanasopoulos’s open-access text
+	\textit{Forecasting: Principles and Practice} provides a thorough
+	treatment of time-series decomposition, seasonality, and
+	forecasting methods \cite{Hyndman:2018}.
+	
+	\item To see how NumPy, pandas, and visualisation tools integrate in
+	full machine-learning pipelines, Géron’s
+	\textit{Hands-On Machine Learning with Scikit-Learn, Keras, and
+		TensorFlow} is highly recommended \cite{Géron:2022}.
+\end{enumerate}
+%-----------------------------------------------------------
+
+

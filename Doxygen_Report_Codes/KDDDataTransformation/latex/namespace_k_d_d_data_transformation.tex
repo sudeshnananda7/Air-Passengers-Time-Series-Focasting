@@ -1,0 +1,88 @@
+\doxysection{KDDData\+Transformation Namespace Reference}
+\hypertarget{namespace_k_d_d_data_transformation}{}\label{namespace_k_d_d_data_transformation}\index{KDDDataTransformation@{KDDDataTransformation}}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+str \mbox{\hyperlink{namespace_k_d_d_data_transformation_a639091c56e6caa08eda1514de50e5378}{url}} = \textquotesingle{}https\+://example.\+com/russian-\/air-\/passengers.\+csv\textquotesingle{}
+\begin{DoxyCompactList}\small\item\em URL to the CSV dataset containing Russian air passenger data. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_k_d_d_data_transformation_aef3bc947ab2e2676ea7fab851f35ea69}{df}} = pd.\+read\+\_\+csv(\mbox{\hyperlink{namespace_k_d_d_data_transformation_a639091c56e6caa08eda1514de50e5378}{url}})
+\begin{DoxyCompactList}\small\item\em Load the dataset into a pandas Data\+Frame. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_k_d_d_data_transformation_a712fd2bf27c47ab0a781dd95b61d004c}{inplace}}
+\begin{DoxyCompactList}\small\item\em Drop rows with NaN values generated due to lagging. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_k_d_d_data_transformation_ad652dd851c442c5a14a807d8a8c66f37}{method}}
+\begin{DoxyCompactList}\small\item\em Handle missing values by linear interpolation. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_k_d_d_data_transformation_a2645be9ce8cf26fdbeca7e2e8c5947dc}{scaler}} = Min\+Max\+Scaler()
+\begin{DoxyCompactList}\small\item\em Initialize Min\+Max\+Scaler and scale all features. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{namespace_k_d_d_data_transformation_aef3bc947ab2e2676ea7fab851f35ea69}\index{KDDDataTransformation@{KDDDataTransformation}!df@{df}}
+\index{df@{df}!KDDDataTransformation@{KDDDataTransformation}}
+\doxysubsubsection{\texorpdfstring{df}{df}}
+{\footnotesize\ttfamily \label{namespace_k_d_d_data_transformation_aef3bc947ab2e2676ea7fab851f35ea69} 
+KDDData\+Transformation.\+df = pd.\+read\+\_\+csv(\mbox{\hyperlink{namespace_k_d_d_data_transformation_a639091c56e6caa08eda1514de50e5378}{url}})}
+
+
+
+Load the dataset into a pandas Data\+Frame. 
+
+
+
+Definition at line \mbox{\hyperlink{_k_d_d_data_transformation_8py_source_l00013}{13}} of file \mbox{\hyperlink{_k_d_d_data_transformation_8py_source}{KDDData\+Transformation.\+py}}.
+
+\Hypertarget{namespace_k_d_d_data_transformation_a712fd2bf27c47ab0a781dd95b61d004c}\index{KDDDataTransformation@{KDDDataTransformation}!inplace@{inplace}}
+\index{inplace@{inplace}!KDDDataTransformation@{KDDDataTransformation}}
+\doxysubsubsection{\texorpdfstring{inplace}{inplace}}
+{\footnotesize\ttfamily \label{namespace_k_d_d_data_transformation_a712fd2bf27c47ab0a781dd95b61d004c} 
+KDDData\+Transformation.\+inplace}
+
+
+
+Drop rows with NaN values generated due to lagging. 
+
+
+
+Definition at line \mbox{\hyperlink{_k_d_d_data_transformation_8py_source_l00017}{17}} of file \mbox{\hyperlink{_k_d_d_data_transformation_8py_source}{KDDData\+Transformation.\+py}}.
+
+\Hypertarget{namespace_k_d_d_data_transformation_ad652dd851c442c5a14a807d8a8c66f37}\index{KDDDataTransformation@{KDDDataTransformation}!method@{method}}
+\index{method@{method}!KDDDataTransformation@{KDDDataTransformation}}
+\doxysubsubsection{\texorpdfstring{method}{method}}
+{\footnotesize\ttfamily \label{namespace_k_d_d_data_transformation_ad652dd851c442c5a14a807d8a8c66f37} 
+KDDData\+Transformation.\+method}
+
+
+
+Handle missing values by linear interpolation. 
+
+
+
+Definition at line \mbox{\hyperlink{_k_d_d_data_transformation_8py_source_l00020}{20}} of file \mbox{\hyperlink{_k_d_d_data_transformation_8py_source}{KDDData\+Transformation.\+py}}.
+
+\Hypertarget{namespace_k_d_d_data_transformation_a2645be9ce8cf26fdbeca7e2e8c5947dc}\index{KDDDataTransformation@{KDDDataTransformation}!scaler@{scaler}}
+\index{scaler@{scaler}!KDDDataTransformation@{KDDDataTransformation}}
+\doxysubsubsection{\texorpdfstring{scaler}{scaler}}
+{\footnotesize\ttfamily \label{namespace_k_d_d_data_transformation_a2645be9ce8cf26fdbeca7e2e8c5947dc} 
+KDDData\+Transformation.\+scaler = Min\+Max\+Scaler()}
+
+
+
+Initialize Min\+Max\+Scaler and scale all features. 
+
+
+
+Definition at line \mbox{\hyperlink{_k_d_d_data_transformation_8py_source_l00033}{33}} of file \mbox{\hyperlink{_k_d_d_data_transformation_8py_source}{KDDData\+Transformation.\+py}}.
+
+\Hypertarget{namespace_k_d_d_data_transformation_a639091c56e6caa08eda1514de50e5378}\index{KDDDataTransformation@{KDDDataTransformation}!url@{url}}
+\index{url@{url}!KDDDataTransformation@{KDDDataTransformation}}
+\doxysubsubsection{\texorpdfstring{url}{url}}
+{\footnotesize\ttfamily \label{namespace_k_d_d_data_transformation_a639091c56e6caa08eda1514de50e5378} 
+str KDDData\+Transformation.\+url = \textquotesingle{}https\+://example.\+com/russian-\/air-\/passengers.\+csv\textquotesingle{}}
+
+
+
+URL to the CSV dataset containing Russian air passenger data. 
+
+
+
+Definition at line \mbox{\hyperlink{_k_d_d_data_transformation_8py_source_l00010}{10}} of file \mbox{\hyperlink{_k_d_d_data_transformation_8py_source}{KDDData\+Transformation.\+py}}.
+

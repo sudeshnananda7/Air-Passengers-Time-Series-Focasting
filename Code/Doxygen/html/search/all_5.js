@@ -1,0 +1,24 @@
+var searchData=
+[
+  ['fig_0',['fig',['../namespace_air_passengerscode__doxygen__full.html#a9b03b64ef59282c42c8c5a20ec2b4929',1,'AirPassengerscode_doxygen_full']]],
+  ['fig1_1',['fig1',['../namespace_air_passengerscode__doxygen__full.html#ad978ecea1c840d3024e68e58c28b79ab',1,'AirPassengerscode_doxygen_full']]],
+  ['fig2_2',['fig2',['../namespace_air_passengerscode__doxygen__full.html#ac85568adc32b8209b5c04c7e5e074d3f',1,'AirPassengerscode_doxygen_full']]],
+  ['fig3_3',['fig3',['../namespace_air_passengerscode__doxygen__full.html#aaf1c2e06a9c61b167b780a59bba7eb9d',1,'AirPassengerscode_doxygen_full']]],
+  ['fig4_4',['fig4',['../namespace_air_passengerscode__doxygen__full.html#a346c948744c241e9d6949164b12b1f3a',1,'AirPassengerscode_doxygen_full']]],
+  ['figsize_5',['figsize',['../namespace_air_passengerscode__doxygen__full.html#a84f184619919d79c46a01a4c9a92b43f',1,'AirPassengerscode_doxygen_full']]],
+  ['file_5fpath_6',['file_path',['../namespace_air_passengerscode__doxygen__full.html#a54001f1e7352b4af98126188a4bade97',1,'AirPassengerscode_doxygen_full']]],
+  ['fitted_5fmodel_7',['fitted_model',['../namespace_air_passengerscode__doxygen__full.html#a2aad746163aacb29efa51dac2b08978c',1,'AirPassengerscode_doxygen_full']]],
+  ['fontsize_8',['fontsize',['../namespace_air_passengerscode__doxygen__full.html#a98f96d3ebc9a65d4791770b51125159e',1,'AirPassengerscode_doxygen_full']]],
+  ['fontweight_9',['fontweight',['../namespace_air_passengerscode__doxygen__full.html#afdfee8802879cdf625d60e04c42a9fe5',1,'AirPassengerscode_doxygen_full']]],
+  ['forecast_5f1_5fyear_10',['forecast_1_year',['../namespace_air_passengerscode__doxygen__full.html#aa218d7ae14ab6c381bd0566da4a2838a',1,'AirPassengerscode_doxygen_full']]],
+  ['forecast_5f2021_5f2022_11',['forecast_2021_2022',['../namespace_air_passengerscode__doxygen__full.html#acb65c0fa233f48f5ebe99df4c46ba0f7',1,'AirPassengerscode_doxygen_full']]],
+  ['forecast_5f2023_5f2024_12',['forecast_2023_2024',['../namespace_air_passengerscode__doxygen__full.html#ad8d094e8a6a82a2eeb2ae6aefb77c8f4',1,'AirPassengerscode_doxygen_full']]],
+  ['forecast_5f3_5fyears_13',['forecast_3_years',['../namespace_air_passengerscode__doxygen__full.html#a550436669d73cd898ebc511b94f28ed1',1,'AirPassengerscode_doxygen_full']]],
+  ['forecast_5f5_5fyears_14',['forecast_5_years',['../namespace_air_passengerscode__doxygen__full.html#a43c0ed5c9968baf9c2685e3345add94e',1,'AirPassengerscode_doxygen_full']]],
+  ['forecast_5fdates_5f1yr_15',['forecast_dates_1yr',['../namespace_air_passengerscode__doxygen__full.html#a27a9743ffa8f2de6374a016b8b66df73',1,'AirPassengerscode_doxygen_full']]],
+  ['forecast_5fdates_5f3yr_16',['forecast_dates_3yr',['../namespace_air_passengerscode__doxygen__full.html#ab0082311ffeadf0b9265e995b43d5908',1,'AirPassengerscode_doxygen_full']]],
+  ['forecast_5fdates_5f5yr_17',['forecast_dates_5yr',['../namespace_air_passengerscode__doxygen__full.html#a3bf28b610d15b6c38f392cbf36b76148',1,'AirPassengerscode_doxygen_full']]],
+  ['forecast_5fstart_18',['forecast_start',['../namespace_air_passengerscode__doxygen__full.html#a985a83933836a63aeb925f8365573a15',1,'AirPassengerscode_doxygen_full']]],
+  ['format_19',['format',['../namespace_air_passengerscode__doxygen__full.html#a4d7352bd70c55a7169bbba8d25932cd1',1,'AirPassengerscode_doxygen_full']]],
+  ['freq_20',['freq',['../namespace_air_passengerscode__doxygen__full.html#ad88a479229aed062fa0280937fb75b79',1,'AirPassengerscode_doxygen_full']]]
+];

@@ -1,0 +1,86 @@
+%%%%%%%%%%%%
+%
+% $Autor: Wings $
+% $Datum: 2019-03-05 08:03:15Z $
+% $Pfad: Functions.tex $
+% $Version: 4250 $
+% !TeX spellcheck = en_GB/de_DE
+% !TeX encoding = utf8
+% !TeX root = manual 
+% !TeX TXS-program:bibliography = txs:///biber
+%
+%%%%%%%%%%%%
+
+\chapter{\textcolor{blue}{Cleaning the Data (Why and How)}}
+
+	
+	Data cleaning is an important step to ensure that your passenger data is accurate, consistent, and ready for forecasting. This section explains why cleaning matters, what common data issues you might face, and how to use the tool’s cleaning feature.
+	
+	\section*{Why Clean Your Data?}
+
+	
+	Raw data often contains errors, missing values, or inconsistencies that can lead to incorrect forecasts or errors in the tool. Cleaning helps to:
+	
+	\begin{itemize}
+		\item \textbf{Fix missing values:} Replace empty or incomplete data points so the forecasting model has complete information.
+		\item \textbf{Remove invalid data:} Identify and fix numbers that don’t make sense (e.g., negative passenger counts).
+		\item \textbf{Standardize formatting:} Ensure all airport names and dates follow a consistent style.
+		\item \textbf{Prevent forecast errors:} Correct data helps the SARIMA model produce reliable and meaningful results.
+	\end{itemize}
+	
+	\section*{Common Data Issues}
+	
+	Here are examples of typical data problems you may find:
+	
+	\begin{itemize}
+		\item \textbf{Missing monthly values:} Some months have blank or zero entries, which might distort trends.
+		\item \textbf{Outliers:} Sudden spikes or drops in passenger numbers due to data entry errors.
+		\item \textbf{Inconsistent airport names:} Different spellings or extra spaces cause the tool to treat the same airport as multiple entries.
+		\item \textbf{Duplicate rows:} Repeated data entries that skew results.
+	\end{itemize}
+	
+	\section*{How to Use the “Clean Data” Button}
+	
+	\begin{itemize}
+		\item After uploading your CSV file, look for the \textbf{Clean Data} button on the dashboard.
+		\item Clicking this button will automatically:
+		\begin{itemize}
+			\item Fill in missing monthly passenger values by interpolation.
+			\item Remove or flag negative or impossible passenger counts.
+			\item Trim extra spaces from airport names.
+			\item Remove exact duplicate rows.
+		\end{itemize}
+		\item The cleaning process usually takes a few seconds, depending on the size of your data.
+		\item Once cleaning is complete, the tool will show a summary report highlighting any corrections made.
+	\end{itemize}
+	
+	\section*{When to Clean Your Data?}
+	
+	\begin{itemize}
+		\item It’s recommended to clean your data \textbf{before} selecting an airport or running a forecast.
+		\item If you upload new or updated data, click \textbf{Clean Data} each time to ensure accuracy.
+		\item You can also re-clean data at any time if you notice strange results in forecasts.
+	\end{itemize}
+	
+	\section*{What If Cleaning Doesn’t Fix All Issues?}
+	
+	\begin{tcolorbox}[colback=yellow!10, colframe=orange!80, boxrule=0.8pt]
+		If the cleaning tool reports unresolved problems or your forecast results seem incorrect, check your CSV file manually for:
+		
+		\begin{itemize}
+			\item Non-numeric entries in monthly data columns.
+			\item Unexpected characters or spaces in airport names.
+			\item Missing header row or misnamed columns.
+		\end{itemize}
+		
+		Correct these issues in your original file and re-upload.
+	\end{tcolorbox}
+	
+	\bigskip
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=0.8\textwidth]{C:/Users/lavan/OneDrive/Documents/GitHub/BA25-03-Time-Series/ManualStreamLitGUI/General/DataClean.png}
+		\caption{Data Cleaning Step}
+		\label{fig:DataClean}
+	\end{figure}
+	

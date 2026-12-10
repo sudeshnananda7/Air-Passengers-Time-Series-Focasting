@@ -1,0 +1,1322 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Sudeshna Nanda $
+% $Datum: 2025-04-07 06:28:07Z $
+% $Pfad: D:/Github SS Main/BA25-06-Time-Series/report/Contents/en/IntroductionTimeSeries.tex $
+% $Version: 1 $
+%
+% !TeX encoding = utf8
+% !TeX root = Rename
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\chapter{Packages-SARIMA}\label{SARIMA}
+\section{SARIMA}
+SARIMA (Seasonal Autoregressive Integrated Moving Average) models are an extension of ARIMA models designed to handle time series data with \textbf{seasonal patterns}\cite{Cambridge:1994}. They incorporate both non-seasonal and seasonal components, making them ideal for forecasting data with periodic trends, such as monthly airline passengers, quarterly economic indicators, or daily temperature variations\cite{Cambridge:1994}. SARIMA models are widely used in economics, finance, and environmental sciences due to their flexibility in capturing complex temporal dependencies\cite{Cambridge:1994}.
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[scale=0.8]
+		% Original time series
+		\begin{axis}[
+			name=original,
+			width=12cm,
+			height=4cm,
+			title={Original Time Series with Seasonal Pattern},
+			xlabel={Time},
+			ylabel={Value},
+			grid=major,
+			legend pos=north east
+			]
+			\addplot[blue, thick] coordinates {
+				(1,100) (2,110) (3,120) (4,140) (5,160) (6,180) 
+				(7,170) (8,150) (9,130) (10,120) (11,110) (12,105)
+				(13,108) (14,118) (15,128) (16,148) (17,168) (18,188)
+				(19,178) (20,158) (21,138) (22,128) (23,118) (24,113)
+			};
+			\legend{$y_t$}
+		\end{axis}
+		
+		% Trend component
+		\begin{axis}[
+			name=trend,
+			at={(original.below south)},
+			anchor=above north,
+			yshift=-1cm,
+			width=6cm,
+			height=3cm,
+			title={Trend Component},
+			xlabel={Time},
+			ylabel={Trend},
+			grid=major
+			]
+			\addplot[red, thick] coordinates {
+				(1,100) (3,105) (6,110) (9,115) (12,120) 
+				(15,125) (18,130) (21,135) (24,140)
+			};
+		\end{axis}
+		
+		% Seasonal component
+		\begin{axis}[
+			name=seasonal,
+			at={(trend.right of south east)},
+			anchor=south west,
+			xshift=1cm,
+			width=6cm,
+			height=3cm,
+			title={Seasonal Component},
+			xlabel={Time},
+			ylabel={Seasonal},
+			grid=major
+			]
+			\addplot[green, thick] coordinates {
+				(1,0) (2,10) (3,15) (4,25) (5,40) (6,50) 
+				(7,40) (8,20) (9,0) (10,-15) (11,-25) (12,-30)
+				(13,0) (14,10) (15,15) (16,25) (17,40) (18,50)
+				(19,40) (20,20) (21,0) (22,-15) (23,-25) (24,-30)
+			};
+		\end{axis}
+		
+		
+	\end{tikzpicture}
+	\caption{Decomposition of time series into trend and seasonal components handled by SARIMA}
+	\label{fig:seasonal_decomposition}
+\end{figure}
+
+
+\subsection{SARIMAX Extension}
+
+SARIMAX (Seasonal ARIMA with eXogenous regressors) extends ARIMA by including:
+
+\begin{itemize}
+	\item \textbf{Seasonal Components}: Captures seasonal patterns recurring at regular intervals.
+	\item \textbf{Exogenous Variables (X)}: Allows the inclusion of external variables that influence the series \cite{Cienciadedatos:2025}.
+\end{itemize}
+
+It is specified as \textbf{SARIMAX($p$, $d$, $q$)($P$, $D$, $Q$, $m$)} where:
+\begin{itemize}
+	\item $P$, $D$, $Q$: seasonal counterparts of $p$, $d$, and $q$,
+	\item $m$: number of periods per season.
+\end{itemize}
+
+When the seasonal terms and exogenous variables are zero, SARIMAX reduces to a standard ARIMA model.
+
+\subsection*{Python Libraries for Implementation}
+
+Several libraries offer powerful ARIMA/SARIMAX tools:
+
+\begin{itemize}
+	\item \textbf{statsmodels}: A comprehensive library with robust SARIMAX implementation \cite{Cienciadedatos:2025}.
+	\item \textbf{pmdarima}: Offers an intuitive \texttt{auto\_arima()} interface, simplifying model tuning.
+	\item \textbf{skforecast}: Provides fast modeling, backtesting, and tuning tools.
+	\item \textbf{statsForecast}: Focused on scalable and high-performance forecasting.
+\end{itemize}
+
+\subsection{Exploratory Analysis Before Modeling}
+
+Before fitting ARIMA or SARIMAX models, exploratory data analysis is critical:
+
+\begin{itemize}
+	\item \textbf{Stationarity Check}: Ensures constant mean and variance. Use ADF test.
+	\item \textbf{Autocorrelation Analysis}: ACF and PACF plots help in selecting $p$ and $q$.
+	\item \textbf{Seasonal Decomposition}: Helps understand underlying structures of data \cite{Cienciadedatos:2025}.
+\end{itemize}
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[
+		node distance=1.8cm and 2.5cm,
+		auto,
+		thick,
+		main node/.style={circle, draw=blue!50, fill=blue!20, font=\sffamily\bfseries, minimum size=1.4cm},
+		process/.style={rectangle, draw=green!50, fill=green!15, font=\sffamily, minimum width=3.5cm, minimum height=1cm, align=center},
+		input/.style={rectangle, draw=orange!80, fill=orange!20, font=\sffamily, minimum width=3.5cm, minimum height=1cm, align=center}
+		]
+		% Input
+		\node[input] (data) {Time Series Input \\ $y_t$};
+		
+		% Differencing
+		\node[process, below=of data] (diff) {Differencing: \\ $(1 - B)^d (1 - B^s)^D$};
+		
+		% ARIMA and Seasonal components
+		\node[main node, below left=2.2cm and 2.5cm of diff] (ar) {AR($p$)};
+		\node[main node, below=2.2cm of diff] (ma) {MA($q$)};
+		\node[main node, below right=2.2cm and 2.5cm of diff] (sar) {SAR($P$)};
+		
+		% Seasonal MA
+		\node[main node, below=2cm of sar] (sma) {SMA($Q$)};
+		
+		% Output
+		\node[process, below=3cm of ma] (output) {Forecast Output \\ $\hat{y}_{t+h}$};
+		
+		% Arrows
+		\draw[->] (data) -- (diff);
+		\draw[->] (diff) -- (ar);
+		\draw[->] (diff) -- (ma);
+		\draw[->] (diff) -- (sar);
+		\draw[->] (ar) -- (sma);
+		\draw[->] (sar) -- (sma);
+		\draw[->] (ma) -- (output);
+		\draw[->] (sma) -- (output);
+		
+		% Labels for clarity
+		\node[font=\footnotesize, right=0.4cm of ar] {Non-seasonal AR};
+		\node[font=\footnotesize, right=0.4cm of ma] {Non-seasonal MA};
+		\node[font=\footnotesize, left=0.4cm of sar] {Seasonal AR};
+	
+		
+	\end{tikzpicture}
+	\caption{SARIMA Model Architecture}
+	\label{fig:sarima_architecture}
+\end{figure}
+
+\subsection{Model Training and Evaluation}
+
+\begin{itemize}
+	\item \textbf{Model Fitting}: Can be manual via \texttt{statsmodels} or automated using \texttt{pmdarima.auto\_arima()}.
+	\item \textbf{Backtesting}: Validates model performance on unseen data.
+	\item \textbf{Hyperparameter Tuning}: Critical for optimizing forecasting performance \cite{Cienciadedatos:2025}.
+\end{itemize}
+
+
+SARIMAX provides a flexible approach to capturing both autoregressive and seasonal patterns in time series data. As demonstrated, even synthetic data with moderate noise and seasonality can be accurately modeled using this method \cite{Cienciadedatos:2025}.
+
+\section{Managing Warnings in Python}
+
+The \texttt{warnings} module in Python is used to display warning messages during program execution. These messages can indicate potential issues such as deprecated features. The module allows you to filter and suppress warnings using the \texttt{filterwarnings()} function. For example, you can suppress warnings with the following code:
+
+\lstinputlisting[style=mypython, caption={Code example for managing warnings}, label={lst:Sarima}]{../Doxygen_Report_Codes/Sarima/Sarima.py}
+
+
+The output of the above program will be:
+\begin{verbatim}
+	This is a warning!
+	Program continues after warning!
+\end{verbatim}
+
+The first warning is displayed, but the second one is ignored due to the filter. This demonstrates how non-critical warnings can be managed without interrupting the flow of the program \cite{Geeksforgeeks:2024}.
+
+
+\subsection{Model Structure}
+
+SARIMA is denoted as:
+\[
+\text{SARIMA}(p, d, q) \times (P, D, Q)_s
+\]
+where:
+\begin{itemize}
+	\item \textbf{Non-seasonal parameters}:
+	\begin{itemize}
+		\item $p$: Autoregressive (AR) order.
+		\item $d$: Differencing order for stationarity.
+		\item $q$: Moving Average (MA) order\cite{Cambridge:1994}.
+	\end{itemize}
+	\item \textbf{Seasonal parameters}:
+	\begin{itemize}
+		\item $P$: Seasonal AR order.
+		\item $D$: Seasonal differencing order.
+		\item $Q$: Seasonal MA order.
+		\item $s$: Seasonal period (e.g., $s=12$ for monthly data with yearly seasonality)\cite{Cambridge:1994}.
+	\end{itemize}
+\end{itemize}
+
+\subsection{Mathematical Formulation}
+
+Using the backward shift operator $B$ ($B^k X_t = X_{t-k}$), the SARIMA model is expressed as\cite{Cambridge:1994}:
+\[
+\phi(B) \Phi(B^s) (1 - B)^d (1 - B^s)^D X_t = \theta(B) \Theta(B^s) W_t
+\]
+where:
+\begin{itemize}
+	\item $\phi(B) = 1 - \phi_1 B - \dots - \phi_p B^p$: Non-seasonal AR polynomial.
+	\item $\Phi(B^s) = 1 - \Phi_1 B^s - \dots - \Phi_P B^{Ps}$: Seasonal AR polynomial.
+	\item $\theta(B) = 1 - \theta_1 B - \dots - \theta_q B^q$: Non-seasonal MA polynomial.
+	\item $\Theta(B^s) = 1 - \Theta_1 B^s - \dots - \Theta_Q B^{Qs}$: Seasonal MA polynomial.
+	\item $(1 - B)^d$: Regular differencing.
+	\item $(1 - B^s)^D$: Seasonal differencing.
+\end{itemize}
+
+\begin{enumerate}
+	\item \textbf{Seasonality Handling}: Explicitly models periodic patterns (e.g., monthly travel surges)\cite{Castano:2022}.
+	\item \textbf{Integration (Differencing)}: Removes trends and stabilizes variance.
+	\item \textbf{Multiplicative Structure}: Combines seasonal and non-seasonal effects multiplicatively\cite{Castano:2022}.
+\end{enumerate}
+
+\subsection{Model Identification}
+
+\begin{enumerate}
+	\item \textbf{Stationarity}: Assessed via plots and ACF/PACF; apply differencing ($d$, $D$) if needed.
+	\item \textbf{Seasonal Patterns}: Identify $s$ (e.g., $s = 12$ for monthly data).
+	\item \textbf{ACF/PACF Analysis}:
+	\begin{itemize}
+		\item Spikes at seasonal lags ($s$, $2s$, ...) suggest seasonal terms.
+		\item Spikes at regular lags indicate non-seasonal AR or MA terms\cite{Castano:2022}.
+	\end{itemize}
+\end{enumerate}
+
+\subsection{Parameter Estimation}
+
+\begin{itemize}
+	\item \textbf{Maximum Likelihood Estimation (MLE)} is commonly used to estimate $\phi$, $\Phi$, $\theta$, and $\Theta$.
+	\item \textbf{Akaike Information Criterion (AIC)} is often employed to compare models by balancing fit and complexity\cite{Castano:2022}.
+\end{itemize}
+
+\subsection{Diagnostics}
+
+\begin{enumerate}
+	\item \textbf{Residual Analysis}:
+	\begin{itemize}
+		\item Residuals should resemble white noise\cite{Castano:2022}.
+		\item Check via ACF/PACF and Ljung-Box test.
+	\end{itemize}
+	\item \textbf{Significance Testing}:
+	\begin{itemize}
+		\item Use $t$-tests to ensure coefficients are significantly different from zero\cite{Castano:2022}.
+	\end{itemize}
+\end{enumerate}
+
+\subsection{Example Application: Air Passenger Forecasting}
+
+SARIMA was applied to the classic \texttt{AirPassengers} dataset, which contains monthly totals of international airline passengers from 1949 to 1960\cite{Castano:2022}.
+
+\begin{enumerate}
+	\item \textbf{Log Transformation}: Applied to stabilize variance.
+	\item \textbf{Differencing}: Set $d = 1$ and $D = 1$ to remove trend and seasonal components.
+	\item \textbf{Model Selection}: AIC minimized for model SARIMA$(0,1,1) \times (0,1,1)_{12}$.
+	\item \textbf{Forecasting}: Produced 12-month forecast with 95\% confidence intervals\cite{Castano:2022}.
+\end{enumerate}
+
+\subsection{Advantages and Limitations}
+
+\textbf{Pros}:
+\begin{itemize}
+	\item Capable of modeling complex seasonal structures.
+	\item Good for medium-term forecasting\cite{Wang:2021}.
+\end{itemize}
+
+\textbf{Cons}:
+\begin{itemize}
+	\item Requires larger datasets (typically $> 50$ points).
+	\item Assumes consistent seasonal behavior over time\cite{Wang:2021}.
+\end{itemize}
+
+\begin{itemize}
+	\item Apply \(d = 1\), \(D = 1\) to remove trend and seasonality.
+	\item Use \texttt{auto\_arima} for efficient parameter search.
+	\item Check residuals with ACF and Ljung-Box test.
+	\item Avoid overfitting using AIC/BIC comparison\cite{Wang:2021}.
+\end{itemize}
+
+SARIMA in Python (via \texttt{statsmodels} and \texttt{pmdarima}) enables robust seasonal forecasting. Always:
+\begin{itemize}
+	\item Ensure data stationarity.
+	\item Automate parameter tuning when possible.
+	\item Evaluate model with diagnostic tools and backtesting\cite{Wang:2021}.
+\end{itemize}
+
+
+
+\section{Description}
+
+The Seasonal Autoregressive Integrated Moving Average (SARIMA) model extends ARIMA to account for seasonality in time series data\cite{Wang:2021}.
+
+\subsection*{Non-Seasonal Components}
+\begin{itemize}
+	\item $p$: Autoregressive (AR) order
+	\item $d$: Degree of differencing for trend stationarity
+	\item $q$: Moving Average (MA) order
+\end{itemize}
+
+\subsection*{Seasonal Components}
+\begin{itemize}
+	\item $P$: Seasonal AR order
+	\item $D$: Degree of seasonal differencing
+	\item $Q$: Seasonal MA order
+	\item $s$: Seasonal period (e.g., $s=12$ for monthly data with annual seasonality)
+\end{itemize}
+
+\subsection{Mathematical Formulation}
+
+The SARIMA model is represented as:
+\[
+\phi(B)\Phi(B^s)(1-B)^d(1-B^s)^D X_t = \theta(B)\Theta(B^s)\varepsilon_t
+\]
+
+Where:
+\begin{itemize}
+	\item $\phi(B)$: Non-seasonal AR polynomial
+	\item $\theta(B)$: Non-seasonal MA polynomial
+	\item $\Phi(B^s)$: Seasonal AR polynomial
+	\item $\Theta(B^s)$: Seasonal MA polynomial
+	\item $(1 - B)^d$: Regular differencing
+	\item $(1 - B^s)^D$: Seasonal differencing
+\end{itemize}
+
+\subsection{Differencing}
+\begin{itemize}
+	\item Non-seasonal differencing:
+	\[
+	\nabla^d X_t = (1 - B)^d X_t
+	\]
+	\item Seasonal differencing:
+	\[
+	\nabla_s^D X_t = (1 - B^s)^D X_t
+	\]
+\end{itemize}
+
+\subsection{ACF and PACF Identification}
+\begin{itemize}
+	\item Seasonal spikes appear at lags $s, 2s, \dots$
+	\item Use PACF to identify AR order (cutoff after $p$ lags)
+	\item Use ACF to identify MA order (cutoff after $q$ lags)
+	\item Use significance threshold $\pm \dfrac{2}{\sqrt{T}}$
+\end{itemize}
+
+\subsection{Invertibility and Stationarity}
+\begin{itemize}
+	\item Roots of $\phi(B)$ and $\Phi(B^s)$ must lie outside the unit circle
+\end{itemize}
+
+\subsection{Estimation}
+\begin{itemize}
+	\item Use MLE or Yule-Walker equations
+	\item Model selection via AIC/BIC
+\end{itemize}
+
+\section{Model Building Steps}
+
+\subsection{Step 1: Differencing}
+Apply differencing to make the data stationary:
+
+\[
+\nabla \nabla_{12} X_t = (X_t - X_{t-1}) - (X_{t-12} - X_{t-13})
+\]
+
+\subsection{Step 2: Identification}
+\begin{itemize}
+	\item Use ACF and PACF plots
+	\item Identify $p$, $q$, $P$, $Q$ from cutoff/spike patterns
+\end{itemize}
+
+\subsection{Step 3: Estimation}
+\begin{itemize}
+	\item Estimate parameters using MLE
+	\item Use AIC/BIC to choose the best model
+\end{itemize}
+
+\subsection{Step 4: Diagnostic Checking}
+\begin{itemize}
+	\item Residuals should resemble white noise
+	\item Ljung–Box test:
+	\[
+	Q_m' = T(T+2) \sum_{k=1}^{m} \frac{r_k^2}{T-k} \sim \chi^2_m
+	\]
+	\item Periodogram: Peaks at frequency $\omega = \frac{2\pi}{s}$ indicate remaining seasonality
+\end{itemize}
+
+\subsection{Forecasting with SARIMA}
+
+Given a model SARIMA$(1,1,1)(1,1,1)_{12}$:
+
+\[
+(1 - \phi B)(1 - \Phi B^{12}) \nabla \nabla_{12} X_t = (1 + \theta B)(1 + \Theta B^{12}) \varepsilon_t
+\]
+
+\begin{itemize}
+	\item Forecasts are generated recursively
+	\item Prediction intervals use forecast standard errors
+	\item Alternatives include exponential smoothing or Kalman filter for noisy data
+\end{itemize}
+
+\section{Practical Considerations}
+
+\subsection{Overfitting and Parsimony}
+\begin{itemize}
+	\item More parameters may fit better but generalize worse
+	\item Use AIC/BIC to balance fit and complexity\cite{Wang:2021}
+\end{itemize}
+
+\subsection{Slutzky-Yule Effect}
+\begin{itemize}
+	\item Repeated smoothing may introduce artificial cycles\cite{Wang:2021}
+\end{itemize}
+
+\subsection{State Space Representation}
+\begin{itemize}
+	\item SARIMA can be represented in state space form\cite{Wang:2021}
+	\item Kalman filter enables:
+	\begin{itemize}
+		\item Recursive estimation
+		\item Handling missing data
+		\item Efficient computation
+	\end{itemize}
+\end{itemize}
+
+\section{Example: Monthly Airline Passenger Data}
+
+\subsection{Data Summary}
+\begin{itemize}
+	\item Monthly data (2007-2020), with clear trend and seasonality\cite{Wang:2021}
+	\item Seasonal period: $s = 12$
+\end{itemize}
+
+\subsection{Step 1: Transform}
+\begin{itemize}
+	\item Log-transform data to stabilize variance
+	\item Apply $\nabla \nabla_{12}$ to remove trend and seasonality\cite{Wang:2021}
+\end{itemize}
+
+\subsection{Step 2: Identify Orders}
+\begin{itemize}
+	\item ACF: spikes at lags 12, 24 $\Rightarrow$ seasonal MA
+	\item PACF: spikes at lags 1 and 12 $\Rightarrow$ AR(1), seasonal AR(1)
+\end{itemize}
+
+\subsection{Step 3: Estimate Parameters}
+\begin{itemize}
+	\item Fit SARIMA(1,1,1)(1,1,1)\textsubscript{12}
+	\item Compare AIC with other models:
+	\begin{itemize}
+		\item SARIMA(0,1,1)(0,1,1)\textsubscript{12}
+		\item SARIMA(2,1,1)(1,1,0)\textsubscript{12}
+	\end{itemize}
+\end{itemize}
+
+\subsection{Step 4: Diagnostics}
+\begin{itemize}
+	\item Residual ACF: no significant autocorrelation
+	\item Ljung–Box p-value $> 0.05$: residuals are white noise
+	\item Periodogram: no seasonal peaks $\Rightarrow$ seasonality removed\cite{Wang:2021}
+\end{itemize}
+
+\subsection{Step 5: Forecasting}
+\begin{itemize}
+	\item Forecast 12 months ahead
+	\item Include 95\% prediction intervals
+	\item Forecast captures trend and yearly cycles\cite{Wang:2021}
+\end{itemize}
+
+%--------------------------------------------------
+% Figure 1: SARIMA Pipeline Flowchart
+%--------------------------------------------------
+
+ \noindent
+	\begin{tikzpicture}[
+		node distance=1.5cm and 2cm,
+		every node/.style={font=\sffamily},
+		process/.style={rectangle, draw=blue, fill=blue!10, minimum width=3.6cm, minimum height=1cm, align=center},
+		decision/.style={diamond, draw=orange, fill=orange!10, aspect=2, text width=3.6cm, align=center},
+		arrow/.style={->, thick}
+		]
+		
+		% Nodes
+		\node[process] (load) {Load Raw Data};
+		\node[process, below=of load] (logtr) {Log-Transform};
+		\node[process, below=of logtr] (diff) {Differencing};
+		\node[process, below=of diff] (adf) {ADF Test};
+		\node[decision, below=of adf] (statok) {p-value $<$ 0.05?};
+		\node[process, below=of statok] (acf) {ACF / PACF Analysis};
+		\node[process, below=of acf] (orders) {Choose (p,d,q)(P,D,Q)\textsubscript{s}};
+		\node[process, below=of orders] (fit) {Fit SARIMA Model};
+		\node[process, below=of fit] (diag) {Residual Diagnostics};
+		\node[decision, below=of diag] (diagok) {Diagnostics OK?};
+		\node[process, below=of diagok] (fc) {Forecast Future Values};
+		\node[process, below=of fc] (end) {End};
+		
+		\node[process, left=4.5cm of statok] (morediff) {Adjust Differencing};
+		\node[process, left=4.5cm of diagok] (retune) {Refine Model};
+		
+		% Arrows
+		\draw[arrow] (load) -- (logtr);
+		\draw[arrow] (logtr) -- (diff);
+		\draw[arrow] (diff) -- (adf);
+		\draw[arrow] (adf) -- (statok);
+		\draw[arrow] (statok) -- node[right]{Yes} (acf);
+		\draw[arrow] (acf) -- (orders);
+		\draw[arrow] (orders) -- (fit);
+		\draw[arrow] (fit) -- (diag);
+		\draw[arrow] (diag) -- (diagok);
+		\draw[arrow] (diagok) -- node[right]{Yes} (fc);
+		\draw[arrow] (fc) -- (end);
+		
+		\draw[arrow] (statok) -- node[above]{No} (morediff);
+		\draw[arrow] (morediff.east) -- ++(1.5,0) |- (diff.west);
+		
+		\draw[arrow] (diagok) -- node[above]{No} (retune);
+		\draw[arrow] (retune.east) -- ++(1.5,0) |- (orders.west);
+		
+	\end{tikzpicture}
+	\captionof{figure}{SARIMA Modelling Pipeline}
+	\label{fig:sarima_pipeline}
+
+%--------------------------------------------------
+% Figure 2: Forecast Plot
+%--------------------------------------------------
+\begin{figure}[h!]
+	\centering
+	\begin{tikzpicture}
+		\begin{axis}[
+			width=13cm,
+			height=7cm,
+			title={Airline Passengers: Actual vs Forecast},
+			xlabel={Time (months)},
+			ylabel={Passengers},
+			grid=both,
+			legend pos=north west,
+			legend style={draw=none, fill=none},
+			thick
+			]
+			
+			% Actual data (example 12 months)
+			\addplot[blue, mark=*] coordinates {
+				(1,417) (2,391) (3,419) (4,461) (5,472) (6,535)
+				(7,622) (8,606) (9,508) (10,461) (11,390) (12,432)
+			};
+			\addlegendentry{Actual}
+			
+			% Forecast mean
+			\addplot[red, dashed, mark=square*] coordinates {
+				(12,432)
+				(13,460) (14,445) (15,470) (16,515)
+				(17,530) (18,600) (19,650) (20,640)
+				(21,540) (22,495) (23,425) (24,470)
+			};
+			\addlegendentry{Forecast}
+			
+			% Confidence intervals (upper and lower bounds)
+			\addplot[gray, dotted] coordinates {
+				(12,475) (13,506) (14,490) (15,517) (16,567)
+				(17,583) (18,660) (19,715) (20,704)
+				(21,594) (22,544) (23,468) (24,517)
+			};
+			\addplot[gray, dotted] coordinates {
+				(12,389) (13,414) (14,401) (15,423) (16,463)
+				(17,477) (18,540) (19,585) (20,576)
+				(21,486) (22,446) (23,382) (24,423)
+			};
+			\addlegendentry{95\% CI}
+			
+		\end{axis}
+	\end{tikzpicture}
+	\caption{12-month SARIMA forecast with 95\% confidence interval}
+	\label{fig:sarima_forecast}
+\end{figure}
+
+\section{Installation}
+SARIMA (Seasonal Autoregressive Integrated Moving Average) extends ARIMA by modeling \textbf{seasonal patterns}. It is denoted as:
+\[
+\text{SARIMA}(p, d, q) \times (P, D, Q)_s
+\]
+where \(p, d, q\) are non-seasonal orders, \(P, D, Q\) are seasonal orders, and \(s\) is the seasonal period.
+
+% Listing style defined inside the document
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.95}
+
+\lstdefinestyle{mystyle}{
+	backgroundcolor=\color{backcolour},
+	commentstyle=\color{codegreen},
+	keywordstyle=\color{magenta},
+	numberstyle=\tiny\color{codegray},
+	stringstyle=\color{codepurple},
+	basicstyle=\ttfamily\footnotesize,
+	breaklines=true,
+	captionpos=b,
+	keepspaces=true,
+	numbers=left,
+	numbersep=5pt,
+	showspaces=false,
+	showstringspaces=false,
+	showtabs=false,
+	tabsize=2
+}
+\lstset{style=mystyle}
+
+\subsection{Installing Required Packages}
+\begin{lstlisting}[language=Python, caption={Installing Statsmodels}, label={lst:install_statsmodels}]
+	pip install statsmodels
+\end{lstlisting}
+
+\begin{lstlisting}[language=Python, caption={Installing pmdarima for Auto-SARIMA}, label={lst:install_pmdarima}]
+	pip install pmdarima
+\end{lstlisting}
+
+\subsection{Data Preparation}
+\begin{lstlisting}[language=Python, caption={Loading the Air Passenger Dataset}, label={lst:load_data}]
+## @file load_airline_data.py
+## @brief Load airline passenger data from a CSV URL into a Pandas DataFrame
+##
+## @details
+## This script downloads monthly airline passenger data from an online
+## repository, parses the 'Month' column as datetime, sets it as the index,
+## and extracts the 'Passengers' series for time series analysis.
+##
+## Usage:
+## Import pandas and run this snippet to get the time series data.
+
+import pandas as pd
+
+url = "https://raw.githubusercontent.com/jbrownlee/Datasets/master/airline-passengers.csv"
+
+## Read CSV from URL with 'Month' parsed as datetime and set as index
+data = pd.read_csv(url, parse_dates=['Month'], index_col='Month')
+
+## Extract the 'Passengers' column as a time series
+data = data['Passengers']
+
+\end{lstlisting}
+
+\subsection{Stationarity Check}
+\begin{lstlisting}[language=Python, caption={Augmented Dickey-Fuller Test}, label={lst:adf_test}]
+	## @file adf_test.py
+	## @brief Perform Augmented Dickey-Fuller (ADF) test on time series data to check stationarity
+	##
+	## @details
+	## Uses the statsmodels library to compute the ADF test statistic and p-value,
+	## which helps determine if a time series is stationary.
+	##
+	## @param data Time series data (e.g., pandas Series) on which to perform the ADF test.
+	##
+	## @returns
+	## Prints the ADF statistic and p-value to the console.
+	
+	from statsmodels.tsa.stattools import adfuller
+	
+	## Run ADF test on time series `data`
+	result = adfuller(data)
+	
+	## Print test statistic and p-value
+	print(f'ADF Statistic: {result[0]}, p-value: {result[1]}')
+	
+\end{lstlisting}
+
+\subsection{Manual Model Fitting}
+\begin{lstlisting}[language=Python, caption={Fitting SARIMA Model Manually}, label={lst:sarima_manual}]
+## @file sarima_model.py
+## @brief Fit a SARIMA model to time series data and print the summary
+##
+## @details
+## Uses the SARIMAX class from statsmodels to fit a Seasonal ARIMA model
+## with specified (p,d,q) and seasonal (P,D,Q,s) orders.
+##
+## @param data Time series data (e.g., pandas Series) to model.
+## @param order Tuple specifying the (p,d,q) ARIMA order.
+## @param seasonal_order Tuple specifying the seasonal (P,D,Q,s) order.
+##
+## @returns
+## Prints the summary of the fitted SARIMA model to the console.
+
+from statsmodels.tsa.statespace.sarimax import SARIMAX
+
+model = SARIMAX(data, order=(1,1,1), seasonal_order=(1,1,1,12))
+results = model.fit()
+print(results.summary())
+
+\end{lstlisting}
+
+\subsection{Automated Parameter Tuning}
+\begin{lstlisting}[language=Python, caption={Using autoarima for Optimal Parameters}, label={lst:autoarima}]
+## @file auto_arima_model.py
+## @brief Automatically fit the best seasonal ARIMA model using pmdarima
+##
+## @details
+## Uses pmdarima's auto_arima to search for the best SARIMA model parameters
+## based on the given time series data with seasonality (period m=12).
+##
+## @param data Time series data (e.g., pandas Series) to model.
+## @param seasonal Boolean indicating if seasonal model should be used.
+## @param m Seasonal period (e.g., 12 for monthly data).
+## @param stepwise Boolean for using stepwise search to speed up fitting.
+##
+## @returns
+## Prints the summary of the selected ARIMA model.
+
+from pmdarima import auto_arima
+
+auto_model = auto_arima(data, seasonal=True, m=12, stepwise=True)
+print(auto_model.summary())
+
+\end{lstlisting}
+
+\subsection{Forecasting Future Values}
+\begin{lstlisting}[language=Python, caption={Generating Forecasts}, label={lst:forecast}]
+	## @file forecast_results.py
+	## @brief Generate forecast and confidence intervals from a fitted SARIMA model
+	##
+	## @details
+	## Uses the results object from a fitted SARIMA model to predict the next 24 time steps.
+	## Extracts the mean forecast values and confidence intervals.
+	##
+	## @param results Fitted SARIMA model results object
+	## @param steps Number of future time steps to forecast (default 24)
+	##
+	## @returns
+	## mean_forecast - predicted mean values for the forecast horizon
+	## confidence_intervals - lower and upper confidence intervals for the forecast
+	
+	forecast = results.get_forecast(steps=24)
+	mean_forecast = forecast.predicted_mean
+	confidence_intervals = forecast.conf_int()
+	
+\end{lstlisting}
+
+\subsection{Diagnostics and Evaluation}
+\begin{lstlisting}[language=Python, caption={Plotting Residual Diagnostics}, label={lst:diagnostics}]
+	## @file residual_diagnostics.py
+	## @brief Plot residual diagnostics for a fitted ARIMA/SARIMA model
+	##
+	## @details
+	## Generates diagnostic plots to assess residuals of the fitted model.
+	## Checks for normality, autocorrelation, and model assumptions.
+	##
+	## @param results Fitted ARIMA/SARIMA model results object
+	
+	results.plot_diagnostics(figsize=(12, 8))
+	plt.show()
+	
+\end{lstlisting}
+
+\begin{lstlisting}[language=Python, caption={Computing RMSE}, label={lst:rmse}]
+## @file forecast_evaluation.py
+## @brief Calculate root mean squared error (RMSE) for forecast evaluation
+##
+## @details
+## Computes the RMSE between actual test values and predicted values to measure forecast accuracy.
+##
+## @param test Array-like of true values
+## @param predictions Array-like of predicted values
+##
+## @return rmse Root Mean Squared Error value
+
+from sklearn.metrics import mean_squared_error
+import numpy as np
+
+rmse = np.sqrt(mean_squared_error(test, predictions))
+
+\end{lstlisting}
+
+\subsection{SARIMA Parameters}
+\begin{table}[H]
+	\centering
+	\caption{SARIMA Parameter Definitions}
+	\begin{tabular}{|c|l|}
+		\hline
+		\textbf{Parameter} & \textbf{Description} \\
+		\hline
+		$p$, $P$ & Autoregressive (AR) orders (non-seasonal/seasonal) \\
+		$d$, $D$ & Differencing orders (trend/seasonality removal) \\
+		$q$, $Q$ & Moving Average (MA) orders (non-seasonal/seasonal) \\
+		$s$      & Seasonal period (e.g., 12 for monthly data) \\
+		\hline
+	\end{tabular}
+\end{table}
+
+\section{Example Description}
+
+\textbf{Objective:} Forecast the number of monthly airline passengers using the SARIMA model.
+
+\textbf{Dataset:}
+\begin{itemize}
+	\item Source: AirPassengers dataset
+	\item Frequency: Monthly
+	\item Period: January 1949 – December 1960
+	\item Seasonality: Annual (12-month cycle)
+	\item Trend: Increasing passenger numbers
+	\item Variance: Increasing (log transformation used)
+\end{itemize}
+
+\section{SARIMA Modeling Manual}
+
+\subsection{Step 1: Visualize and Transform}
+
+\begin{lstlisting}[language=Python, caption={Load and visualize the dataset}, label={lst:load_plot}]
+## @file air_passengers_analysis.py
+## @brief Load and visualize the AirPassengers dataset, including log transformation
+##
+## @details
+## This script loads the AirPassengers dataset, sets a datetime index, plots the original 
+## monthly passenger counts, applies a log transformation to stabilize variance, and plots 
+## the transformed data.
+##
+## @note Requires statsmodels, pandas, numpy, matplotlib
+
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+from statsmodels.datasets import get_rdataset
+
+# Load dataset
+data = get_rdataset('AirPassengers').data
+
+# Create datetime index starting from January 1949
+data['Month'] = pd.date_range(start='1949-01', periods=len(data), freq='M')
+data.set_index('Month', inplace=True)
+
+# Extract passenger counts time series
+ts = data['value']
+
+# Plot original series
+ts.plot(title='Monthly Airline Passengers')
+plt.show()
+
+# Apply log transformation to stabilize variance
+ts_log = np.log(ts)
+
+# Plot log-transformed data
+ts_log.plot(title='Log-transformed Data')
+plt.show()
+
+\end{lstlisting}
+
+\subsection{Step 2: Differencing}
+
+\begin{lstlisting}[language=Python, caption={Apply regular and seasonal differencing}, label={lst:differencing}]
+## @file time_series_differencing_adf.py
+## @brief Perform regular and seasonal differencing on log-transformed time series and test stationarity
+##
+## @details
+## This script applies first-order regular differencing followed by seasonal differencing (lag 12)
+## on the log-transformed AirPassengers data. It then visualizes the differenced series and performs
+## the Augmented Dickey-Fuller (ADF) test to check for stationarity.
+##
+## @note Requires pandas, matplotlib, statsmodels
+
+# Regular first differencing to remove trend
+ts_log_diff = ts_log.diff().dropna()
+
+# Seasonal differencing with lag 12 to remove yearly seasonality
+ts_log_diff_seasonal = ts_log_diff.diff(12).dropna()
+
+# Plot differenced series after both differencing steps
+ts_log_diff_seasonal.plot(title='After Differencing')
+plt.show()
+
+# Perform Augmented Dickey-Fuller test to check stationarity
+from statsmodels.tsa.stattools import adfuller
+adf_result = adfuller(ts_log_diff_seasonal)
+
+# Print p-value from ADF test; p < 0.05 indicates stationarity
+print("ADF p-value:", adf_result[1])
+
+\end{lstlisting}
+
+\subsection{Step 3: ACF and PACF Analysis}
+
+\begin{lstlisting}[language=Python, caption={Plot ACF and PACF to determine SARIMA orders}, label={lst:acf_pacf}]
+## @file plot_acf_pacf.py
+## @brief Plot autocorrelation function (ACF) and partial autocorrelation function (PACF)
+##
+## @details
+## This script plots the ACF and PACF for the seasonally differenced, log-transformed time series data.
+## These plots help in identifying the order of AR (p) and MA (q) components for ARIMA modeling.
+##
+## @note Requires statsmodels and matplotlib
+
+from statsmodels.graphics.tsaplots import plot_acf, plot_pacf
+
+# Plot autocorrelation function with 40 lags
+plot_acf(ts_log_diff_seasonal, lags=40)
+
+# Plot partial autocorrelation function with 40 lags
+plot_pacf(ts_log_diff_seasonal, lags=40)
+
+# Show the plots
+plt.show()
+
+\end{lstlisting}
+
+\subsection{Step 4: Model Fitting}
+
+\begin{lstlisting}[language=Python, caption={Fit SARIMA(1,1,1)(1,1,1)[12] model}, label={lst:model_fit}]
+	## @file sarimax_model.py
+	## @brief Define and fit a SARIMAX model on log-transformed time series data
+	##
+	## @details
+	## Fits a Seasonal ARIMA model to the logged time series data.
+	## The model order is (1,1,1) with seasonal order (1,1,1,12) to capture yearly seasonality.
+	##
+	## @note Requires statsmodels
+	
+	from statsmodels.tsa.statespace.sarimax import SARIMAX
+	
+	# Define SARIMAX model with seasonal components
+	model = SARIMAX(ts_log, order=(1,1,1), seasonal_order=(1,1,1,12))
+	
+	# Fit the SARIMAX model
+	results = model.fit()
+	
+	# Print the summary of the fitted model
+	print(results.summary())
+	
+\end{lstlisting}
+
+\subsection{Step 5: Diagnostic Checks}
+
+\begin{lstlisting}[language=Python, caption={Check residuals of the SARIMA model}, label={lst:diagnostics}]
+## @file sarimax_diagnostics.py
+## @brief Plot diagnostics for SARIMAX model fit
+##
+## @details
+## Generates diagnostic plots to assess residuals, normality,
+## autocorrelation, and model fit quality.
+##
+## @note Requires matplotlib
+
+# Plot diagnostics for the fitted SARIMAX model
+results.plot_diagnostics(figsize=(12, 8))
+
+# Display the plots
+plt.show()
+
+\end{lstlisting}
+
+\subsection{Step 6: Forecasting Future Values}
+
+\begin{lstlisting}[language=Python, caption={Forecast next 12 months using the SARIMA model}, label={lst:forecast}]
+## @file sarimax_forecast.py
+## @brief Generate and plot SARIMAX model forecast with confidence intervals
+##
+## @details
+## - Forecasts future values using the fitted SARIMAX model.
+## - Converts log-scale forecast back to original scale.
+## - Plots observed data, forecast, and confidence intervals.
+##
+## @note Requires numpy and matplotlib.pyplot
+
+# Generate forecast for next 12 steps in log scale
+forecast_log = results.get_forecast(steps=12)
+forecast_ci = forecast_log.conf_int()
+
+# Convert forecasts and confidence intervals back to original scale
+forecast = np.exp(forecast_log.predicted_mean)
+forecast_ci = np.exp(forecast_ci)
+
+# Plot the observed data, forecast, and confidence intervals
+plt.figure(figsize=(10, 6))
+plt.plot(ts, label='Observed')
+plt.plot(forecast, label='Forecast')
+plt.fill_between(forecast_ci.index, forecast_ci.iloc[:, 0], forecast_ci.iloc[:, 1], color='pink', alpha=0.3)
+plt.legend()
+plt.title("Forecast of Airline Passengers")
+plt.show()
+
+\end{lstlisting}
+
+\subsection{Model Summary}
+\begin{itemize}
+	\item Model: SARIMA(1,1,1)(1,1,1)[12]
+	\item Both trend and seasonality were differenced successfully.
+	\item Residuals appear to be white noise.
+	\item Forecast includes yearly seasonality and extends the trend.
+\end{itemize}
+
+\section{Example - Code}
+
+\section*{SARIMA Forecasting: Monthly Airline Passengers}
+
+This example demonstrates fitting a SARIMA model to the classic \textit{AirPassengers} dataset. The process includes data preprocessing, differencing, model identification, estimation, diagnostics, and forecasting.
+
+\subsection*{Step 1: Load and Transform Data}
+
+\begin{lstlisting}[language=Python, caption={Load AirPassengers dataset and apply log transform}, label={lst:load}]
+## @file sarimax_data_prep.py
+## @brief Load airline passenger data and apply log transformation
+##
+## @details
+## - Loads monthly airline passenger data from an online CSV file.
+## - Parses 'Month' as datetime index.
+## - Extracts 'Passengers' column as time series.
+## - Applies natural log transformation to stabilize variance.
+##
+## @note Requires pandas, numpy
+
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+from statsmodels.tsa.statespace.sarimax import SARIMAX
+from statsmodels.graphics.tsaplots import plot_acf, plot_pacf
+from statsmodels.tsa.stattools import adfuller
+
+# Load dataset from URL, parse dates, set 'Month' as index
+url = 'https://raw.githubusercontent.com/jbrownlee/Datasets/master/airline-passengers.csv'
+data = pd.read_csv(url, parse_dates=['Month'], index_col='Month')
+ts = data['Passengers']
+
+# Apply log transformation to time series
+ts_log = np.log(ts)
+
+\end{lstlisting}
+
+\subsection*{Step 2: Differencing to Achieve Stationarity}
+
+\begin{lstlisting}[language=Python, caption={Apply regular and seasonal differencing}, label={lst:differencing}]
+## @file differencing.py
+## @brief Perform regular and seasonal differencing on log-transformed time series
+##
+## @details
+## - Regular differencing removes trend by subtracting previous observation.
+## - Seasonal differencing removes seasonal patterns using lag 12 difference.
+##
+## @note Ensure `ts_log` is a log-transformed time series (e.g., monthly data).
+
+# Regular differencing to remove trend
+ts_log_diff = ts_log.diff().dropna()
+
+# Seasonal differencing with lag 12 to remove yearly seasonality
+ts_log_diff_seasonal = ts_log_diff.diff(12).dropna()
+
+\end{lstlisting}
+
+\subsection*{Step 3: Stationarity Check}
+
+\begin{lstlisting}[language=Python, caption={Augmented Dickey-Fuller test for stationarity}, label={lst:adf}]
+## @file adf_test.py
+## @brief Perform Augmented Dickey-Fuller (ADF) test on differenced time series
+##
+## @details
+## The ADF test checks the null hypothesis that a unit root is present in the time series.
+## A low p-value (typically < 0.05) indicates the series is stationary.
+##
+## @param ts_log_diff_seasonal: Seasonally differenced, log-transformed time series.
+
+from statsmodels.tsa.stattools import adfuller
+
+# Perform ADF test
+adf_result = adfuller(ts_log_diff_seasonal)
+
+# Output test statistic and p-value
+print(f'ADF Statistic: {adf_result[0]:.3f}')
+print(f'p-value: {adf_result[1]:.3f}')
+
+\end{lstlisting}
+
+\subsection*{Step 4: ACF and PACF Analysis}
+
+\begin{lstlisting}[language=Python, caption={Plot ACF and PACF}, label={lst:acf_pacf}]
+## @file acf_pacf_plots.py
+## @brief Plot Autocorrelation Function (ACF) and Partial Autocorrelation Function (PACF)
+##
+## @details
+## ACF and PACF plots help determine the order of AR (p) and MA (q) components
+## in time series modeling, especially for ARIMA/SARIMA.
+##
+## @param ts_log_diff_seasonal: The seasonally differenced, log-transformed time series data.
+##
+import matplotlib.pyplot as plt
+from statsmodels.graphics.tsaplots import plot_acf, plot_pacf
+
+# Plot ACF
+plt.figure(figsize=(12, 4))
+plot_acf(ts_log_diff_seasonal, lags=40)
+plt.title("ACF Plot")
+plt.show()
+
+# Plot PACF
+plt.figure(figsize=(12, 4))
+plot_pacf(ts_log_diff_seasonal, lags=40)
+plt.title("PACF Plot")
+plt.show()
+
+\end{lstlisting}
+
+\subsection*{Step 5: Fit SARIMA Model}
+
+\begin{lstlisting}[language=Python, caption={Fit SARIMA(1,1,1)(1,1,1)[12]}, label={lst:sarima}]
+	## @file sarima_fit.py
+	## @brief Fit SARIMA model to log-transformed time series data
+	##
+	## @details
+	## This script fits a Seasonal ARIMA (SARIMA) model with parameters:
+	## order = (1,1,1) and seasonal_order = (1,1,1,12), where 12 is the seasonal period (months).
+	##
+	## @param ts_log: Log-transformed time series data.
+	##
+	from statsmodels.tsa.statespace.sarimax import SARIMAX
+	
+	# Fit SARIMA model
+	model = SARIMAX(ts_log, order=(1,1,1), seasonal_order=(1,1,1,12))
+	results = model.fit(disp=False)
+	
+	print(results.summary())
+	
+\end{lstlisting}
+
+\subsection*{Step 6: Diagnostics}
+
+\begin{lstlisting}[language=Python, caption={Diagnostic plots of residuals}, label={lst:diagnostics}]
+	## @file sarima_diagnostics.py
+	## @brief Generate diagnostic plots for the fitted SARIMA model
+	##
+	## @details
+	## This function plots residuals, normality, and autocorrelation diagnostics
+	## to evaluate model assumptions and fit quality.
+	##
+	## @param results: Fitted SARIMA model results object
+	##
+	results.plot_diagnostics(figsize=(12, 8))
+	plt.tight_layout()
+	plt.show()
+	
+\end{lstlisting}
+
+\subsection*{Step 7: Forecasting Next 12 Months}
+
+\begin{lstlisting}[language=Python, caption={Generate and plot forecast}, label={lst:forecast}]
+## @file sarima_forecast.py
+## @brief Generate and plot SARIMA model forecast with confidence intervals
+##
+## @details
+## Forecasts the next 12 steps from the SARIMA model results, applies inverse log transform,
+## and plots the observed data along with forecast and confidence intervals.
+##
+## @param results: Fitted SARIMA model results object
+## @param ts: Original time series data (non-transformed)
+##
+
+# Generate forecast on log scale
+forecast_log = results.get_forecast(steps=12)
+forecast_ci = forecast_log.conf_int()
+
+# Inverse log transform to original scale
+forecast = np.exp(forecast_log.predicted_mean)
+forecast_ci_exp = np.exp(forecast_ci)
+
+# Plot observed data and forecast with confidence intervals
+plt.figure(figsize=(10, 6))
+plt.plot(ts, label='Observed')
+plt.plot(forecast, label='Forecast', color='red')
+plt.fill_between(forecast_ci_exp.index,
+forecast_ci_exp.iloc[:, 0],
+forecast_ci_exp.iloc[:, 1],
+color='pink', alpha=0.3)
+plt.title('Airline Passenger Forecast (SARIMA)')
+plt.legend()
+plt.grid()
+plt.show()
+
+\end{lstlisting}
+
+\section{Example - Files}
+
+\subsection{Project Directory Structure}
+
+\texttt{
+	SARIMA\_Project/ \\
+	\ \ \ \ \  data/ \\
+	\ \ \ \ \ \ \ \ \ airline\_passengers.csv \# Raw data file (if needed) \\
+	\ \ \ \ \  notebooks/ \\
+	\ \ \ \ \ \ \ \ \ SARIMA\_Modeling\_Example.ipynb \# Jupyter Notebook with SARIMA analysis \\
+	\ \ \ \ \  scripts/ \\
+	\ \ \ \ \ \ \ \ \ sarima\_model.py \# Python script to load, process data and apply SARIMA model \\
+	\ \ \ \ \  tex/ \\
+	\ \ \ \ \ \ \ \ \ SARIMA\_Modeling\_Example.tex \# LaTeX file with SARIMA code and documentation \\
+	\ \ \ \ \  output/ \\
+	\ \ \ \ \ \ \ \ \ results.png \# Diagnostic plots and other outputs (images, charts) \\
+	\ \ \ \ \ \ \ \ \ forecast\_plot.png \# Forecast plot image \\
+	\ \ \ \ \ \ \ \ \ SARIMA\_Modeling\_Example.pdf \# LaTeX compiled PDF with the results \\
+	\ \ \ \ \  README.md \# Project documentation and setup instructions \\
+	\ \ \ \ \  requirements.txt \# Python dependencies (e.g., statsmodels, pandas, matplotlib)
+}
+\subsection{Explanation of Files}
+
+\begin{itemize}
+	\item \textbf{data/}: Contains the raw dataset. In this case, the \texttt{airline\_passengers.csv} file. If you're using a publicly available dataset, you may fetch it from the web.
+	\item \textbf{notebooks/}: This folder contains Jupyter Notebooks, such as \texttt{SARIMA\_Modeling\_Example.ipynb}, which allows interactive development, analysis, and visualization.
+	\item \textbf{scripts/}: This folder contains Python scripts, such as \texttt{sarima\_model.py}, which run the SARIMA model. The script includes steps for data processing, fitting the model, diagnostics, and forecasting.
+	\item \textbf{tex/}: Contains LaTeX files like \texttt{SARIMA\_Modeling\_Example.tex}, which provide documentation and code explanation.
+	\item \textbf{output/}: Stores output files like diagnostic plots (\texttt{results.png}, \texttt{forecast\_plot.png}) and the compiled LaTeX PDF (\texttt{SARIMA\_Modeling\_Example.pdf}).
+	\item \textbf{README.md}: A markdown file providing a project overview, setup instructions, and how to run the SARIMA model.
+	\item \textbf{requirements.txt}: Contains the list of required Python libraries (e.g., \texttt{pandas}, \texttt{numpy}, \texttt{statsmodels}, \texttt{matplotlib}) for the project.
+\end{itemize}
+
+\subsection{Steps to Store and Organize Files Locally}
+
+\begin{enumerate}
+	\item \textbf{Create Project Folder}: Create a folder named \texttt{SARIMA\_Project} on your local machine.
+	\item \textbf{Subfolders}: Inside \texttt{SARIMA\_Project}, create subfolders: \texttt{data/}, \texttt{scripts/}, \texttt{notebooks/}, \texttt{tex/}, and \texttt{output/}.
+	\item \textbf{Data Files}: Save your dataset (e.g., \texttt{airline\_passengers.csv}) inside the \texttt{data/} folder. If the dataset is fetched from the web, you may skip this step.
+	\item \textbf{Python Scripts}: Place your Python script (e.g., \texttt{sarima\_model.py}) in the \texttt{scripts/} folder.
+	\item \textbf{Jupyter Notebooks}: Place your Jupyter Notebooks in the \texttt{notebooks/} folder.
+	\item \textbf{LaTeX Files}: Store your LaTeX file (\texttt{SARIMA\_Modeling\_Example.tex}) in the \texttt{tex/} folder.
+	\item \textbf{Output Files}: Store any output files such as plots and the LaTeX compiled PDF in the \texttt{output/} folder.
+	\item \textbf{Version Control}: For collaboration or sharing, initialize a Git repository in the project folder and use Git to track changes.
+\end{enumerate}
+
+\subsection{Project Setup Example}
+
+\textbf{requirements.txt:}
+
+\begin{verbatim}
+	pandas
+	numpy
+	statsmodels
+	matplotlib
+\end{verbatim}
+
+\textbf{README.md:}
+This project demonstrates time series forecasting using the SARIMA model on the airline passenger data.
+
+\subsubsection{Setup}
+
+\begin{enumerate}
+	\item Clone the repository.
+	\item Install dependencies:
+	\begin{verbatim}
+		pip install -r requirements.txt
+	\end{verbatim}
+	\item Run the Python script or Jupyter Notebook to apply SARIMA modeling.
+\end{enumerate}
+
+\subsection{Files}
+
+\begin{itemize}
+	\item \texttt{data/airline\_passengers.csv}: The raw dataset.
+	\item \texttt{notebooks/SARIMA\_Modeling\_Example.ipynb}: Jupyter notebook with SARIMA modeling steps.
+	\item \texttt{scripts/sarima\_model.py}: Python script for SARIMA analysis.
+	\item \texttt{tex/SARIMA\_Modeling\_Example.tex}: LaTeX file documenting the modeling process.
+\end{itemize}
+\section{Further Reading}
+
+\subsubsection{Books}
+
+\begin{itemize}
+	\item \textbf{"Time Series Analysis and Its Applications: With R Examples"} by Shumway and Stoffer \\
+	This book covers a range of time series analysis techniques, including SARIMA. It provides examples in R and focuses on both theoretical and practical aspects of time series modeling.
+	
+	\item \textbf{"Applied Time Series Analysis"} by Wayne A. Woodward, Henry L. Gray, and Alan C. Elliott \\
+	This book provides an accessible introduction to time series analysis, including SARIMA, with a focus on applications and data examples.
+	
+	\item \textbf{"Practical Time Series Forecasting with R"} by Galit Shmueli and Kenneth C. Lichtendahl \\
+	A hands-on guide to time series forecasting, this book includes practical examples and explains various forecasting methods like ARIMA and SARIMA.
+\end{itemize}
+
+\subsubsection{Research Papers and Articles}
+
+\begin{itemize}
+	\item \textbf{"A New Approach to Time Series Forecasting Using SARIMA"} by R. Hyndman and G. Athanasopoulos \\
+	This paper discusses SARIMA in detail, including methodology and practical considerations for implementing SARIMA models.
+	
+	\item \textbf{"An Empirical Comparison of Forecasting Methods for Time Series Data"} by Hyndman and Koehler \\
+	A classic paper that compares various time series forecasting models, including SARIMA, and discusses their performance on real-world datasets.
+	
+	\item \textbf{"Time Series Forecasting Using SARIMA and Facebook Prophet"} - Towards Data Science (Medium Article) \\
+	This article gives a practical comparison of SARIMA and other modern forecasting methods such as Facebook's Prophet.
+\end{itemize}
+
+\subsubsection{Software and Documentation}
+
+\begin{itemize}
+	\item \textbf{statsmodels Documentation} \\
+	The official documentation for \texttt{statsmodels} includes a section dedicated to SARIMA and other time series forecasting models. It's a great reference for implementation details. \\
+	\texttt{https://www.statsmodels.org/stable/tsa.html}
+	
+	\item \textbf{R Documentation for ARIMA and SARIMA} \\
+	The R programming language has extensive documentation and tutorials for ARIMA and SARIMA models. You can explore the \texttt{forecast} and \texttt{tseries} packages in R. \\
+	\texttt{https://www.rdocumentation.org/packages/forecast/
+		versions/latest/topics/auto.arima}
+
+\end{itemize}

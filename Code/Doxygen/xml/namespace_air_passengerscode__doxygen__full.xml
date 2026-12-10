@@ -1,0 +1,1289 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.13.2" xml:lang="en-US">
+  <compounddef id="namespace_air_passengerscode__doxygen__full" kind="namespace" language="Python">
+    <compoundname>AirPassengerscode_doxygen_full</compoundname>
+    <sectiondef kind="var">
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a32a75b44fa28504440c8306afe15c906" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.df</definition>
+        <argsstring></argsstring>
+        <name>df</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.df</qualifiedname>
+        <initializer>=  pd.read_csv(&apos;russian_passenger_air_service_2.csv&apos;, parse_dates=[&apos;Month&apos;])</initializer>
+        <briefdescription>
+<para>Load dataset from CSV with appropriate error handling. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Visualization block.</para>
+<para>Concatenate monthly data into a unified DataFrame.</para>
+<para>Visualization block.</para>
+<para>Load dataset from CSV with appropriate error handling. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="11" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="11" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a45e04ef88462eaa8997fccc5152b15f1" prot="public" static="no" mutable="no">
+        <type>list</type>
+        <definition>list AirPassengerscode_doxygen_full::monthly_data</definition>
+        <argsstring></argsstring>
+        <name>monthly_data</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.monthly_data</qualifiedname>
+        <initializer>=  []</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="51" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="51" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a58b192f21b9f711d4d53046190e1452f" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.month_name</definition>
+        <argsstring></argsstring>
+        <name>month_name</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.month_name</qualifiedname>
+        <initializer>=  pd.to_datetime(str(month_num), <ref refid="namespace_air_passengerscode__doxygen__full_1a4d7352bd70c55a7169bbba8d25932cd1" kindref="member">format</ref>=&apos;%m&apos;).strftime(&apos;%B&apos;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="53" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="53" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a299959b4c7b77645f9e7a1609054be1f" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.month_df</definition>
+        <argsstring></argsstring>
+        <name>month_df</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.month_df</qualifiedname>
+        <initializer>=  <ref refid="namespace_air_passengerscode__doxygen__full_1a32a75b44fa28504440c8306afe15c906" kindref="member">df</ref>[[&apos;Airport name&apos;, &apos;Year&apos;, <ref refid="namespace_air_passengerscode__doxygen__full_1a58b192f21b9f711d4d53046190e1452f" kindref="member">month_name</ref>]].copy()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="54" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="54" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a4d7352bd70c55a7169bbba8d25932cd1" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.format</definition>
+        <argsstring></argsstring>
+        <name>format</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.format</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="55" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="55" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1aadb62ceead1971db8bfca3e3cf34ede1" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.errors</definition>
+        <argsstring></argsstring>
+        <name>errors</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.errors</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="84" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="84" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a84f184619919d79c46a01a4c9a92b43f" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.figsize</definition>
+        <argsstring></argsstring>
+        <name>figsize</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.figsize</qualifiedname>
+        <briefdescription>
+<para>Visualization block. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Visualization block.</para>
+<para>Visualization block.</para>
+<para>Visualization block.</para>
+<para>Visualization block.</para>
+<para>Visualization block.</para>
+<para>Visualization block.</para>
+<para>Visualization block. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="125" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="125" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1aa51cf8480472465c2f8baf9ac2fff677" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.bins</definition>
+        <argsstring></argsstring>
+        <name>bins</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.bins</qualifiedname>
+        <briefdescription>
+<para>Visualization block. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="127" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="127" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a195e98b63c60344d07e6c775f82b5de8" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.airport_data</definition>
+        <argsstring></argsstring>
+        <name>airport_data</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.airport_data</qualifiedname>
+        <initializer>=  <ref refid="namespace_air_passengerscode__doxygen__full_1a32a75b44fa28504440c8306afe15c906" kindref="member">df</ref>[<ref refid="namespace_air_passengerscode__doxygen__full_1a32a75b44fa28504440c8306afe15c906" kindref="member">df</ref>[&apos;Airport name&apos;] == airport]</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="141" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="141" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1ae986902a94d35b81a68c2381cc8cd6dd" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.label</definition>
+        <argsstring></argsstring>
+        <name>label</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.label</qualifiedname>
+        <briefdescription>
+<para>Visualization block. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="143" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="143" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a291a23bdcea593cae2143df64515bcf6" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.rotation</definition>
+        <argsstring></argsstring>
+        <name>rotation</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.rotation</qualifiedname>
+        <briefdescription>
+<para>Visualization block. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Visualization block.</para>
+<para>Visualization block.</para>
+<para>Visualization block.</para>
+<para>Visualization block. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="154" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="154" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a48b924b2bcf693a6ad7e1eebf13dc466" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.result</definition>
+        <argsstring></argsstring>
+        <name>result</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.result</qualifiedname>
+        <initializer>=  seasonal_decompose(<ref refid="namespace_air_passengerscode__doxygen__full_1a32a75b44fa28504440c8306afe15c906" kindref="member">df</ref>[&apos;Passengers&apos;], <ref refid="namespace_air_passengerscode__doxygen__full_1a2f3277d127fdcff330fc64119a28a097" kindref="member">model</ref>=&apos;additive&apos;, period=12)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="189" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="189" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1abbfee608f4cb0d4a67749ff7612c280a" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.train</definition>
+        <argsstring></argsstring>
+        <name>train</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.train</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="215" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="215" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a01c10bb586c7475fbeb8918352e87898" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.test</definition>
+        <argsstring></argsstring>
+        <name>test</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.test</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="215" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="215" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a395a92d74f3cdc71ac8efae50cddb38f" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.test_size</definition>
+        <argsstring></argsstring>
+        <name>test_size</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.test_size</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="215" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="215" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1ab76457f5de15bcc2c40e6eff25ca378c" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.shuffle</definition>
+        <argsstring></argsstring>
+        <name>shuffle</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.shuffle</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="215" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="215" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a3b8b76123ac0404ef4edf2977572d4ba" prot="public" static="no" mutable="no">
+        <type>tuple</type>
+        <definition>tuple AirPassengerscode_doxygen_full.order</definition>
+        <argsstring></argsstring>
+        <name>order</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.order</qualifiedname>
+        <initializer>=  (1, 1, 1)</initializer>
+        <briefdescription>
+<para>SARIMA model non-seasonal order (p, d, q). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="227" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="227" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a04468a919d80cf51b3e0ced2e0faebeb" prot="public" static="no" mutable="no">
+        <type>tuple</type>
+        <definition>tuple AirPassengerscode_doxygen_full.seasonal_order</definition>
+        <argsstring></argsstring>
+        <name>seasonal_order</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.seasonal_order</qualifiedname>
+        <initializer>=  (1, 1, 1, 12)</initializer>
+        <briefdescription>
+<para>SARIMA model seasonal order (P, D, Q, s). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="229" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="229" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a2f3277d127fdcff330fc64119a28a097" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.model</definition>
+        <argsstring></argsstring>
+        <name>model</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.model</qualifiedname>
+        <initializer>=  SARIMAX(<ref refid="namespace_air_passengerscode__doxygen__full_1abbfee608f4cb0d4a67749ff7612c280a" kindref="member">train</ref>[&apos;Passengers_diff&apos;], <ref refid="namespace_air_passengerscode__doxygen__full_1a3b8b76123ac0404ef4edf2977572d4ba" kindref="member">order</ref>=<ref refid="namespace_air_passengerscode__doxygen__full_1a3b8b76123ac0404ef4edf2977572d4ba" kindref="member">order</ref>, <ref refid="namespace_air_passengerscode__doxygen__full_1a04468a919d80cf51b3e0ced2e0faebeb" kindref="member">seasonal_order</ref>=<ref refid="namespace_air_passengerscode__doxygen__full_1a04468a919d80cf51b3e0ced2e0faebeb" kindref="member">seasonal_order</ref>)</initializer>
+        <briefdescription>
+<para>Define and instantiate the SARIMAX model. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Suppress warnings during model fitting or processing.</para>
+<para>Grid search over SARIMA parameters to find the best model.</para>
+<para>Define and instantiate the SARIMAX model. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="234" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="234" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a0f2efad90f99136988579a76853a9470" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.results</definition>
+        <argsstring></argsstring>
+        <name>results</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.results</qualifiedname>
+        <initializer>=  model.fit(maxiter=100)</initializer>
+        <briefdescription>
+<para>Fit the SARIMA model to training data. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="238" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="238" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1ac24e51921a7cdcc5abf5147b390c5160" prot="public" static="no" mutable="no">
+        <type>list</type>
+        <definition>list AirPassengerscode_doxygen_full.p</definition>
+        <argsstring></argsstring>
+        <name>p</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.p</qualifiedname>
+        <initializer>=  [0, 1, 2]</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="256" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="256" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a8d71025561ee9957e5896c4cf3996b78" prot="public" static="no" mutable="no">
+        <type>list</type>
+        <definition>list AirPassengerscode_doxygen_full.d</definition>
+        <argsstring></argsstring>
+        <name>d</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.d</qualifiedname>
+        <initializer>=  [0, 1]</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="257" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="257" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a484f2d6e32344f4b2bc3ae25f8956b77" prot="public" static="no" mutable="no">
+        <type>list</type>
+        <definition>list AirPassengerscode_doxygen_full.q</definition>
+        <argsstring></argsstring>
+        <name>q</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.q</qualifiedname>
+        <initializer>=  [0, 1, 2]</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="258" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="258" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a39f51963ddebc44b47a25788547d7906" prot="public" static="no" mutable="no">
+        <type>list</type>
+        <definition>list AirPassengerscode_doxygen_full.P</definition>
+        <argsstring></argsstring>
+        <name>P</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.P</qualifiedname>
+        <initializer>=  [0, 1]</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="259" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="259" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a3b8718bb3df01db286dacd5840467115" prot="public" static="no" mutable="no">
+        <type>list</type>
+        <definition>list AirPassengerscode_doxygen_full.D</definition>
+        <argsstring></argsstring>
+        <name>D</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.D</qualifiedname>
+        <initializer>=  [0, 1]</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="260" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="260" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a1df58df65db0175ed7268de90bc08c79" prot="public" static="no" mutable="no">
+        <type>list</type>
+        <definition>list AirPassengerscode_doxygen_full.Q</definition>
+        <argsstring></argsstring>
+        <name>Q</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.Q</qualifiedname>
+        <initializer>=  [0, 1]</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="261" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="261" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a85f707e762df969239d5c5cbf5c55b45" prot="public" static="no" mutable="no">
+        <type>list</type>
+        <definition>list AirPassengerscode_doxygen_full.s</definition>
+        <argsstring></argsstring>
+        <name>s</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.s</qualifiedname>
+        <initializer>=  [12]</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="262" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="262" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1ac84782906de4b875b3a0ceb94d09c0f2" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.pdq</definition>
+        <argsstring></argsstring>
+        <name>pdq</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.pdq</qualifiedname>
+        <initializer>=  list(itertools.product(<ref refid="namespace_air_passengerscode__doxygen__full_1ac24e51921a7cdcc5abf5147b390c5160" kindref="member">p</ref>, <ref refid="namespace_air_passengerscode__doxygen__full_1a8d71025561ee9957e5896c4cf3996b78" kindref="member">d</ref>, <ref refid="namespace_air_passengerscode__doxygen__full_1a484f2d6e32344f4b2bc3ae25f8956b77" kindref="member">q</ref>))</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="265" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="265" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a34ceb0f534583cd736019d3fc6e056bb" prot="public" static="no" mutable="no">
+        <type>list</type>
+        <definition>list AirPassengerscode_doxygen_full.seasonal_pdq</definition>
+        <argsstring></argsstring>
+        <name>seasonal_pdq</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.seasonal_pdq</qualifiedname>
+        <initializer>=  [(<ref refid="namespace_air_passengerscode__doxygen__full_1ac519730eb7a6700320b6304d442c1600" kindref="member">x</ref>[0], <ref refid="namespace_air_passengerscode__doxygen__full_1ac519730eb7a6700320b6304d442c1600" kindref="member">x</ref>[1], <ref refid="namespace_air_passengerscode__doxygen__full_1ac519730eb7a6700320b6304d442c1600" kindref="member">x</ref>[2], 12) for <ref refid="namespace_air_passengerscode__doxygen__full_1ac519730eb7a6700320b6304d442c1600" kindref="member">x</ref> in list(itertools.product(<ref refid="namespace_air_passengerscode__doxygen__full_1a39f51963ddebc44b47a25788547d7906" kindref="member">P</ref>, <ref refid="namespace_air_passengerscode__doxygen__full_1a3b8718bb3df01db286dacd5840467115" kindref="member">D</ref>, <ref refid="namespace_air_passengerscode__doxygen__full_1a1df58df65db0175ed7268de90bc08c79" kindref="member">Q</ref>))]</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="266" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="266" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a6f4add299d2f1764ccb9224c4ddff2e2" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>tuple AirPassengerscode_doxygen_full::best_params</definition>
+        <argsstring></argsstring>
+        <name>best_params</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.best_params</qualifiedname>
+        <initializer>=  None</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="268" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="268" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1ad0e45dc23a5d463b214aea0819aada1f" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.best_rmse</definition>
+        <argsstring></argsstring>
+        <name>best_rmse</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.best_rmse</qualifiedname>
+        <initializer>=  float(&apos;inf&apos;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="269" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="269" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1aaf724b9487eba2b6bf7323cea885e8fc" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.pred</definition>
+        <argsstring></argsstring>
+        <name>pred</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.pred</qualifiedname>
+        <initializer>=  results.get_prediction(start=len(<ref refid="namespace_air_passengerscode__doxygen__full_1abbfee608f4cb0d4a67749ff7612c280a" kindref="member">train</ref>), end=len(<ref refid="namespace_air_passengerscode__doxygen__full_1a32a75b44fa28504440c8306afe15c906" kindref="member">df</ref>)-1)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="285" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="285" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a8d2ce44273a0199dec5ce6ee27fa2459" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.predictions</definition>
+        <argsstring></argsstring>
+        <name>predictions</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.predictions</qualifiedname>
+        <initializer>=  pred.predicted_mean</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="286" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="286" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a637845e496c57974ebf8b04efa6f8df4" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.rmse</definition>
+        <argsstring></argsstring>
+        <name>rmse</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.rmse</qualifiedname>
+        <initializer>=  np.sqrt(mean_squared_error(<ref refid="namespace_air_passengerscode__doxygen__full_1a01c10bb586c7475fbeb8918352e87898" kindref="member">test</ref>[&apos;Passengers_diff&apos;], <ref refid="namespace_air_passengerscode__doxygen__full_1a8d2ce44273a0199dec5ce6ee27fa2459" kindref="member">predictions</ref>))</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="289" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="289" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a76901be83a42aa1de68f55b99e2f0b85" prot="public" static="no" mutable="no">
+        <type>dict</type>
+        <definition>AirPassengerscode_doxygen_full.data</definition>
+        <argsstring></argsstring>
+        <name>data</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.data</qualifiedname>
+        <initializer>=  {&apos;col1&apos;: np.random.rand(100),
+        &apos;col2&apos;: np.random.randint(0, 10, 100),
+        &apos;col3&apos;: np.random.choice([&apos;A&apos;, &apos;B&apos;, &apos;C&apos;], 100)}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="332" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="332" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1af8133e62ebbd762d80dc429193619578" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.kde</definition>
+        <argsstring></argsstring>
+        <name>kde</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.kde</qualifiedname>
+        <briefdescription>
+<para>Visualization block. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Visualization block. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="352" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="352" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1ae9e4d999eb8516b722131fceeac12b63" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.True</definition>
+        <argsstring></argsstring>
+        <name>True</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.True</qualifiedname>
+        <briefdescription>
+<para>Visualization block. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Visualization block.</para>
+<para>Visualization block.</para>
+<para>Visualization block. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="352" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="352" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a8e6bf62bd351bbf0384092020a08b2d2" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.color</definition>
+        <argsstring></argsstring>
+        <name>color</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.color</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="352" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="352" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1ac519730eb7a6700320b6304d442c1600" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.x</definition>
+        <argsstring></argsstring>
+        <name>x</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.x</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="369" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="369" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a1f24a98c79571966275fff4e6afa2d3c" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.palette</definition>
+        <argsstring></argsstring>
+        <name>palette</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.palette</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="369" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="369" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1ad978ecea1c840d3024e68e58c28b79ab" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.fig1</definition>
+        <argsstring></argsstring>
+        <name>fig1</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.fig1</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="570" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="570" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1ada99186f3253d18fa35ef0970a599a82" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.ax1</definition>
+        <argsstring></argsstring>
+        <name>ax1</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.ax1</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="570" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="570" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a6a5e2000e8c45eff823fb9cadfcba98d" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.ax</definition>
+        <argsstring></argsstring>
+        <name>ax</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.ax</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="571" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="571" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1ac85568adc32b8209b5c04c7e5e074d3f" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.fig2</definition>
+        <argsstring></argsstring>
+        <name>fig2</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.fig2</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="578" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="578" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a86c11c3189aab16c8ce384975361691b" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.ax2</definition>
+        <argsstring></argsstring>
+        <name>ax2</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.ax2</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="578" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="578" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1aaf1c2e06a9c61b167b780a59bba7eb9d" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.fig3</definition>
+        <argsstring></argsstring>
+        <name>fig3</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.fig3</qualifiedname>
+        <initializer>=  result.plot()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="592" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="592" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a1c28bfe0c78a3743684d21818cbfcc3a" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.y</definition>
+        <argsstring></argsstring>
+        <name>y</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.y</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="593" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="593" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a54240dab911e8d16b7ca2c4d17e8c51b" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.rect</definition>
+        <argsstring></argsstring>
+        <name>rect</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.rect</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="594" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="594" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a346c948744c241e9d6949164b12b1f3a" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.fig4</definition>
+        <argsstring></argsstring>
+        <name>fig4</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.fig4</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="598" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="598" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a812252319644b686312a61529dbfe7f8" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.ax4</definition>
+        <argsstring></argsstring>
+        <name>ax4</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.ax4</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="598" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="598" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1ab3339caf89bfb3122330a9a59f359a7d" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.train_data</definition>
+        <argsstring></argsstring>
+        <name>train_data</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.train_data</qualifiedname>
+        <initializer>=  <ref refid="namespace_air_passengerscode__doxygen__full_1a32a75b44fa28504440c8306afe15c906" kindref="member">df</ref>[&apos;Passengers&apos;]</initializer>
+        <briefdescription>
+<para>Suppress warnings during model fitting or processing. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="637" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="637" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a2aad746163aacb29efa51dac2b08978c" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.fitted_model</definition>
+        <argsstring></argsstring>
+        <name>fitted_model</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.fitted_model</qualifiedname>
+        <initializer>=  model.fit(disp=False)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="645" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="645" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1aa218d7ae14ab6c381bd0566da4a2838a" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.forecast_1_year</definition>
+        <argsstring></argsstring>
+        <name>forecast_1_year</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.forecast_1_year</qualifiedname>
+        <initializer>=  fitted_model.get_forecast(steps=12)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="649" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="649" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a550436669d73cd898ebc511b94f28ed1" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.forecast_3_years</definition>
+        <argsstring></argsstring>
+        <name>forecast_3_years</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.forecast_3_years</qualifiedname>
+        <initializer>=  fitted_model.get_forecast(steps=36)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="650" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="650" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a43c0ed5c9968baf9c2685e3345add94e" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.forecast_5_years</definition>
+        <argsstring></argsstring>
+        <name>forecast_5_years</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.forecast_5_years</qualifiedname>
+        <initializer>=  fitted_model.get_forecast(steps=60)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="651" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="651" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1ad88a479229aed062fa0280937fb75b79" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>str AirPassengerscode_doxygen_full::freq</definition>
+        <argsstring></argsstring>
+        <name>freq</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.freq</qualifiedname>
+        <initializer>=  df.index.freq</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="656" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="656" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a985a83933836a63aeb925f8365573a15" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.forecast_start</definition>
+        <argsstring></argsstring>
+        <name>forecast_start</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.forecast_start</qualifiedname>
+        <initializer>=  pd.Timestamp(&apos;2020-01-01&apos;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="661" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="661" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a27a9743ffa8f2de6374a016b8b66df73" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.forecast_dates_1yr</definition>
+        <argsstring></argsstring>
+        <name>forecast_dates_1yr</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.forecast_dates_1yr</qualifiedname>
+        <initializer>=  pd.date_range(start=<ref refid="namespace_air_passengerscode__doxygen__full_1a985a83933836a63aeb925f8365573a15" kindref="member">forecast_start</ref>, periods=12, <ref refid="namespace_air_passengerscode__doxygen__full_1ad88a479229aed062fa0280937fb75b79" kindref="member">freq</ref>=<ref refid="namespace_air_passengerscode__doxygen__full_1ad88a479229aed062fa0280937fb75b79" kindref="member">freq</ref>)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="662" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="662" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1ab0082311ffeadf0b9265e995b43d5908" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.forecast_dates_3yr</definition>
+        <argsstring></argsstring>
+        <name>forecast_dates_3yr</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.forecast_dates_3yr</qualifiedname>
+        <initializer>=  pd.date_range(start=<ref refid="namespace_air_passengerscode__doxygen__full_1a985a83933836a63aeb925f8365573a15" kindref="member">forecast_start</ref>, periods=36, <ref refid="namespace_air_passengerscode__doxygen__full_1ad88a479229aed062fa0280937fb75b79" kindref="member">freq</ref>=<ref refid="namespace_air_passengerscode__doxygen__full_1ad88a479229aed062fa0280937fb75b79" kindref="member">freq</ref>)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="663" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="663" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a3bf28b610d15b6c38f392cbf36b76148" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.forecast_dates_5yr</definition>
+        <argsstring></argsstring>
+        <name>forecast_dates_5yr</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.forecast_dates_5yr</qualifiedname>
+        <initializer>=  pd.date_range(start=<ref refid="namespace_air_passengerscode__doxygen__full_1a985a83933836a63aeb925f8365573a15" kindref="member">forecast_start</ref>, periods=60, <ref refid="namespace_air_passengerscode__doxygen__full_1ad88a479229aed062fa0280937fb75b79" kindref="member">freq</ref>=<ref refid="namespace_air_passengerscode__doxygen__full_1ad88a479229aed062fa0280937fb75b79" kindref="member">freq</ref>)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="664" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="664" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a9b03b64ef59282c42c8c5a20ec2b4929" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.fig</definition>
+        <argsstring></argsstring>
+        <name>fig</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.fig</qualifiedname>
+        <briefdescription>
+<para>Visualization block. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="673" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="673" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a002ffc4ebc8ba7dec795af92a357c887" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.axes</definition>
+        <argsstring></argsstring>
+        <name>axes</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.axes</qualifiedname>
+        <briefdescription>
+<para>Visualization block. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="673" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="673" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a98f96d3ebc9a65d4791770b51125159e" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.fontsize</definition>
+        <argsstring></argsstring>
+        <name>fontsize</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.fontsize</qualifiedname>
+        <briefdescription>
+<para>Visualization block. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="674" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="674" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1afdfee8802879cdf625d60e04c42a9fe5" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.fontweight</definition>
+        <argsstring></argsstring>
+        <name>fontweight</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.fontweight</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="674" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="674" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a61f7ac1490a92adeb1870cc3eebcfd45" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.recent_data</definition>
+        <argsstring></argsstring>
+        <name>recent_data</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.recent_data</qualifiedname>
+        <initializer>=  df.loc[df.index &gt;= &apos;2015-01-01&apos;] if any(df.index &gt;= &apos;2015-01-01&apos;) else df.iloc[-60:]</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="677" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="677" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1adf2bc77d1bb73fb500f85eb0e7bcc8f7" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.linewidth</definition>
+        <argsstring></argsstring>
+        <name>linewidth</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.linewidth</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="679" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="679" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a79db62e33bc7f5c6e6b45b3d1855d308" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.linestyle</definition>
+        <argsstring></argsstring>
+        <name>linestyle</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.linestyle</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="681" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="681" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1aa17acfdd3948e0be8a89f9403881b3c8" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.alpha</definition>
+        <argsstring></argsstring>
+        <name>alpha</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.alpha</qualifiedname>
+        <briefdescription>
+<para>Visualization block. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Visualization block.</para>
+<para>Visualization block.</para>
+<para>Visualization block. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="685" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="685" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1ac7fd197ce8b0cbed52637ed404e54a3e" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.markersize</definition>
+        <argsstring></argsstring>
+        <name>markersize</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.markersize</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="727" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="727" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a57b95177177a4406d744270e25c0a6a7" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.axis</definition>
+        <argsstring></argsstring>
+        <name>axis</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.axis</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="741" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="741" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a67fc41c9ee544573439ddd69679419e1" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.dpi</definition>
+        <argsstring></argsstring>
+        <name>dpi</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.dpi</qualifiedname>
+        <briefdescription>
+<para>Visualization block. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Visualization block.</para>
+<para>Visualization block.</para>
+<para>Visualization block. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="746" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="746" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a8979bbb5aa22fa72e6da5a92414bb5c7" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.bbox_inches</definition>
+        <argsstring></argsstring>
+        <name>bbox_inches</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.bbox_inches</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="746" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="746" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1acb65c0fa233f48f5ebe99df4c46ba0f7" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.forecast_2021_2022</definition>
+        <argsstring></argsstring>
+        <name>forecast_2021_2022</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.forecast_2021_2022</qualifiedname>
+        <initializer>=  forecast_3_years.predicted_mean[12:36]</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="809" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="809" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1ad8d094e8a6a82a2eeb2ae6aefb77c8f4" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.forecast_2023_2024</definition>
+        <argsstring></argsstring>
+        <name>forecast_2023_2024</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.forecast_2023_2024</qualifiedname>
+        <initializer>=  forecast_5_years.predicted_mean[36:60]</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="815" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="815" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a38d19705d47b07b9126c43744915321d" prot="public" static="no" mutable="no">
+        <type>dict</type>
+        <definition>dict AirPassengerscode_doxygen_full.yearly_forecasts</definition>
+        <argsstring></argsstring>
+        <name>yearly_forecasts</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.yearly_forecasts</qualifiedname>
+        <initializer>=  {
+            2020: forecast_1_year.predicted_mean.mean(),
+            2021: forecast_3_years.predicted_mean[12:24].mean(),
+            2022: forecast_3_years.predicted_mean[24:36].mean(),
+            2023: forecast_5_years.predicted_mean[36:48].mean(),
+            2024: forecast_5_years.predicted_mean[48:60].mean()
+        }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="822" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="822" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1ac240cd5527c8b6070d2b2e08ca1e2fb9" prot="public" static="no" mutable="no">
+        <type>list</type>
+        <definition>list AirPassengerscode_doxygen_full.png_files</definition>
+        <argsstring></argsstring>
+        <name>png_files</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.png_files</qualifiedname>
+        <initializer>=  [
+    &apos;distribution_of_passengers_after_cleaning.png&apos;,
+    &apos;passenger_count_over_time_after_cleaning.png&apos;,
+    &apos;seasonal_decomposition.png&apos;,
+    &apos;differenced_passenger_count_over_time.png&apos;,
+    &apos;sarima_forecast_2020_2025.png&apos;,        # New comprehensive forecast plot
+    &apos;sarima_forecast_focus_2020_2025.png&apos;   # New focused forecast plot
+]</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="1257" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="1257" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1ab6dd6877ac268d997c18e2aebb4b3de4" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.dashboard_file</definition>
+        <argsstring></argsstring>
+        <name>dashboard_file</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.dashboard_file</qualifiedname>
+        <initializer>=  <ref refid="namespace_air_passengerscode__doxygen__full_1a313d598a9e97ca2f43c7cb3ffd04902c" kindref="member">create_dashboard</ref>(<ref refid="namespace_air_passengerscode__doxygen__full_1ac240cd5527c8b6070d2b2e08ca1e2fb9" kindref="member">png_files</ref>)</initializer>
+        <briefdescription>
+<para>Generate an interactive HTML dashboard from saved plot images. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="1268" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="1268" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a326159211358b4407ab6829ef353c44a" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.encoding</definition>
+        <argsstring></argsstring>
+        <name>encoding</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.encoding</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="1274" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="1274" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a8ac5bc843c0bb51d048e4b7c6d40c6a5" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.html_content</definition>
+        <argsstring></argsstring>
+        <name>html_content</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.html_content</qualifiedname>
+        <initializer>=  f.read()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="1275" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="1275" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_air_passengerscode__doxygen__full_1a54001f1e7352b4af98126188a4bade97" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.file_path</definition>
+        <argsstring></argsstring>
+        <name>file_path</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.file_path</qualifiedname>
+        <initializer>=  os.path.abspath(<ref refid="namespace_air_passengerscode__doxygen__full_1ab6dd6877ac268d997c18e2aebb4b3de4" kindref="member">dashboard_file</ref>)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="1284" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="1284" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="namespace_air_passengerscode__doxygen__full_1a313d598a9e97ca2f43c7cb3ffd04902c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AirPassengerscode_doxygen_full.create_dashboard</definition>
+        <argsstring>(png_files, output_file=&apos;passenger_analysis_dashboard.html&apos;)</argsstring>
+        <name>create_dashboard</name>
+        <qualifiedname>AirPassengerscode_doxygen_full.create_dashboard</qualifiedname>
+        <param>
+          <type><ref refid="namespace_air_passengerscode__doxygen__full_1ac240cd5527c8b6070d2b2e08ca1e2fb9" kindref="member">png_files</ref></type>
+          <defname>png_files</defname>
+        </param>
+        <param>
+          <type>output_file</type>
+          <defname>output_file</defname>
+          <defval>&apos;passenger_analysis_dashboard.html&apos;</defval>
+        </param>
+        <briefdescription>
+<para>Brief description of the <computeroutput>create_dashboard</computeroutput> function. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>png_files</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Description of png_files. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>output_file=&apos;passenger_analysis_dashboard.html&apos;</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Description of output_file=&apos;passenger_analysis_dashboard.html&apos;. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Description of the return value.</para>
+</simplesect>
+<verbatim>Creates an interactive dashboard HTML file displaying PNG images
+
+Args:
+    png_files (list): List of PNG file paths
+    output_file (str): Output HTML file name
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="AirPassengerscode_doxygen_full.py" line="857" column="1" bodyfile="AirPassengerscode_doxygen_full.py" bodystart="857" bodyend="1256"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="AirPassengerscode_doxygen_full.py" line="1" column="1"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,106 @@
+\chapter{\textcolor{blue}{Running the Forecast}}
+\label{chap:running-forecast}
+
+After you have uploaded your data, selected your airport, and set the forecast date, it’s time to run the forecast. This section guides you step-by-step on how to generate the passenger forecast and what to expect.
+
+\section*{Locating the “Run Forecast” Button}
+
+
+On the dashboard, look for a prominent button labeled:
+
+\begin{tcolorbox}[colback=green!10, colframe=green!40, boxrule=0.7pt]
+	\texttt{Run Forecast}
+\end{tcolorbox}
+
+This button is usually located near the data input fields or date selectors.
+
+\section*{How to Run the Forecast}
+
+\begin{enumerate}
+	\item Confirm that you have selected an airport (or “All” for a national forecast).
+	\item Make sure you have set the correct forecast year and month.
+	\item Click the \textbf{Run Forecast} button.
+\end{enumerate}
+
+\section*{What Happens After You Click “Run Forecast”}
+
+\begin{itemize}
+	\item The tool will process your historical data using the SARIMA forecasting model.
+	\item Depending on the size of your dataset and your computer’s speed, this may take a few seconds.
+	\item Once the calculation is complete, the forecast results will be displayed on the dashboard.
+\end{itemize}
+
+\section*{Understanding the Response Time}
+
+\begin{itemize}
+	\item Small datasets typically process very quickly (under 5 seconds).
+	\item Large datasets with many years and airports may take longer.
+	\item If the tool seems unresponsive for more than a minute, check your data or restart the application.
+\end{itemize}
+
+\section*{What You Will See After Running the Forecast}
+
+\begin{itemize}
+	\item A forecast chart will appear, showing predicted passenger numbers.
+	\item Numerical forecast values will be displayed below or beside the chart.
+	\item Optional forecast details such as confidence intervals may also be shown.
+\end{itemize}
+
+\section*{Troubleshooting Common Issues}
+
+\begin{itemize}
+	\item \textbf{No Output or Blank Screen:} Ensure your data is properly cleaned and formatted.
+	\item \textbf{Error Messages:} Review the message for guidance and check your selections.
+	\item \textbf{Long Processing Times:} Try reducing data size or closing other applications.
+\end{itemize}
+
+\section*{Next Step: Understanding the Forecast Chart}
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.8\textwidth]{C:/Users/lavan/OneDrive/Documents/GitHub/BA25-03-Time-Series/ManualStreamLitGUI/General/ForeCast.png}
+	\caption{Forecast Result Display}
+	\label{fig:ForeCastResult}
+\end{figure}
+
+With the forecast generated, the next section will explain how to read and interpret the forecast chart, including key terms like confidence intervals and trend lines.
+
+
+
+
+	
+    Charts are not displaying correctly
+	\begin{itemize}
+		\item Check that all files (especially image/chart files) are kept in the same folder as the HTML file.
+		\item Avoid renaming or moving files inside the dashboard folder.
+		\item Refresh your browser (\texttt{Ctrl + R} or \texttt{F5}) to reload the content.
+	\end{itemize}
+	
+    Tabs or buttons are unresponsive:
+	\begin{itemize}
+		\item Ensure you are using a modern browser.
+		\item Try reopening the dashboard in a different browser.
+		\item Clear your browser cache and refresh the page.
+	\end{itemize}
+	
+	Charts are outdated or showing old data:
+	\begin{itemize}
+		\item Forecasts are based on previously processed data.
+		\item If you need updated forecasts, contact your analytics or data team for the latest version of the portal.
+	\end{itemize}
+	
+	File appears blank or frozen:
+	\begin{itemize}
+		\item Try closing the browser and reopening the file.
+		\item Restart your computer and try again.
+		\item Check with your IT support to ensure the file is not blocked by system restrictions.
+	\end{itemize}
+
+
+If none of these solutions work, we recommend contacting your team’s designated support contact or IT helpdesk for further assistance.
+
+
+
+
+
+
+

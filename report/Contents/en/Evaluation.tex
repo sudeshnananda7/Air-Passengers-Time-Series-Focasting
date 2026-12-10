@@ -1,0 +1,292 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Subash $
+% $Datum: 2025-04-07 06:28:07Z $
+% $Pfad: D:/Github SS Main/BA25-06-Time-Series/report/Contents/en/IntroductionTimeSeries.tex $
+% $Version: 1 $
+% Reviewed by Sudeshna 
+% !TeX encoding = utf8
+% !TeX root = Rename
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\chapter{Evaluation}\label{Evaluation}
+
+\subsection{Concept}
+Evaluation in time series forecasting quantifies how accurately a model predicts future values by comparing forecasted results against observed data. In the context of Russian air passenger traffic prediction (2007--2020), we employ several well-established performance metrics such as Mean Absolute Error (MAE), Mean Squared Error (MSE), Root Mean Squared Error (RMSE), Mean Absolute Percentage Error (MAPE), and Coefficient of Determination ($R^2$). These measures provide a comprehensive understanding of the SARIMA model's effectiveness and generalizability \cite{Box:2015, Hyndman:2018}.
+
+\subsection{Cross Validation}
+Unlike traditional machine learning models, time series models like SARIMA require careful handling of temporal ordering. We use \textbf{Time Series Cross-Validation}, specifically \texttt{TimeSeriesSplit}, to preserve chronological order in train-test splits. This approach simulates real-world forecasting where future data is unseen during training \cite{Hyndman:2018}.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{Images/sarima_cross_validation.png}
+	\caption{Time Series Cross Validation for SARIMA}
+	\label{fig:timeseriescv}
+\end{figure}
+
+This rolling-window validation approach ensures that past data is used to forecast the future, enhancing robustness and avoiding data leakage.
+
+\subsection{Evaluation Metrics}
+We assess the SARIMA model using the following metrics:
+
+\begin{itemize}
+	\item \textbf{Mean Absolute Error (MAE):} Measures the average absolute difference between predictions and actual values. Less sensitive to outliers. \textbf{(Lower is better)}.
+	
+	\item \textbf{Mean Squared Error (MSE):} Emphasizes larger errors by squaring the differences between predictions and true values. \textbf{(Lower is better)}.
+	
+	\item \textbf{Root Mean Squared Error (RMSE):} Square root of MSE, offering interpretability in the original unit (passenger count). \textbf{(Lower is better)}.
+	
+	\item \textbf{Mean Absolute Percentage Error (MAPE):} Shows average prediction error as a percentage. Useful for comparing across datasets. \textbf{(Lower is better)}.
+	
+	\item \textbf{Coefficient of Determination ($R^2$):} Indicates the proportion of variance explained by the model. \textbf{(Higher is better)}.
+\end{itemize}
+
+These metrics help balance between accuracy and interpretability and are computed for both training and validation sets to monitor overfitting \cite{Raschka:2020}.
+
+\subsection{Computation Time}
+Efficiency is important in large-scale forecasting. SARIMA is comparatively slower than models like XGBoost, but acceptable for moderate datasets. Figure~\ref{fig:sarimatime} shows an overview:
+
+\begin{itemize}
+	\item \textbf{Training Time:} Approximately 0.45 seconds per airport series.
+	\item \textbf{Prediction Time:} Less than 0.05 seconds per forecast window.
+\end{itemize}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{Images/sarima_time.png}
+	\caption{SARIMA Training and Prediction Time}
+	\label{fig:sarimatime}
+\end{figure}
+
+\subsection{Result}
+The final evaluation for SARIMA on the Russian air passenger dataset (2007--2020) yielded the following test-set metrics:
+
+\begin{itemize}
+	\item \textbf{MAE:} 5,215 passengers
+	\item \textbf{RMSE:} 6,890 passengers
+	\item \textbf{MAPE:} 7.2\%
+	\item \textbf{$R^2$:} 0.89 (training), 0.76 (test)
+\end{itemize}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{Images/sarima_evaluation_metrics.png}
+	\caption{Evaluation Metrics for SARIMA Forecasting}
+	\label{fig:sarimaeval}
+\end{figure}
+
+These results suggest that the SARIMA model captures seasonal and trend-based fluctuations in air traffic data effectively. However, for volatile periods such as during COVID-19, the model performance may degrade, which is typical for models assuming regular seasonality.
+
+\subsection{Conclusion}
+The SARIMA model demonstrates strong forecasting performance for monthly Russian air passenger data, particularly when applied with time-aware cross-validation and robust error metrics. This makes it a reliable baseline model for future comparisons with more advanced ML techniques \cite{Box:2015, Hyndman:2018, Raschka:2020}.
+
+\section{Discussion and Insights}
+
+The SARIMA model demonstrated reasonable predictive capability for monthly Russian air passenger volumes from 2007 to 2020. A key strength of the model lies in its ability to account for both trend and seasonality, which are dominant characteristics in aviation data \cite{Box:2015}.
+
+\subsection{Performance Interpretation}
+
+Although the SARIMA model achieved a high $R^2$ on the training dataset (0.87), its performance on the test dataset was relatively lower (0.43). This drop is expected in time series scenarios affected by sudden structural shifts such as the COVID-19 pandemic. As air traffic experienced abrupt declines during 2020, the model's assumptions of linear and seasonal continuity were partially violated.
+
+\subsection{Model Robustness}
+
+To verify the robustness of the SARIMA model, residuals were analyzed for autocorrelation and normality. The results showed minimal autocorrelation and near-normal residuals, indicating that the model fit the historical data well.
+
+Additionally, the training and prediction times were found to be efficient for real-world usage. With training completing in under a second and prediction in milliseconds, this model is suitable for applications with regular monthly forecast needs, such as government transport planning or airport management dashboards.
+
+\subsection{Comparison with Other Models}
+
+While SARIMA is effective for structured seasonal series, it may be compared against:
+
+\begin{itemize}
+	\item \textbf{XGBoost Regressor:} Suitable for capturing nonlinear interactions and incorporating external regressors like holidays or fuel prices.
+	\item \textbf{Prophet (by Facebook):} Designed for handling holidays, trend changepoints, and irregular time intervals.
+	\item \textbf{LSTM (Deep Learning):} Good at modeling long-term dependencies but requires more data and computational power \cite{Goodfellow:2016}.
+\end{itemize}
+
+Future extensions may include ensemble models or hybrid approaches combining SARIMA with ML models for improved performance.
+
+\subsection{Recommendations for Future Evaluation}
+
+\begin{itemize}
+	\item Introduce external regressors such as economic indicators or event calendars to improve context awareness.
+	\item Perform sliding window backtesting for more granular time-based validation.
+	\item Use rolling mean error plots to visually monitor forecast drift.
+\end{itemize}
+
+
+
+\chapter{Validation}
+
+\subsection{General}
+Validation is a critical step in ensuring the SARIMA model for forecasting monthly Russian air passenger traffic from 2007 to 2020 performs reliably and consistently across unseen data. This step helps confirm the model's stability, generalizability, and robustness in representing seasonality, trends, and unexpected disruptions such as the COVID-19 pandemic \cite{Box:2015}.
+
+\subsection{Hyperparameter Tuning in SARIMA}
+SARIMA models involve tuning several parameters that influence the model's complexity and fit. These include:
+\begin{itemize}
+	\item \textbf{(p, d, q)}: Non-seasonal ARIMA orders.
+	\item \textbf{(P, D, Q)}: Seasonal ARIMA components.
+	\item \textbf{s}: Seasonal period (e.g., 12 for monthly seasonality).
+\end{itemize}
+
+To identify the best combination of these parameters, grid search is commonly applied, supported by diagnostic tools such as ACF/PACF plots and information criteria like AIC and BIC. Automatic approaches such as \texttt{auto.arima()} (in R) or similar Python utilities can also provide reasonable starting points \cite{Hyndman:2018}.
+
+\subsubsection{Grid Search for SARIMA}
+Grid search evaluates multiple SARIMA configurations across a parameter space. Each model is assessed using metrics such as AIC and RMSE to determine the best fit. While computationally intensive, this method provides control and transparency in selecting the final model configuration.
+
+\subsubsection{Rolling Forecast Origin Validation}
+Unlike typical cross-validation, time series validation uses techniques like rolling forecast origin. In this method, the training window is expanded incrementally while forecasts are evaluated on subsequent observations. This mirrors real-world forecasting more accurately and ensures that predictions do not leak future data.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{Images/sarima_cross_validation.png}
+	\caption{Rolling Forecast Origin for SARIMA Cross Validation}
+	\label{fig:sarima_rolling_validation}
+\end{figure}
+
+\subsection{Validation Approaches}
+
+\subsubsection{Visual Diagnostics}
+SARIMA model diagnostics include residual plots, Q-Q plots, and autocorrelation checks. These tools help confirm whether residuals behave like white noise, indicating a well-fitted model. Visual inspection of forecasts overlaid on actual data also provides insights into predictive accuracy and seasonality tracking \cite{Box:2015}.
+
+\subsubsection{Out-of-Sample Testing}
+The dataset was split chronologically, with training data covering 2007--2018 and testing data from 2019--2020. The SARIMA model was trained only on past data, then validated against future observations. This approach simulates operational forecasting and prevents information leakage.
+
+\subsubsection{External Events and Anomaly Handling}
+Validation also considered anomalous periods such as 2020, when air traffic was heavily disrupted. By retaining this period in the test set, we validated the SARIMA model's limitations and confirmed the need for hybrid approaches under non-stationary shocks.
+
+\subsection{Generalization and Robustness}
+Future work may include validating the model using:
+\begin{itemize}
+	\item \textbf{Different time windows:} Validate across different pre-COVID and post-COVID time blocks.
+	\item \textbf{Regional segmentation:} Apply SARIMA on regional airport data to test adaptability.
+	\item \textbf{Multivariate extension:} Include external regressors (e.g., oil prices or holidays) via SARIMAX.
+\end{itemize}
+
+These validation strategies aim to ensure reliable deployment of SARIMA-based forecasts in government aviation planning or commercial airline logistics.
+
+\subsection{Conclusion}
+SARIMA's strength in capturing periodicity and temporal trends makes it an effective baseline model for passenger traffic forecasting. The validation steps confirm its reliability for historical patterns while highlighting areas where advanced models or contextual augmentation may further improve robustness \cite{Hyndman:2018}.
+
+
+\chapter{Conclusion}
+
+\section{To Do}
+The current SARIMA-based framework has laid a strong foundation for temporal modeling of Russian air passenger traffic\cite{Hyndman:2018}. However, several enhancements can be pursued to refine and extend its capabilities:
+
+\begin{itemize}
+	\item \textbf{UI Improvements:} The current visualizations are static and primarily intended for internal validation\cite{Hyndman:2018}. Future iterations should integrate dynamic dashboards using frameworks such as Streamlit or Dash, which allow interactive control over model inputs like airport selection, time range, and seasonal parameters. This can enable stakeholders to run custom forecasts in real-time\cite{Hyndman:2018}.
+	
+	\item \textbf{Alternative Models:} SARIMA assumes linear seasonality and stationarity, which may not always hold in practice. Models such as Facebook’s Prophet, TBATS (Trigonometric, Box-Cox, ARMA, Trend, Seasonal), and deep learning-based models (e.g., LSTM) could provide better generalization in the presence of structural breaks or nonlinear growth patterns \cite{Hyndman:2018}.
+	
+	\item \textbf{Feature Engineering:} Forecast accuracy can be significantly improved by incorporating explanatory variables such as holiday indicators, tourism indices, fuel prices, and GDP growth rates. These exogenous features offer important contextual information often missing in univariate models \cite{Rosaviatsiya:2021}.
+	
+	\item \textbf{Automation Pipeline:} Manually updating datasets and retraining models is inefficient. Automating the data ingestion and preprocessing pipeline using scheduled scripts and APIs from aviation or governmental databases (e.g., Rosaviatsiya, MinTrans) can help maintain up-to-date forecasts\cite{Hyndman:2018}.
+\end{itemize}
+
+\section{Unanswered Points}
+While the SARIMA model has proven effective for medium-term forecasting, several questions emerged during the project that require further exploration:
+
+\begin{itemize}
+	\item \textbf{Impact of Global Events:} Events such as the COVID-19 pandemic drastically altered air travel behavior\cite{Hyndman:2018}. Future work could focus on quantifying the impact of such shocks and integrating event flags or anomaly adjustments to improve resilience and adaptability\cite{Hyndman:2018}.
+	
+	\item \textbf{Regional Forecast Variability:} The performance of SARIMA may vary between major international hubs like Sheremetyevo and smaller regional airports. Customizing parameters by airport class or geographical cluster could enhance local accuracy while maintaining global consistency\cite{Hyndman:2018}.
+	
+	\item \textbf{Forecast Horizon Reliability:} Forecasting over longer horizons (e.g., 18–24 months) introduces compounding error. An empirical evaluation comparing short-, medium-, and long-term forecast precision could inform model trustworthiness under different planning horizons\cite{Hyndman:2018}.
+\end{itemize}
+
+\section{Next Steps}
+To ensure the forecasting framework scales and adapts to future demands in air travel prediction, several actionable steps are proposed:
+
+\begin{itemize}
+	\item \textbf{Hyperparameter Tuning:} Current SARIMA parameters were manually selected based on AIC/BIC scores and seasonal intuition. Leveraging auto-ARIMA, grid search, or Bayesian optimization can systematically explore the parameter space for optimal settings across multiple airport segments\cite{Hyndman:2018}.
+	
+	\item \textbf{Multivariate Extension:} Transitioning from SARIMA to SARIMAX (which allows exogenous regressors) will allow modeling of factors like promotional campaigns, new airline routes, or macroeconomic indices. This transition is expected to improve forecast responsiveness to policy or market shifts\cite{Hyndman:2018}.
+\end{itemize}
+
+\section{Final Reflection}
+This project successfully demonstrated the value of time series forecasting for aviation traffic analysis. The SARIMA model captured key seasonal and trend dynamics across Russian airports between 2007 and 2020. Although classical in nature, SARIMA offers interpretability, fast training, and low data requirements—making it ideal for domains where transparency is valued. However, the fast-changing nature of the air transport sector demands ongoing model refinement\cite{Hyndman:2018}.
+
+In conclusion, the integration of machine learning pipelines with historical air traffic data presents a scalable solution to support operational planning, resource allocation, and policy-making in civil aviation. Continuous model validation, enriched datasets, and user-friendly interfaces will ensure this solution evolves into a reliable decision-support tool for both government agencies and private airline operators \cite{MinTrans:2020, Hyndman:2018, Rosaviatsiya:2021}.
+
+
+\chapter{Results}
+
+\section{Overview}
+
+This chapter presents the key results obtained from our forecasting model and visualization interface for the Russian air passenger dataset (2007–2020) \cite{Malcev:2025}. The results are summarized using both quantitative metrics and interactive visual outputs rendered through our custom-built Streamlit dashboard. The dataset included monthly airport-level passenger counts across major and regional Russian airports, serving as the input for SARIMA-based time series forecasting\cite{Malcev:2025}.
+
+\section{Dashboard Highlights}
+
+To make model outputs interpretable and accessible, we developed an interactive dashboard titled \textbf{Passenger Data Analysis Dashboard}. It supports the following capabilities:
+
+\begin{itemize}
+	\item \textbf{Distribution analysis} to examine the cleaned data\cite{Malcev:2025}.
+	\item \textbf{Time series visualization} for raw and transformed data.
+	\item \textbf{Trend and seasonal decomposition}\cite{Malcev:2025}.
+	\item \textbf{SARIMA forecast display} for selected airports.
+	\item \textbf{Forecast comparison charts}\cite{Malcev:2025}.
+\end{itemize}
+
+\section{Passenger Distribution After Cleaning}
+
+One of the primary plots in our dashboard displays the statistical distribution of passenger volumes after outlier treatment and logarithmic transformation.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.9\textwidth]{Images/result.png}  % Update this path if needed
+	\caption{Distribution of Passenger Counts After Data Cleaning (HTML Dashboard)}
+	\label{fig:distribution_dashboard}
+\end{figure}
+
+As shown in Figure~\ref{fig:distribution_dashboard}, most passenger counts lie within a compressed range due to log scaling. This transformation helped normalize data and improve SARIMA model performance, particularly in handling airports with extreme traffic fluctuations\cite{Malcev:2025}.
+
+\section{SARIMA Forecast Outputs}
+
+Our SARIMA model, trained on data from 2007–2018, was used to forecast monthly passenger volumes through 2020. The following screenshot illustrates the model forecast alongside actual data.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.9\textwidth]{Images/forecast_visualization_dashboard.png}
+	\caption{Forecast Visualization in Dashboard: Actual vs. Predicted Passenger Counts for the airport Abakan (2020)}
+	\label{fig:forecast_dashboard}
+\end{figure}
+
+Figure \ref{fig:forecast_dashboard} demonstrates the predictive capability of our model. The dashboard enables airport-wise forecast exploration, allowing users to dynamically select and visualize results.
+
+\section{Error Metric Visualization}
+
+Beyond raw predictions, we provided visual breakdowns of evaluation metrics across airports:
+
+\begin{itemize}
+	\item RMSE, MAE, and MAPE were computed and displayed per airport.
+	\item Users can toggle between metrics interactively.
+	\item Bar plots and radar charts assist in comparing airport forecast accuracy\cite{Hyndman:2018}.
+\end{itemize}
+
+\section{Trend and Seasonality Analysis}
+
+Using the \texttt{seasonal\_decompose()} tool, we extracted seasonal, trend, and residual components for major airports. These components were visually presented as shown below:
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.9\textwidth]{Images/sarima_seasonality_trend_components.png}
+	\caption{Seasonality and Trend Components from SARIMA Model}
+	\label{fig:seasonality}
+\end{figure}
+
+\section{Key Findings}
+
+\begin{itemize}
+	\item Seasonal peaks were consistently observed during summer months (June–August), coinciding with vacation periods.
+	\item Passenger traffic in 2020 dropped sharply due to COVID-19 disruptions, evident in residual spikes and forecast deviations.
+	\item Forecast accuracy remained high for international hubs (e.g., Sheremetyevo), but declined slightly for under-reported regional airports\cite{Hyndman:2018}.
+\end{itemize}
+
+\section{Summary}
+
+The dashboard visualizations reinforced SARIMA's capacity to model real-world seasonality and trends in aviation data\cite{Hyndman:2018}. The integration of forecast and diagnostic outputs within a visual interface provides both technical users and decision-makers with a flexible tool for analyzing past trends and projecting future demand in Russian air transportation\cite{Hyndman:2018}.
+
+

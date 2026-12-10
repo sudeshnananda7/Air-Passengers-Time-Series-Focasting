@@ -1,0 +1,436 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Sudeshna $
+% $Datum: 2025-04-07 06:28:07Z $
+% $Pfad: D:/Github SS Main/BA25-06-Time-Series/report/Contents/en/IntroductionTimeSeries.tex $
+% $Version: 1 $
+%
+% !TeX encoding = utf8
+% !TeX root = Rename
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\chapter{Algorithm Data Mining}\label{DM}
+\section{description}
+The project uses the Seasonal AutoRegressive Integrated Moving Average (SARIMA) model to forecast monthly airline passenger numbers\cite{Korstanje:2021}. SARIMA is an extension of the ARIMA model that explicitly supports univariate time series data with a seasonal component. It is denoted as \textbf{SARIMA(p, d, q)(P, D, Q, s)}, where the uppercase parameters refer to the seasonal components and $s$ is the periodicity (typically 12 for monthly data with yearly seasonality) \cite{Korstanje:2021}.
+
+The algorithm begins with \textit{data preprocessing}. The AirPassengers dataset, which contains monthly airline passenger counts from 2007 to 2020, is loaded\cite{Hyndman:2018}. The \texttt{Month} column is converted to a datetime object and set as the index, making the DataFrame suitable for time series modeling. Visualization is performed to inspect trends and seasonality—important steps since SARIMA assumes the presence of such structures in the data \cite{Hyndman:2018}.
+
+Next, a \textit{seasonal decomposition} is conducted using the \texttt{seasonal\_decompose} function\cite{Hyndman:2018}. This operation separates the series into trend, seasonal, and residual components. It reveals a clear upward trend and a strong seasonal cycle of 12 months, which justifies the choice of a SARIMA model over simpler ARIMA or exponential smoothing methods \cite{Hyndman:2018}.
+
+The \textit{stationarity} of the time series is then tested using the Augmented Dickey-Fuller (ADF) test. Stationarity, which means constant mean and variance over time, is a critical assumption for ARIMA-family models\cite{Korstanje:2021}. If the ADF test fails to reject the null hypothesis (p-value $>$ 0.05), differencing is required \cite{Korstanje:2021}. In this case, first-order differencing ($d=1$) and seasonal differencing ($D=1$) with a lag of 12 are applied to remove trend and seasonality, respectively.
+
+The algorithm then uses \textit{grid search} to find the optimal parameters for the SARIMA model. A brute-force loop iterates through a predefined range of parameters for $(p, d, q)$ and $(P, D, Q)$. For each parameter set, the SARIMA model is fitted using the \texttt{SARIMAX} class from the \texttt{statsmodels} library\cite{Korstanje:2021}. Forecasts are generated for the test period (year 2007), and the \textit{R\textsuperscript{2} score} is calculated to measure the model’s predictive power. R\textsuperscript{2} evaluates the proportion of the variance in the actual values that is predictable from the forecasted values; higher values indicate better model fit \cite{Korstanje:2021, Hyndman:2018}.
+
+This approach aligns with the \textit{Hyndman–Khandakar algorithm} for automatic ARIMA modeling, which combines unit root testing for differencing and information criteria (like AIC/BIC) for parameter selection \cite{Hyndman:2018}. Although the code does not directly use \texttt{auto\_arima}, the grid search mimics its strategy by evaluating model performance over a range of parameters.
+
+After selecting the best-performing model based on the R\textsuperscript{2} score, it is re-trained on the entire training dataset\cite{Korstanje:2021}. This final model is then used to forecast future passenger numbers for the next 12 months. The forecasts are visualized alongside the training and test data, and the resulting plot provides visual validation of model accuracy. This form of \textit{backtesting}—fitting on the training data and evaluating on a hold-out set—is recommended for ensuring model generalizability and avoiding overfitting \cite{Korstanje:2021, Hyndman:2018}.
+
+Model residuals are also examined. Good residuals should resemble white noise, meaning no autocorrelation and zero mean. This indicates that the model has captured all available structure in the data and that the residuals represent purely random noise \cite{Hyndman:2018}.
+
+Overall, the algorithm integrates multiple steps of the forecasting process: data inspection, decomposition, stationarity testing, model tuning, fitting, validation, and evaluation. These align with formal methodologies for developing statistical forecasting models as laid out by \cite{Hyndman:2018} and \cite{Korstanje:2021}. The SARIMA model is appropriate for this dataset due to its clear trend and seasonality, and the implemented algorithm ensures model robustness through thorough validation and systematic selection procedures.
+
+
+\noindent
+\begin{tikzpicture}[
+		node distance=1.4cm,
+		every node/.style={font=\sffamily},
+		startstop/.style={rectangle, draw=cyan!50!black, fill=cyan!20, rounded corners, minimum width=3.8cm, minimum height=1.1cm, align=center},
+		process/.style={rectangle, draw=blue!50, fill=blue!10, minimum width=4.5cm, minimum height=1cm, align=center},
+		decision/.style={diamond, draw=orange!70, fill=orange!10, aspect=2, minimum width=3.6cm, inner sep=1pt, align=center},
+		arrow/.style={->, thick},
+		cloud/.style={draw=gray!60, fill=gray!20, cloud, cloud puffs=10, minimum width=3cm, align=center}
+		]
+		
+		% Nodes
+		\node[startstop] (load) {📁 Load Airline Data};
+		\node[process, below=of load] (visual) {📊 Visualize Trend \& Seasonality};
+		\node[process, below=of visual] (decomp) {🔍 Seasonal Decompose};
+		\node[process, below=of decomp] (adf) {🧪 ADF Test for Stationarity};
+		\node[decision, below=of adf] (stationary) {Stationary?};
+		\node[process, right=3.5cm of stationary] (diff) {🔁 Apply Differencing};
+		\node[process, below=of stationary] (grid) {📐 Grid Search for SARIMA(p,d,q)};
+		\node[process, below=of grid] (fit) {🛠️ Fit Best Model};
+		\node[process, below=of fit] (r2) {📏 Evaluate with R\textsuperscript{2}};
+		\node[process, below=of r2] (forecast) {🔮 Forecast Next 12 Months};
+		\node[startstop, below=of forecast] (end) {🏁 Done};
+		
+		% Arrows
+		\draw[arrow] (load) -- (visual);
+		\draw[arrow] (visual) -- (decomp);
+		\draw[arrow] (decomp) -- (adf);
+		\draw[arrow] (adf) -- (stationary);
+		\draw[arrow] (stationary) -- node[above]{Yes} (grid);
+		\draw[arrow] (grid) -- (fit);
+		\draw[arrow] (fit) -- (r2);
+		\draw[arrow] (r2) -- (forecast);
+		\draw[arrow] (forecast) -- (end);
+		
+		\draw[arrow] (stationary.east) -- node[above]{No} (diff.west);
+		\draw[arrow] (diff.south) -- ++(0,-1.2) -| (adf.east);
+		
+	\end{tikzpicture}
+	
+\captionof{figure}{SARIMA Forecasting Pipeline}
+\label{fig: Sarima_pipeline}
+
+\section{applications}
+The SARIMA (Seasonal AutoRegressive Integrated Moving Average) algorithm is applied in this project to forecast monthly air passenger traffic, based on historical data from 2007 to 2020. The dataset exhibits strong seasonal patterns (yearly cycles) and a clear upward trend, making SARIMA particularly suitable due to its ability to handle both trend and seasonality in time series forecasting\cite{Hyndman:2018}.
+
+\subsection*{Step-by-Step Application}
+
+\textbf{1. Data Loading and Preprocessing} \\
+The \texttt{AirPassengers} dataset is imported and cleaned. The \texttt{Month} column is converted to a datetime object and set as the index to enable time series operations\cite{Hyndman:2018}. The dataset is then split into a training set (up to 2009) and a test set (2020) to evaluate the forecasting performance\cite{Hyndman:2018}.
+
+\textbf{2. Visual Inspection and Decomposition} \\
+A line plot of the data reveals a strong seasonal pattern repeating every 12 months\cite{Hyndman:2018}. A seasonal decomposition is performed using additive decomposition, which separates the series into trend, seasonal, and residual components. This helps confirm that SARIMA is a good candidate, as both trend and seasonality are present \cite{Hyndman:2018}.
+
+\textbf{3. Stationarity Testing} \\
+The Augmented Dickey-Fuller (ADF) test is used to check for stationarity. Since the original data is non-stationary (due to trend and seasonality), first-order differencing and seasonal differencing (with a lag of 12) are applied. These transformations help stabilize the mean and variance of the series over time, a necessary step before fitting ARIMA-type models \cite{Korstanje:2021}.
+
+\textbf{4. Model Identification via Grid Search} \\
+The algorithm performs a manual grid search over a range of parameters:
+\begin{itemize}
+	\item Non-seasonal: \texttt{(p, d, q)}
+	\item Seasonal: \texttt{(P, D, Q)} with a seasonal period of 12
+\end{itemize}
+For each combination, the SARIMAX model (from the \texttt{statsmodels} library) is trained on the training data. The performance is evaluated using the R\textsuperscript{2} score on the test set, which quantifies how well the model predicts unseen data. The parameter combination that yields the highest R\textsuperscript{2} is selected as the final model \cite{Hyndman:2018}.
+
+\textbf{5. Model Training and Forecasting} \\
+The best model is retrained on the full training data, and forecasts are generated for the 12 months in the test set (2020)\cite{Hyndman:2018}. These forecasts are then plotted alongside the actual test values and training data to visually compare the predicted and actual values. The resulting R\textsuperscript{2} score provides a quantitative measure of accuracy\cite{Hyndman:2018}.
+
+\textbf{6. Residual Diagnostics} \\
+After model fitting, residuals are examined to ensure there is no remaining autocorrelation and that they resemble white noise. This step confirms that the model has captured all predictable structure in the data \cite{Hyndman:2018}.
+
+
+This application of SARIMA provides a robust and interpretable approach to time series forecasting in real-world settings where seasonal cycles and long-term trends coexist\cite{Hyndman:2018}. The method is highly applicable to domains like transportation, retail demand, energy consumption, and financial time series—anywhere time-indexed data exhibit periodic behavior\cite{Hyndman:2018}.
+
+\noindent
+\begin{center}
+\begin{tikzpicture}[
+	node distance=0.5cm,
+	every node/.style = {font=\sffamily},
+	startstop/.style = {rectangle, draw=cyan!60!black, fill=cyan!20, 
+		rounded corners, minimum width=4.2cm, minimum height=1.1cm, align=center},
+	process/.style   = {rectangle, draw=blue!50, fill=blue!10, 
+		minimum width=5.2cm, minimum height=1cm, align=center},
+	arrow/.style     = {->, thick}
+	]
+	
+	% Nodes
+	\node[startstop] (start) {Data Loading\\and Preprocessing};
+	\node[process, below=of start] (visual) {Visual Inspection\\and Decomposition};
+	\node[process, below=of visual] (stationarity) {Stationarity Testing\\(ADF, differencing)};
+	\node[process, below=of stationarity] (gridsearch) {Model Identification\\via Grid Search};
+	\node[process, below=of gridsearch] (train) {Model Training\\and Forecasting};
+	\node[process, below=of train] (diagnostics) {Residual Diagnostics};
+	\node[startstop, below=of diagnostics] (end) {Ready to Deploy};
+	
+	% Arrows
+	\draw[arrow] (start) -- (visual);
+	\draw[arrow] (visual) -- (stationarity);
+	\draw[arrow] (stationarity) -- (gridsearch);
+	\draw[arrow] (gridsearch) -- (train);
+	\draw[arrow] (train) -- (diagnostics);
+	\draw[arrow] (diagnostics) -- (end);
+	
+\end{tikzpicture}
+
+\bigskip
+\textbf{Figure:} Step-by-step SARIMA forecasting pipeline.
+\end{center}
+
+\section{relevance}
+
+In the broader field of data mining, which involves extracting meaningful patterns, structures, and knowledge from large datasets, the SARIMA (Seasonal AutoRegressive Integrated Moving Average) algorithm plays a specialized but highly significant role in the domain of \textbf{temporal data mining}\cite{Hyndman:2018}. While many data mining algorithms focus on classification, clustering, association rules, and anomaly detection, SARIMA is specifically designed for \textbf{forecasting time-dependent data}, making it a valuable tool for analyzing and predicting future trends in time series\cite{Hyndman:2018}.
+
+Unlike many conventional data mining techniques that assume independent and identically distributed (i.i.d.) data, SARIMA explicitly models \textbf{temporal dependence and seasonality}, which are essential features of sequential data\cite{Hyndman:2018}. This distinction is crucial because many real-world datasets --- such as sales transactions, web traffic, sensor readings, and financial data --- are time-ordered and influenced by historical values. In such cases, applying static data mining methods may overlook key patterns that SARIMA can capture through its autoregressive, moving average, and seasonal differencing components\cite{Hyndman:2018}.
+
+SARIMA’s contribution to data mining lies in its ability to:
+\begin{itemize}
+	\item \textbf{Discover temporal patterns} in historical data (e.g., weekly, monthly, seasonal trends),\cite{Hyndman:2018}
+	\item \textbf{Model time-based dependencies} that affect future outcomes,
+	\item \textbf{Forecast future values} with quantified uncertainty, which is valuable for decision support systems,
+	\item \textbf{Enhance predictive modeling} when combined with other mining techniques such as regression trees, neural networks, or ensemble models\cite{Hyndman:2018}.
+\end{itemize}
+
+Furthermore, SARIMA can serve as a \textbf{baseline or benchmark} model in time series prediction tasks within a data mining pipeline\cite{Hyndman:2018}. For example, before applying more complex or black-box models such as LSTM (Long Short-Term Memory) networks or gradient boosting, practitioners often implement SARIMA to assess how much predictive power can be achieved through interpretable statistical modeling. Its explainability offers a contrast to opaque machine learning models, allowing domain experts to understand the factors influencing changes in the data\cite{Hyndman:2018}.
+
+In practical data mining applications --- such as \textbf{retail analytics}, \textbf{financial forecasting}, \textbf{transportation planning}, and \textbf{resource allocation} --- SARIMA supports:
+\begin{itemize}
+	\item Demand forecasting (e.g., product sales, passenger numbers),\cite{Hyndman:2018}
+	\item Capacity planning (e.g., server load, staffing needs),
+	\item Anomaly detection (when residuals deviate from expected behavior),
+	\item Integration with business intelligence systems to improve automated decision-making\cite{Hyndman:2018}.
+\end{itemize}
+
+In conclusion, while SARIMA is not a general-purpose data mining algorithm, it is highly relevant within the \textbf{time series subdomain of data mining}\cite{Hyndman:2018}. It provides rigorous statistical tools for uncovering and forecasting structured temporal patterns, making it essential for predictive analytics where time is a key dimension. By bridging the gap between traditional statistics and modern data mining, SARIMA enriches the overall toolkit for temporal knowledge discovery\cite{Hyndman:2018}.
+
+\section{hyperparameters}
+The SARIMA model is defined by the notation:
+\[
+\text{SARIMA}(p, d, q)(P, D, Q)_s
+\]
+Each of these terms is a hyperparameter that must be either manually set or selected using grid search or an automated process like the Hyndman-Khandakar algorithm. Here's a breakdown of each component:
+
+\subsection*{Non-seasonal Hyperparameters}
+
+\begin{itemize}
+	\item \textbf{\(p\)} – Non-seasonal autoregressive order: Number of lag observations included in the model. Controls how many past values are used to predict the current value. Typically determined using PACF plots or grid search \cite{Hyndman:2018, Korstanje:2021}.
+	
+	\item \textbf{\(d\)} – Degree of non-seasonal differencing: Number of times the data is differenced to achieve stationarity. Usually set to 1 for trending data and determined using unit root tests like the ADF test \cite{Hyndman:2018}.
+	
+	\item \textbf{\(q\)} – Non-seasonal moving average order: Number of lagged forecast errors included in the prediction equation. Helps capture short-term noise patterns \cite{Korstanje:2021}.
+\end{itemize}
+
+\subsection*{Seasonal Hyperparameters}
+
+\begin{itemize}
+	\item \textbf{\(P\)} – Seasonal autoregressive order: Analogous to \(p\), but at seasonal lags (e.g., 12 months ago). Captures seasonal dependencies \cite{Hyndman:2018}.
+	
+	\item \textbf{\(D\)} – Degree of seasonal differencing: Number of seasonal differences applied (e.g., differencing at lag 12 for monthly data). Ensures seasonal stationarity \cite{Hyndman:2018}.
+	
+	\item \textbf{\(Q\)} – Seasonal moving average order: Number of seasonal forecast errors to include in the model. Useful for modeling seasonal noise \cite{Korstanje:2021}.
+\end{itemize}
+
+\subsection{Periodicity Hyperparameter}
+
+\begin{itemize}
+	\item \textbf{\(s\)} – Seasonal periodicity: Length of the seasonal cycle (e.g., \(s = 12\) for monthly data with yearly seasonality) \cite{Hyndman:2018}.
+\end{itemize}
+
+\section{Hyperparameter Selection Approach in the Project}
+
+The forecasting project implemented a Seasonal AutoRegressive Integrated Moving Average (SARIMA) model to predict monthly airline passenger counts\cite{Hyndman:2018}. Selecting the right hyperparameters for a SARIMA model is a critical step because these values determine how well the model captures the underlying structure of the time series, including trend, seasonality, and residual noise.
+
+The project followed a manual grid search approach to determine the optimal set of SARIMA hyperparameters. Below is a step-by-step breakdown of how these hyperparameters were selected and the reasoning behind each stage\cite{Hyndman:2018}.
+
+\subsection{1. Understanding the Structure of the Time Series}
+
+The initial step involved exploratory data analysis. A line plot of the monthly passenger numbers from 2007 to 2020 revealed both a clear upward trend and a strong seasonal pattern repeating every 12 months. This justified the use of SARIMA over simpler models like ARIMA or exponential smoothing because it supports both trend and seasonal components explicitly \cite{Hyndman:2018}.
+
+\subsection*{2. Identifying Differencing Orders (d and D)}
+
+To make the time series stationary — a necessary condition for ARIMA-type models — the algorithm applied:
+\begin{itemize}
+	\item \textbf{First-order differencing} ($d = 1$) to remove the long-term trend.
+	\item \textbf{Seasonal differencing} with a lag of 12 ($D = 1$) to remove annual seasonality.
+\end{itemize}
+
+The need for differencing was confirmed using visual inspection and statistical testing via the Augmented Dickey-Fuller (ADF) test, which failed to reject the null hypothesis of non-stationarity on the original series \cite{Korstanje:2021}.
+
+\subsection{3. Manual Grid Search for Model Orders}
+
+A grid search was performed over a range of reasonable values for the AR and MA components:
+\begin{itemize}
+	\item Non-seasonal ($p$, $q$): small values such as 0, 1, or 2.
+	\item Seasonal ($P$, $Q$): values like 0 or 1, assuming seasonal structure was relatively simple.
+	\item Seasonal period $s = 12$ was fixed based on the monthly frequency of the data.
+\end{itemize}
+
+Each combination of $(p, d, q)(P, D, Q)_{12}$ was passed to the \texttt{SARIMAX} model from the \texttt{statsmodels} library, which fits SARIMA models using maximum likelihood estimation\cite{Hyndman:2018}.
+
+\subsection{4. Model Evaluation Metric}
+
+After fitting each candidate model on the training set (up to 1959), a 12-month forecast was generated for 1960. The performance of each configuration was evaluated using the $R^2$ score, calculated as:
+
+\[
+R^2 = 1 - \frac{\sum (y_{\text{true}} - y_{\text{pred}})^2}{\sum (y_{\text{true}} - \bar{y})^2}
+\]
+
+The $R^2$ score measures the proportion of variance in the actual values explained by the model. The configuration yielding the highest $R^2$ on the test set was selected as the best-performing model \cite{Hyndman:2018, Korstanje:2021}.
+
+\subsection*{5. Justification of Model Selection Strategy}
+
+Rather than using automated selection methods such as \texttt{auto\_arima} or stepwise AIC/BIC search, this project preferred a transparent manual approach. This allowed:
+\begin{itemize}
+	\item Direct control over the parameter space,
+	\item Easy interpretation of performance metrics,
+	\item Full visibility into how the model behaves under different configurations\cite{Hyndman:2018}.
+\end{itemize}
+
+This methodology reflects the principles outlined in \cite{Hyndman:2018}, who advocate for careful model validation using out-of-sample performance and residual diagnostics.
+
+\subsection*{6. Residual Diagnostics}
+
+Once the best model was selected, residuals were evaluated to ensure:
+\begin{itemize}
+	\item No remaining autocorrelation (checked using ACF plots or Ljung-Box tests),
+	\item Residuals have constant variance and zero mean (white noise behavior)\cite{Hyndman:2018}.
+\end{itemize}
+
+This confirmed that the final SARIMA model had effectively captured the key patterns in the time series\cite{Hyndman:2018}.
+
+The project employed a systematic and interpretable hyperparameter tuning strategy:
+\begin{itemize}
+	\item Differencing orders ($d$ and $D$) were determined through testing for stationarity,
+	\item Grid search was applied over AR and MA orders,
+	\item Model selection was based on $R^2$ performance on a holdout test set,
+	\item Residual analysis verified the appropriateness of the final model\cite{Hyndman:2018}.
+\end{itemize}
+
+This structured approach ensured both accuracy and transparency, consistent with best practices in statistical forecasting.
+
+\section{1. Requirements}
+
+\subsection*{Software Requirements}
+\begin{itemize}
+	\item \textbf{Python} (version 3.7 or higher)
+	\item \textbf{Libraries:}
+	\begin{itemize}
+		\item \texttt{pandas} – for time series handling
+		\item \texttt{numpy} – for numerical operations
+		\item \texttt{matplotlib}, \texttt{seaborn} – for data visualization
+		\item \texttt{statsmodels} – for SARIMA model via \texttt{SARIMAX}
+		\item \texttt{sklearn.metrics} – for evaluation (e.g., R\textsuperscript{2} score)
+	\end{itemize}
+\end{itemize}
+
+\subsection{Statistical Requirements}
+\begin{itemize}
+	\item Time series must be:
+	\begin{itemize}
+		\item Regularly spaced (e.g., monthly)
+		\item Containing trend and/or seasonality\cite{Hyndman:2018}
+		\item Long enough to cover multiple seasonal cycles
+	\end{itemize}
+	\item Stationarity achieved through differencing (if required)
+\end{itemize}
+
+\section{2. Input}
+
+\subsection*{Data Input}
+A univariate time series dataset, such as the \texttt{AirPassengers} dataset, with:
+\begin{itemize}
+	\item A datetime index (monthly frequency)
+	\item A numeric column of passenger counts\cite{Hyndman:2018}
+\end{itemize}
+
+\textbf{Example Format:}
+\begin{verbatim}
+	| Month     | #Passengers |
+	|-----------|-------------|
+	| 2007-01-01| 112         |
+	| 2007-02-01| 118         |
+	| ...       | ...         |
+	| 2020-12-01| 432         |
+\end{verbatim}
+The dataset is split into two parts:
+Training set: January 2006 to December 2010.
+Test set: January 2010 to December 2020.
+
+This split is essential for validating the model’s forecasting ability on unseen data\cite{Hyndman:2018}.
+\subsection{Model Parameters (Hyperparameters)}
+SARIMA requires:
+\begin{itemize}
+	\item Non-seasonal parameters: \texttt{(p, d, q)}
+	\item Seasonal parameters: \texttt{(P, D, Q)}
+	\item Seasonal period: \texttt{s} (typically 12 for monthly data)
+\end{itemize}
+
+These are selected via manual grid search based on forecast performance\cite{Hyndman:2018}.
+
+\section{3. Output}
+
+\subsection{A. Forecasted Values}
+Once trained, the model produces 12-month-ahead forecasts (for the year 1960). These forecasts are compared to actual values from the test set to evaluate accuracy.
+
+The forecasts are generated using the \texttt{.forecast()} or \texttt{.predict()} methods from the fitted \texttt{SARIMAX} model\cite{Hyndman:2018}.
+
+These predictions allow for better understanding of future trends and enable informed decision-making and planning\cite{Hyndman:2018}.
+
+\subsection{B. Performance Metric}
+The main metric used in the project is the $R^2$ score (coefficient of determination), which quantifies how well the model's predictions match the actual values. It is defined as:
+
+\[
+R^2 = 1 - \frac{\text{Sum of Squared Errors (SSE)}}{\text{Total Sum of Squares (TSS)}}
+\]
+
+An $R^2$ value close to 1 indicates that the model explains most of the variability in the observed data. Conversely, a value closer to 0 suggests poor predictive performance\cite{Hyndman:2018}.
+
+The model configuration that yields the highest $R^2$ on the test data (i.e., the forecast for 2020) is selected as the best-performing model\cite{Hyndman:2018}.
+
+\subsection{C. Diagnostic Visualizations}
+To evaluate model quality and interpretability, the following visual outputs are generated:
+
+\begin{itemize}
+	\item \textbf{Time Series Plot:} This plot overlays the original training data, actual test data, and the forecasted values from the model, allowing visual comparison of performance\cite{Hyndman:2018}.
+	
+	\item \textbf{Residual Analysis:} Residuals are checked to ensure they resemble white noise, i.e., they should be uncorrelated, normally distributed, and have zero mean. This confirms that the model has captured the systematic patterns in the data\cite{Hyndman:2018}.
+	
+	\item \textbf{ACF/PACF Plots of Residuals:} These plots are used to detect any remaining autocorrelation in the residuals. The absence of significant autocorrelation confirms that the model fits the data well\cite{Hyndman:2018}.
+\end{itemize}
+
+\section{example with a program}
+
+The following Python program demonstrates how to use the SARIMA algorithm to forecast monthly airline passenger numbers from the AirPassengers dataset\cite{Hyndman:2018}. The example includes data preprocessing, model training, forecasting, and evaluation using the R\textsuperscript{2} score.
+
+\begin{center}
+	\scriptsize
+	\lstinputlisting[language=MyPython, firstnumber=1,firstline=1,lastline=51,caption={Python code on SARIMA Algorithm}]{../Code/SARIMAExampleCode.py}
+\end{center}
+
+\begin{center}
+	\begin{tikzpicture}[x=0.35cm, y=0.012cm] % compact scales
+		
+		% ---- axes --------------------------------------------------
+		\draw[->] (-0.5,80) -- (23.5,80) node[midway,below=4pt]{\tiny Month (1959–60)};
+		\draw[->] (0,80)    -- (0,650)  node[midway,left=4pt,rotate=90]{\tiny Passengers};
+		
+		% y-ticks
+		\foreach \y in {100,300,500}
+		\draw (0,\y) -- (-0.3,\y) node[left]{\tiny \y};
+		
+		% x-tick labels (Jan / Jul)
+		\foreach \x/\label in {0/Jan,6/Jul,12/Jan,18/Jul}
+		\draw (\x,80) -- (\x,70) node[below]{\tiny \label};
+		
+		% dashed separator between training (0-11) and test (12-23)
+		\draw[dashed,gray] (11.5,80) -- (11.5,650);
+		
+		% ---- data --------------------------------------------------
+		% 1) training data • blue
+		\draw[blue, thick]
+		(0,360)--(1,342)--(2,406)--(3,396)--(4,420)--(5,472)
+		--(6,548)--(7,559)--(8,463)--(9,407)--(10,362)--(11,405);
+		
+		% 2) actual test data • green
+		\draw[green!60!black, thick]
+		(12,417)--(13,391)--(14,419)--(15,461)--(16,472)--(17,535)
+		--(18,622)--(19,606)--(20,508)--(21,461)--(22,390)--(23,432);
+		
+		% 3) forecast • red dashed  (⇦ swap these 12 values with your SARIMA output)
+		\draw[red, thick, dashed]
+		(12,400)--(13,380)--(14,410)--(15,450)--(16,470)--(17,525)
+		--(18,600)--(19,590)--(20,510)--(21,470)--(22,405)--(23,440);
+		
+		% ---- legend (manual, tiny) --------------------------------
+		\draw[blue, thick]            (14,620)--++(1,0) node[right,black]{\tiny Training};
+		\draw[green!60!black, thick]  (14,600)--++(1,0) node[right,black]{\tiny Actual};
+		\draw[red, thick, dashed]     (14,580)--++(1,0) node[right,black]{\tiny Forecast};
+		
+	\end{tikzpicture}
+	
+	\vspace{0.5ex}
+	\textbf{Figure:} SARIMA forecast plot (pure \texttt{tikz}).
+\end{center}
+	
+
+\section{Further Reading}
+To gain a deeper understanding of SARIMA models, time series forecasting, and their application within data science and data mining, the following references are recommended:
+
+\begin{itemize}
+	\item Hyndman, R.J. and Athanasopoulos, G. (2018). \textit{Forecasting: Principles and Practice}. 2nd ed. OTexts. Available at: \url{https://otexts.com/fpp2/}
+	\item Korstanje, J. (2021). \textit{Advanced Forecasting with Python: With State-of-the-Art Models Including LSTMs, Facebook’s Prophet, and Amazon’s DeepAR}. Apress. \href{https://doi.org/10.1007/978-1-4842-7150-6}{DOI: 10.1007/978-1-4842-7150-6}
+\end{itemize}
+
+\subsection{Broader Context}
+
+\begin{itemize}
+	\item Chatfield, C. (2003). \textit{The Analysis of Time Series: An Introduction}. 6th ed. Chapman and Hall/CRC.
+	\item Box, G.E.P., Jenkins, G.M., Reinsel, G.C., and Ljung, G.M. (2015). \textit{Time Series Analysis: Forecasting and Control}. 5th ed. Wiley.
+\end{itemize}
+
+

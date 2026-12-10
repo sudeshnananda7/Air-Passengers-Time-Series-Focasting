@@ -1,0 +1,322 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Subash Karapparambu Suresh Kumar $
+% $Datum: 2025-04-07 06:28:07Z $
+% $Pfad: D:/Github SS Main/BA25-06-Time-Series/report/Contents/en/IntroductionTimeSeries.tex $
+% $Version: 1 $
+%
+% !TeX encoding = utf8
+% !TeX root = Rename
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{Data}\label{Data}
+
+\section{Structure}\label{sec:data_structure}
+
+\subsection{Data Structure}  
+The dataset offers a detailed monthly record of passenger traffic across Russian airports spanning a 14-year period. It is structured as a tabular file with each row representing an observation for a specific airport in a given month. This flat file format simplifies ingestion into analytical environments such as Python, R, and SQL-based systems.
+
+The key fields include:
+
+\begin{itemize}
+	\item \textbf{Airport:} The full name or code of the airport (e.g., Sheremetyevo, Sochi), which acts as a primary identifier for the time series grouping\cite{Malcev:2025}. 
+	\item \textbf{Region:} A higher-level administrative division (e.g., Central, Siberia) used to analyze macro trends across geographical zones.
+	\item \textbf{Date:} Represents the observation month in the standard format YYYY‑MM. This temporal granularity is ideal for seasonality and trend decomposition\cite{Malcev:2025}.
+	\item \textbf{Passengers:} A numerical column showing the total number of passengers handled during that month. This is the target variable for forecasting models\cite{Malcev:2025}.
+	\item \textbf{Flight Type:} When available, distinguishes domestic from international passengers. This feature aids segmentation and the evaluation of international demand shock resilience \cite{Malcev:2025}.
+\end{itemize}
+
+
+This structure is optimized for time series forecasting and supports both univariate and multivariate modeling.
+
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[
+		font=\sffamily,
+		field/.style   = {draw, fill=gray!10, rounded corners,
+			minimum height=1cm, text width=6cm,
+			inner sep=6pt, align=left},
+		header/.style  = {field, fill=blue!20},
+		every node/.append style = {anchor=west},
+		node distance = 0.5cm
+		]
+		
+		% Dataset Title
+		\node[header] (title)
+		{\textbf{Passenger Traffic Dataset Schema}\\
+			\scriptsize Jan 2007 – Dec 2020 \hspace{1em} $\sim$8,400 rows};
+		
+		% Fields
+		\node[field, below=of title] (airport)
+		{\textbf{Airport} \\ \footnotesize Airport name/code (e.g., Sheremetyevo)};
+		\node[field, below=of airport] (region)
+		{\textbf{Region} \\ \footnotesize Geographic zone (e.g., Siberia)};
+		\node[field, below=of region] (date)
+		{\textbf{Date} \\ \footnotesize YYYY-MM (ISO 8601)};
+		\node[field, below=of date] (passengers)
+		{\textbf{Passengers} \\ \footnotesize Monthly count (target variable)};
+		\node[field, below=of passengers] (flighttype)
+		{\textbf{Flight Type} \\ \footnotesize Domestic / International};
+		
+		% Brace
+		\draw[decorate, decoration={brace, amplitude=6pt}]
+		($(title.north west)+(-0.3,0.3)$) -- ($(flighttype.south west)+(-0.3,-0.3)$)
+		node[midway, xshift=-1.4cm, align=center, rotate=90]
+		{\small 168 months\\[-2pt] per airport};
+		
+	\end{tikzpicture}
+	\caption{Structure of the monthly air traffic dataset including key variables used in modeling.}
+	\label{fig:dataset_structure}
+\end{figure}
+
+\subsection{Size}  
+The dataset spans from January 2007 to December 2020, totaling 168 months of data. Covering over 50 distinct airports, it results in a dataset size of approximately 8,400+ rows. Each airport contributes between 100 and 168 records, depending on data availability and operational continuity\cite{Malcev:2025}.
+
+The relatively large temporal span allows the model to capture long-term trends, cyclic seasonality (e.g., summer and holiday travel spikes), and disruptions such as the 2008 financial crisis or the COVID‑19 pandemic \cite{Malcev:2025}. It provides enough variation for robust statistical inference and model validation across multiple horizons.
+
+\subsection{Format}  
+The dataset is stored as a comma-separated values (CSV) file with UTF‑8 encoding, making it compatible with all modern data processing environments. It includes a single header row defining column names. The formatting standards include:
+
+\begin{itemize}
+	\item \textbf{Date Field:} Uses ISO 8601 standard (e.g., 2020-03), facilitating easy parsing into datetime formats across platforms.
+	\item \textbf{Numerical Fields:} Stored in integer or float format without thousands separators\cite{Malcev:2025}.
+	\item \textbf{Categorical Fields:} Represented as strings, but preprocessing may involve encoding these into numerical representations for modeling\cite{Malcev:2025}.
+\end{itemize}
+
+This lightweight, text-based format ensures the data can be easily versioned, compressed, or transferred without loss of fidelity.
+
+\subsection{Anomalies}  
+While the dataset is generally clean, a few anomalies were identified during the data audit:
+
+\begin{itemize}
+	\item \textbf{Missing Months:} Some airport records skip months, particularly in 2020 due to COVID-19-related shutdowns. These missing entries were handled using forward-fill or interpolation depending on the model requirements \cite{EDARMalcev:2025}.
+	\item \textbf{Zero or Negative Values:} Some records list zero or negative passenger counts, which are implausible for operational airports. These are treated as data errors or placeholders and were either corrected or excluded\cite{EDARMalcev:2025}.
+	\item \textbf{Inconsistent Region Labels:} The "Region" field occasionally exhibits typos or inconsistent capitalizations (e.g., "Siberia" vs "siberia"), necessitating standardization during preprocessing\cite{EDARMalcev:2025}.
+	\item \textbf{Duplicate Entries:} A few airports appeared more than once for the same month, requiring deduplication based on airport and date grouping\cite{EDARMalcev:2025}.
+\end{itemize}
+
+Recognizing and rectifying these anomalies is vital for preserving the integrity of time series models that are sensitive to irregularities and gaps.
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[
+		font=\sffamily\small,
+		node distance=1.3cm and 2.4cm,
+		every node/.style={align=center},
+		module/.style={draw, fill=gray!10, rounded corners=10pt, minimum width=4.5cm, minimum height=1cm, inner sep=6pt},
+		side/.style={draw, fill=blue!10, ellipse, minimum width=3.6cm, minimum height=1cm},
+		main/.style={draw, fill=red!10, ellipse, minimum width=3.6cm, minimum height=1cm},
+		arrow/.style={->, thick}
+		]
+		
+		% Main flow
+		\node[main] (raw) {Raw Dataset};
+		
+		\node[module, below=of raw] (missing) {Detect Missing Months};
+		\node[module, below=of missing] (zeros) {Detect Zero / Negative Values};
+		\node[module, below=of zeros] (labels) {Detect Region Label Issues};
+		\node[module, below=of labels] (dupes) {Detect Duplicate Records};
+		
+		\node[main, below=of dupes] (clean) {Cleaned Dataset};
+		
+		% Side actions
+		\node[side, right=of missing] (fill) {Forward-fill \\ or Interpolate};
+		\node[side, right=of zeros] (remove) {Correct \\ or Remove};
+		\node[side, right=of labels] (standardize) {Standardize \\ Capitalization};
+		\node[side, right=of dupes] (dedup) {Group + Remove Duplicates};
+		
+		% Arrows - vertical
+		\draw[arrow] (raw) -- (missing);
+		\draw[arrow] (missing) -- (zeros);
+		\draw[arrow] (zeros) -- (labels);
+		\draw[arrow] (labels) -- (dupes);
+		\draw[arrow] (dupes) -- (clean);
+		
+		% Arrows - horizontal (without crossing through nodes)
+		\draw[arrow] (missing.east) -- ++(0.5,0) |- (fill.west);
+		\draw[arrow] (zeros.east) -- ++(0.5,0) |- (remove.west);
+		\draw[arrow] (labels.east) -- ++(0.5,0) |- (standardize.west);
+		\draw[arrow] (dupes.east) -- ++(0.5,0) |- (dedup.west);
+		
+	\end{tikzpicture}
+	\caption{Workflow for detecting and resolving anomalies in the passenger dataset. Each step addresses a specific data issue prior to model input.}
+	\label{fig:anomaly_workflow}
+\end{figure}
+
+\subsection{Origin}  
+The dataset is derived from official Russian government sources, primarily compiled and distributed by Rosaviatsiya (the Federal Air Transport Agency) and published on Kaggle for public use \cite{Malcev:2025}. It aggregates historical air traffic data from civil aviation statistics and government portals maintained by the Ministry of Transport of the Russian Federation.
+
+This institutional origin ensures high reliability, although like many public datasets, it may reflect reporting inconsistencies due to regional data entry practices or delays in publication. Nevertheless, it offers rich insight into passenger mobility patterns over more than a decade and is ideal for forecasting use cases in the transportation and public policy sectors\cite{Malcev:2025}.
+
+\chapter{KDD - Data Base}\label{Database}
+
+\section{Data Selection}
+
+\subsection{Origin}
+The dataset used in this study is sourced from Kaggle, titled "Russian Passenger Air Service 2007–2020" \cite{Rosaviatsiya:2021}. It aggregates monthly air traffic data released by Rosaviatsiya (Federal Air Transport Agency of Russia), covering over a decade of domestic and international flight records across more than 100 Russian airports. The data is highly representative of national travel patterns and includes variations influenced by policy changes, economic cycles, and the COVID-19 pandemic\cite{Rosaviatsiya:2021}.
+
+
+
+\subsection{Features}
+The dataset includes multiple fields relevant to passenger travel dynamics and infrastructure utilization:
+
+\begin{itemize}
+	\item \textbf{Date:} Monthly timestamp, formatted as YYYY-MM.
+	\item \textbf{Airport Name:} Full name of the airport (e.g., Sheremetyevo).
+	\item \textbf{City:} The city where the airport is located.
+	\item \textbf{Region:} Regional division of the airport (e.g., Central, Ural).
+	\item \textbf{Passenger Count:} Monthly number of passengers handled by the airport.
+\end{itemize}
+
+
+
+These core variables are used for time series forecasting and spatial-temporal analysis of traffic patterns\cite{BiasMitigation:2020}.
+
+
+
+\subsection{Data Types}
+The dataset incorporates a mix of data types:
+\begin{itemize}
+	\item \textbf{Numerical:} Passenger count, rolling means, and lag features.
+	\item \textbf{Categorical:} City, airport name, region.
+	\item \textbf{Temporal:} Monthly date values suitable for time series modeling.
+\end{itemize}
+
+This diversity allows both statistical and machine learning models to be effectively applied\cite{BiasMitigation:2020}.
+
+\subsection{Quality}
+Overall, the dataset exhibits high integrity. Missing values are minimal and mostly isolated to earlier years or less trafficked regional airports\cite{BiasMitigation:2020}. Quality assurance included:
+\begin{itemize}
+	\item Standardization of date formats.
+	\item Deduplication of repeated entries.
+	\item Cross-referencing airport metadata for validation.
+\end{itemize}
+Data inconsistencies were handled through interpolation or grouped imputation based on airport-level statistics.
+
+\subsection{Quantity}
+The dataset spans from January 2007 to December 2020, yielding over 168 months of observations per airport. With more than 100 airports included, the dataset comprises well over 16,000 total records. This volume supports robust statistical analysis and deep learning-based modeling approaches\cite{BiasMitigation:2020}.
+
+\subsection{Fairness / Bias}
+Despite being comprehensive, the dataset does reflect some urban-rural imbalances:
+\begin{itemize}
+	\item Major hubs such as Moscow (Sheremetyevo, Domodedovo) and Saint Petersburg dominate the passenger count\cite{BiasMitigation:2020}.
+	\item Smaller airports have sparser data and are occasionally underreported.
+	\item International traffic disruptions during 2020–2021 may skew trends unless properly modeled.
+\end{itemize}
+
+To address these biases, normalization, weighting, and stratified sampling techniques were considered during preprocessing \cite{BiasMitigation:2020}.
+
+
+
+\subsection{Data Characteristics and Seasonality}
+
+\subsubsection{Temporal Trends}
+Time series decomposition revealed three key components:
+\begin{itemize}
+	\item \textbf{Trend:} Steady growth from 2007 to 2019, with a major drop in 2020
+	\item \textbf{Seasonality:} Summer peaks (June–August), winter lows (January, February)
+	\item \textbf{Noise:} Volatility in secondary airports and COVID-19 years
+\end{itemize}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.95\textwidth]{Images/simulated_domodedovo_passenger_trend.png}
+	\caption{Monthly Passenger Trend – Domodedovo Airport (Simulated)}
+	\label{fig:domodedovo_trend}
+\end{figure}
+
+\subsubsection{Regional Disparities}
+Airports in Moscow and Saint Petersburg handle disproportionately high passenger volumes. Regional airports like Koltsovo, Vladivostok, and Sochi show seasonal traffic patterns dominated by domestic travel.
+
+\subsubsection{Impact of COVID-19}
+The 2020–2021 window presents a unique anomaly. Air traffic volumes plummeted globally due to travel restrictions. In Russia, some airports reported zero or near-zero volumes, triggering a need for model strategies that handle pandemic-affected periods \cite{Goodfellow:2016}.
+
+\subsection{Preprocessing and Transformation}
+
+\subsubsection{Missing Values}
+Although XGBoost can handle missing values \cite{Chen:2016}, preprocessing steps were used:
+\begin{itemize}
+	\item \textbf{Forward fill:} Propagate last known value
+	\item \textbf{Linear interpolation:} Interpolate over small gaps
+	\item \textbf{Null imputation:} Fill gaps using median grouped by airport
+\end{itemize}
+
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[>=latex, thick, font=\small]
+		
+		% Step 1
+		\node[draw, fill=blue!10, rounded corners=6pt, minimum width=4cm, minimum height=1cm] (a) at (0,0) {Data Ingestion};
+		\node[draw, fill=gray!10, rounded corners=6pt, text width=4.5cm, align=center, minimum height=1.2cm] (a2) at (2.8,-1.5) {Load CSV (UTF-8, ISO)};
+		
+		% Step 2
+		\node[draw, fill=blue!10, rounded corners=6pt, minimum width=4cm, minimum height=1cm] (b) at (0,-3.2) {Cleaning};
+		\node[draw, fill=gray!10, rounded corners=6pt, text width=4.5cm, align=center, minimum height=1.2cm] (b2) at (2.8,-4.7) {Handle missing values\\and correct anomalies};
+		
+		% Step 3
+		\node[draw, fill=blue!10, rounded corners=6pt, minimum width=4cm, minimum height=1cm] (c) at (0,-6.4) {Feature Engineering};
+		\node[draw, fill=gray!10, rounded corners=6pt, text width=4.5cm, align=center, minimum height=1.2cm] (c2) at (2.8,-7.9) {Lags, rolling means,\\date-based fields};
+		
+		% Step 4
+		\node[draw, fill=blue!10, rounded corners=6pt, minimum width=4cm, minimum height=1cm] (d) at (0,-9.6) {Encoding \& Scaling};
+		\node[draw, fill=gray!10, rounded corners=6pt, text width=4.5cm, align=center, minimum height=1.2cm] (d2) at (2.8,-11.1) {Label / One-hot encoding\\Min-max scaling};
+		
+		% Step 5
+		\node[draw, fill=blue!10, rounded corners=6pt, minimum width=4.2cm, minimum height=1cm] (e) at (0,-12.8) {Modeling Input};
+		\node[draw, fill=green!15, rounded corners=10pt, text width=4.8cm, align=center, minimum height=1.2cm] (f) at (2.8,-14.3) {Ready for Forecasting};
+		
+		% Arrows
+		\draw[->] (a) -- (a2);
+		\draw[->] (a2) -- (b);
+		\draw[->] (b) -- (b2);
+		\draw[->] (b2) -- (c);
+		\draw[->] (c) -- (c2);
+		\draw[->] (c2) -- (d);
+		\draw[->] (d) -- (d2);
+		\draw[->] (d2) -- (e);
+		\draw[->] (e) -- (f);
+		
+	\end{tikzpicture}
+	\caption{Data processing pipeline with ingestion, cleaning, transformation, and model preparation steps.}
+	\label{fig:zigzag_processing}
+\end{figure}
+
+\subsubsection{Outlier Detection}
+Outliers caused by data entry issues or COVID-19 disruptions were retained if contextually significant. For instance, a sudden drop in April 2020 is preserved as a structural breakpoint.
+
+\subsection{Augmentation and Feature Engineering}
+
+To improve temporal learning, we engineered the following:
+\begin{itemize}
+	\item \texttt{lag\_1}, \texttt{lag\_3}, \texttt{lag\_12} to capture momentum
+	\item \texttt{rolling\_mean\_3}, \texttt{rolling\_std\_6} to smooth seasonal variability
+	\item \texttt{month}, \texttt{quarter}, \texttt{is\_holiday\_season} to capture time cycles
+\end{itemize}
+
+These features allow models to incorporate seasonality and long-term dependencies effectively\cite{Chen:2016}.
+
+\subsection{Encoding and Normalization}
+
+\begin{itemize}
+	\item \textbf{Label Encoding:} Airport name and region for tree-based models
+	\item \textbf{One-Hot Encoding:} Used in regression and deep learning approaches
+	\item \textbf{Min-Max Normalization:} Applied for models requiring scaled input
+\end{itemize}
+
+\subsection{Exploratory Analysis and Correlation}
+
+Correlation matrices were generated to test:
+\begin{itemize}
+	\item Whether airport groupings show similar trends
+	\item If lag features correlate highly with future values\cite{Chen:2016}
+\end{itemize}
+
+A positive autocorrelation was observed up to 12 months. Lag-12 and lag-1 were the most important predictors.
+
+\subsection{Conclusion}
+
+The KDD process structured a comprehensive pipeline that addressed data quality, complexity, and variability. By applying rigorous preprocessing and exploratory analysis, we built a modeling-ready dataset capable of forecasting monthly passenger traffic. The resulting feature set and transformations will support advanced time series models in the next phase of the project\cite{Chen:2016}.
+

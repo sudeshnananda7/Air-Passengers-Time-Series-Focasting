@@ -1,0 +1,36 @@
+\doxysection{KDDData\+Transformation.\+py}
+\hypertarget{_k_d_d_data_transformation_8py_source}{}\label{_k_d_d_data_transformation_8py_source}\mbox{\hyperlink{_k_d_d_data_transformation_8py}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{_k_d_d_data_transformation_8py_source_l00001}\mbox{\hyperlink{namespace_k_d_d_data_transformation}{00001}}\ }
+\DoxyCodeLine{\Hypertarget{_k_d_d_data_transformation_8py_source_l00005}00005\ }
+\DoxyCodeLine{\Hypertarget{_k_d_d_data_transformation_8py_source_l00006}00006\ \textcolor{keyword}{import}\ pandas\ \textcolor{keyword}{as}\ pd}
+\DoxyCodeLine{\Hypertarget{_k_d_d_data_transformation_8py_source_l00007}00007\ \textcolor{keyword}{from}\ sklearn.preprocessing\ \textcolor{keyword}{import}\ MinMaxScaler}
+\DoxyCodeLine{\Hypertarget{_k_d_d_data_transformation_8py_source_l00008}00008\ }
+\DoxyCodeLine{\Hypertarget{_k_d_d_data_transformation_8py_source_l00009}00009\ }
+\DoxyCodeLine{\Hypertarget{_k_d_d_data_transformation_8py_source_l00010}\mbox{\hyperlink{namespace_k_d_d_data_transformation_a639091c56e6caa08eda1514de50e5378}{00010}}\ url\ =\ \textcolor{stringliteral}{'https://example.com/russian-\/air-\/passengers.csv'}}
+\DoxyCodeLine{\Hypertarget{_k_d_d_data_transformation_8py_source_l00011}00011\ }
+\DoxyCodeLine{\Hypertarget{_k_d_d_data_transformation_8py_source_l00012}00012\ }
+\DoxyCodeLine{\Hypertarget{_k_d_d_data_transformation_8py_source_l00013}\mbox{\hyperlink{namespace_k_d_d_data_transformation_aef3bc947ab2e2676ea7fab851f35ea69}{00013}}\ df\ =\ pd.read\_csv(url)}
+\DoxyCodeLine{\Hypertarget{_k_d_d_data_transformation_8py_source_l00014}00014\ }
+\DoxyCodeLine{\Hypertarget{_k_d_d_data_transformation_8py_source_l00015}00015\ }
+\DoxyCodeLine{\Hypertarget{_k_d_d_data_transformation_8py_source_l00016}00016\ df[\textcolor{stringliteral}{'Month'}]\ =\ pd.to\_datetime(df[\textcolor{stringliteral}{'Month'}])}
+\DoxyCodeLine{\Hypertarget{_k_d_d_data_transformation_8py_source_l00017}\mbox{\hyperlink{namespace_k_d_d_data_transformation_a712fd2bf27c47ab0a781dd95b61d004c}{00017}}\ df.set\_index(\textcolor{stringliteral}{'Month'},\ inplace=\textcolor{keyword}{True})}
+\DoxyCodeLine{\Hypertarget{_k_d_d_data_transformation_8py_source_l00018}00018\ }
+\DoxyCodeLine{\Hypertarget{_k_d_d_data_transformation_8py_source_l00019}00019\ }
+\DoxyCodeLine{\Hypertarget{_k_d_d_data_transformation_8py_source_l00020}\mbox{\hyperlink{namespace_k_d_d_data_transformation_ad652dd851c442c5a14a807d8a8c66f37}{00020}}\ df[\textcolor{stringliteral}{'Passengers'}].interpolate(method=\textcolor{stringliteral}{'linear'},\ inplace=\textcolor{keyword}{True})}
+\DoxyCodeLine{\Hypertarget{_k_d_d_data_transformation_8py_source_l00021}00021\ }
+\DoxyCodeLine{\Hypertarget{_k_d_d_data_transformation_8py_source_l00022}00022\ }
+\DoxyCodeLine{\Hypertarget{_k_d_d_data_transformation_8py_source_l00023}00023\ df[\textcolor{stringliteral}{'year'}]\ =\ df.index.year\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#:\ Extracted\ year\ from\ date\ index}}
+\DoxyCodeLine{\Hypertarget{_k_d_d_data_transformation_8py_source_l00024}00024\ df[\textcolor{stringliteral}{'month'}]\ =\ df.index.month\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#:\ Extracted\ month\ from\ date\ index}}
+\DoxyCodeLine{\Hypertarget{_k_d_d_data_transformation_8py_source_l00025}00025\ }
+\DoxyCodeLine{\Hypertarget{_k_d_d_data_transformation_8py_source_l00026}00026\ }
+\DoxyCodeLine{\Hypertarget{_k_d_d_data_transformation_8py_source_l00027}00027\ df[\textcolor{stringliteral}{'lag\_12'}]\ =\ df[\textcolor{stringliteral}{'Passengers'}].shift(12)}
+\DoxyCodeLine{\Hypertarget{_k_d_d_data_transformation_8py_source_l00028}00028\ }
+\DoxyCodeLine{\Hypertarget{_k_d_d_data_transformation_8py_source_l00029}00029\ }
+\DoxyCodeLine{\Hypertarget{_k_d_d_data_transformation_8py_source_l00030}00030\ df.dropna(inplace=\textcolor{keyword}{True})}
+\DoxyCodeLine{\Hypertarget{_k_d_d_data_transformation_8py_source_l00031}00031\ }
+\DoxyCodeLine{\Hypertarget{_k_d_d_data_transformation_8py_source_l00032}00032\ }
+\DoxyCodeLine{\Hypertarget{_k_d_d_data_transformation_8py_source_l00033}\mbox{\hyperlink{namespace_k_d_d_data_transformation_a2645be9ce8cf26fdbeca7e2e8c5947dc}{00033}}\ scaler\ =\ MinMaxScaler()}
+\DoxyCodeLine{\Hypertarget{_k_d_d_data_transformation_8py_source_l00034}00034\ df[df.columns]\ =\ scaler.fit\_transform(df)\ \ \textcolor{comment}{\#:\ Scaled\ dataframe\ values\ between\ 0\ and\ 1}}
+
+\end{DoxyCode}

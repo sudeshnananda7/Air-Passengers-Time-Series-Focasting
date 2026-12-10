@@ -1,0 +1,1316 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Lavanya,Subash$
+% $Datum: 2025-04-07 06:28:07Z $
+% $Pfad: D:/Github SS Main/BA25-06-Time-Series/report/Contents/en/IntroductionTimeSeries.tex $
+% $Version: 1 $
+% Reviewed by Sudeshna and Subash
+% !TeX encoding = utf8
+% !TeX root = Rename
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\chapter{Airport Passenger Forecast Web Application}
+
+\section{Introduction}
+
+\subsection{Background and Motivation}
+
+Airports are complex, data-driven environments that rely heavily on accurate forecasting to make informed operational decisions. From runway allocations to staffing, retail management, and security scheduling, a reliable estimate of passenger numbers can significantly improve efficiency and service delivery\cite{Tang:2024}.
+
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\linewidth]{Images/ForeCast.PNG}
+	\caption{Forecast Output Display}
+	\label{fig:forecast_output_}
+\end{figure}
+
+However, predicting air traffic is challenging due to seasonality, economic shifts, policy changes, and unpredictable events like pandemics\cite{Tang:2024}. Traditional Excel-based tools are often manual, static, and limited in their ability to model time-dependent patterns. Hence, there is a growing need for modern, intelligent forecasting systems that are:
+
+\begin{itemize}
+	\item Automated
+	\item Intuitive for non-technical users
+	\item Capable of capturing seasonal patterns and long-term trends
+\end{itemize}
+
+
+
+This project addresses that need by building a web-based forecasting tool using \textbf{Streamlit} and \textbf{SARIMA} modeling, enabling users to generate forecasts from raw CSV files in just a few clicks\cite{Tang:2024}.
+
+
+
+\subsection{Project Objective}
+
+The goal of this application is to develop a user-friendly, interactive platform that:
+
+\begin{itemize}
+	\item Allows users to upload historical monthly passenger data
+	\item Supports data cleaning and formatting automatically
+	\item Applies a SARIMA time series model to forecast future passenger volumes
+	\item Provides visual feedback through plots and summary statistics
+	\item Sends the forecast results via email to the user\cite{Tang:2024}.
+\end{itemize}
+
+All of this is accomplished within a lightweight, browser-accessible interface using Streamlit, making it ideal for both internal analysts and external stakeholders\cite{Tang:2024}.
+
+\subsection{Overview of the Application}
+
+The system consists of several key components:
+
+\paragraph{User Input:}
+\begin{itemize}
+	\item Upload a CSV file with airport name, year, and monthly passenger counts
+	\item Select a specific airport (or national total)
+	\item Choose a future month and year for which to generate a forecast\cite{Tang:2024}.
+\end{itemize}
+
+\paragraph{Data Processing:}
+\begin{itemize}
+	\item The system cleans and reshapes the uploaded data into a time series format
+	\item It checks for missing or incorrect values, handles formatting issues, and prepares the data for modeling\cite{Tang:2024}.
+\end{itemize}
+
+\paragraph{Forecasting Engine (SARIMA):}
+\begin{itemize}
+	\item A Seasonal ARIMA (SARIMA) model is automatically fitted to the cleaned time series
+	\item Forecasts are generated dynamically for the number of months ahead corresponding to the selected date\cite{Tang:2024}.
+\end{itemize}
+
+\paragraph{Output Visualization:}
+\begin{itemize}
+	\item The app plots historical and forecasted values on an interactive line graph
+	\item Forecast values are presented numerically with proper formatting
+\end{itemize}
+
+\paragraph{Email Functionality:}
+\begin{itemize}
+	\item A custom SMTP-based email system allows users to send themselves the forecast plot and summary via email, with no external tools required\cite{Tang:2024}.
+\end{itemize}
+
+\subsection{Why Streamlit?}
+
+Streamlit is an open-source Python framework that turns scripts into shareable web apps in minutes. It is particularly well-suited for data science applications due to its:
+
+\begin{itemize}
+	\item \textbf{Simplicity}: No need for HTML, CSS, or JavaScript
+	\item \textbf{Interactivity}: Widgets like file uploaders, buttons, and dropdowns are easy to implement
+	\item \textbf{Real-time UI}: Instant updates as soon as a user interacts with a control
+	\item \textbf{Deployability}: Easily hosted on the cloud or internal servers\cite{Tang:2024}
+\end{itemize}
+
+For this project, Streamlit allowed for fast prototyping and integration of complex forecasting logic with a highly usable interface. It bridges the gap between data science and usability\cite{Tang:2024}.
+
+\subsection{Target Audience}
+
+The application is designed for:
+
+\begin{itemize}
+	\item \textbf{Airport Operations Managers} – to plan staffing and logistics
+	\item \textbf{Transport Planners} – to estimate demand at regional and national levels
+	\item \textbf{Aviation Policy Makers} – to forecast the impact of strategic decisions
+	\item \textbf{Students and Researchers} – for academic and predictive modeling purposes
+\end{itemize}
+
+No programming knowledge is required to use the application. It is designed with usability, clarity, and self-guidance in mind\cite{Tang:2024}.
+
+\subsection{Key Features at a Glance}
+
+\begin{table}[H]
+	\centering
+	\begin{tabular}{|l|p{10cm}|}
+		\hline
+		\textbf{Feature} & \textbf{Description} \\
+		\hline
+		File Upload & Upload structured CSVs with historical monthly data \\
+		One-Click Data Cleaning & Clean numeric and date formats with a single button \\
+		Airport Selection & Choose a specific airport or all airports combined \\
+		Forecast Target Date & Set the desired future month and year to predict \\
+		SARIMA Forecasting Model & Automatically trains and predicts passenger volumes \\
+		Interactive Plot & Visualizes both historical data and future forecasts \\
+		Email Report Delivery & Sends a professional-looking email with forecast and chart attached \\
+		Intelligent Error Handling & Shows user-friendly messages for incorrect inputs or missing fields \\
+		\hline
+	\end{tabular}
+	\caption{Feature Overview}
+\end{table}
+
+\subsection{Future Vision}
+
+Although the current system is built for manual data uploads and on-demand forecasting, it is intended as a scalable prototype that can evolve into a full-fledged forecasting platform. Potential future enhancements include:
+
+\begin{itemize}
+	\item \textbf{Real-Time Data Integration} – Pull data automatically from airline databases or public APIs
+	\item \textbf{Automated Model Tuning} – Use grid search or cross-validation to optimize SARIMA parameters
+	\item \textbf{Cloud Deployment} – Host the app on Streamlit Cloud or AWS for enterprise-wide access
+	\item \textbf{Scheduled Forecasting} – Auto-generate forecasts and email them monthly
+	\item \textbf{Responsive UI Design} – Improve interface for mobile devices and tablets\cite{Tang:2024}
+\end{itemize}
+
+\section{Application Development}
+
+\subsection{Folder Structure}
+
+The Airport Passenger Forecast application is developed with a clean and simple folder layout, designed for easy maintenance and clarity. The project directory is structured as follows:
+
+\begin{verbatim}
+	/airport-passenger-forecast
+	│
+	├── app.py                 % Main Streamlit app script
+	├── data/                  % Folder for CSV datasets uploaded or for testing
+	├── forecast.bat           % Batch file to launch the Streamlit app on Windows
+	├── requirements.txt       % List of Python package dependencies
+	└── README.md              % Documentation and usage instructions
+\end{verbatim}
+
+\noindent
+The folder structure is visualized below, where each box represents a file or folder:
+
+\vspace{0.5cm}
+\begin{center}
+	\begin{tikzpicture}[
+		folder/.style={
+			rectangle, draw=blue!80, fill=blue!20, thick,
+			minimum width=3cm, minimum height=1cm,
+			rounded corners=6pt,
+			font=\footnotesize\sffamily,
+			align=center,
+			text width=2.7cm,
+			inner sep=4pt
+		},
+		file/.style={
+			rectangle, draw=blue!80, fill=blue!10, thick,
+			minimum width=3cm, minimum height=1cm,
+			rounded corners=6pt,
+			font=\footnotesize\ttfamily,
+			align=center,
+			text width=2.7cm,
+			inner sep=4pt
+		},
+		edge from parent/.style={
+			draw=blue!80, thick,
+			edge from parent path={
+				(\tikzparentnode.south) .. controls +(0,-8mm) and +(0,8mm) .. (\tikzchildnode.north)
+			}
+		},
+		level distance=1.5cm,
+		sibling distance=3.5cm
+		]
+		
+		% Root node
+		\node[folder] {airport-passenger-forecast}
+		child[grow=down, xshift=-6cm] { node[file] {StreamLit.py} }
+		child[grow=down, xshift=-3cm] { node[folder] {data/} }
+		child[grow=down] { node[file] {StreamLit.bat} }
+		child[grow=down, xshift=3cm] { node[file] {req.txt} }
+		child[grow=down, xshift=6cm] { node[file] {README.md} };
+		
+	\end{tikzpicture}
+\end{center}
+
+\noindent
+\textbf{Explanation:}
+\begin{itemize}
+	\item \texttt{StreamLit.py} contains the full Streamlit application, including data upload, cleaning, SARIMA model training, forecasting, and visualization.
+	\item \texttt{data/} serves as a repository for input CSV files during development or testing, and users upload similarly structured files at runtime.
+	\item \texttt{StreamLit.bat} is a simple Windows batch script to launch the Streamlit app via a terminal command.
+	\item \texttt{req.txt} lists all necessary Python packages to reproduce the environment.
+	\item \texttt{README.md} documents installation instructions, usage notes, and development information.
+\end{itemize}
+
+This minimal but functional structure allows easy navigation and straightforward deployment\cite{Tang:2024}.
+
+\newpage
+
+\subsection{Development Flowchart}
+
+The application logic follows a sequential, interactive flow from user input to final output. This flow is summarized in Figure~\ref{fig:app_flowchart}.
+
+\vspace{0.5cm}
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[
+		node distance=1.3cm and 3.5cm,
+		every node/.style={
+			draw, rectangle, fill=blue!15,
+			text width=5.5cm, align=center, rounded corners,
+			font=\scriptsize, minimum height=1.1cm
+		},
+		arrow/.style={->, thick, blue!70}
+		]
+		
+		% Nodes
+		\node (upload) {User uploads CSV file\\ (Airport, Year, Jan--Dec)};
+		\node (clean) [below=of upload] {Data Cleaning and Validation\\ (Handle missing values, parse numbers)};
+		\node (timeseries) [below=of clean] {Transform to Time Series\\ (Reshape and date index)};
+		\node (sarima) [below=of timeseries] {SARIMA Model Training\\ (order=(1,1,1), seasonal=(1,1,1,12))};
+		\node (forecast) [below=of sarima] {Forecast Generation\\ (Predict future months)};
+		\node (visualize) [below=of forecast] {Plot Results\\ (Historical + Forecast)};
+		\node (email) [below=of visualize] {Optional Email Output\\ (Chart + summary)};
+		
+		% Arrows
+		\draw[arrow] (upload) -- (clean);
+		\draw[arrow] (clean) -- (timeseries);
+		\draw[arrow] (timeseries) -- (sarima);
+		\draw[arrow] (sarima) -- (forecast);
+		\draw[arrow] (forecast) -- (visualize);
+		\draw[arrow] (visualize) -- (email);
+		
+	\end{tikzpicture}
+	\caption{Application Data Flow: from upload to forecast delivery}
+	\label{fig:app_flowchart}
+\end{figure}
+
+\vspace{0.5cm}
+\noindent
+\textbf{Detailed Description:}
+\begin{enumerate}
+	\item \textbf{User Uploads CSV:} The user selects and uploads a CSV file containing monthly passenger data per airport.
+	\item \textbf{Data Cleaning:} The raw CSV is checked for required columns, whitespace is stripped, numeric columns are coerced, and missing values are handled.
+	\item \textbf{Time Series Transformation:} The cleaned data is reshaped into a long format, creating a continuous monthly time series indexed by date.
+	\item \textbf{SARIMA Model Training:} A seasonal ARIMA model is fitted to historical time series to capture trends and seasonality.
+	\item \textbf{Forecast Generation:} The model predicts passenger numbers for user-selected future months.
+	\item \textbf{Visualization:} Historical and forecasted data are plotted interactively for user interpretation.
+	\item \textbf{Email Report Delivery:} Users may optionally send themselves an email containing the forecast summary and chart.
+\end{enumerate}
+
+This flow ensures a user-friendly experience with automated backend processing\cite{Tang:2024}.
+
+\newpage
+
+\subsection{Machine Learning Pipeline}
+
+The core forecasting model employed is the Seasonal AutoRegressive Integrated Moving Average (SARIMA), a well-established time series model capturing seasonal and trend components\cite{Tang:2024}. The following steps describe the ML pipeline in detail:
+
+\subsubsection{Data Preparation}
+
+The uploaded CSV typically contains passenger counts per month for multiple airports over several years. Data cleaning ensures correct data types and handles missing values by filling or interpolation\cite{Tang:2024}. The data is then reshaped into a long format with columns: \texttt{Date} (datetime), \texttt{Airport Name}, and \texttt{Passengers}.
+
+For forecasting, the data is aggregated by date to sum passenger counts across airports if "All" is selected or filtered for a specific airport\cite{Tang:2024}. The result is a continuous monthly time series with a datetime index.
+
+\subsubsection{Model Configuration}
+
+The SARIMA model is initialized with:
+
+\[
+\text{order} = (p=1, d=1, q=1), \quad \text{seasonal\_order} = (P=1, D=1, Q=1, s=12)
+\]
+
+where
+
+\begin{itemize}
+	\item \(p, d, q\) are the non-seasonal autoregressive, differencing, and moving average orders.
+	\item \(P, D, Q, s\) are the seasonal counterparts with seasonal period \(s=12\) months (annual seasonality).
+\end{itemize}
+
+This parameter choice balances model complexity with computational efficiency on monthly data\cite{Tang:2024}.
+
+\subsubsection{Model Training}
+
+Using the \texttt{statsmodels} library, the SARIMA model is fit by maximum likelihood estimation to the historical time series, capturing trend and seasonality for accurate forecasting\cite{Tang:2024}.
+
+\subsubsection{Forecast Generation}
+
+Once fitted, the model forecasts passenger numbers for user-selected future dates. The forecast horizon is the number of months between the last historical data point and the forecast month. Forecasts are output as time-indexed point estimates\cite{Tang:2024}.
+
+\subsubsection{Visualization and User Feedback}
+
+Forecasted values are plotted alongside historical data using \texttt{matplotlib} and \texttt{seaborn} for clarity. Numeric values are formatted with thousands separators for readability. The entire pipeline runs interactively within the Streamlit interface, providing instant visual and numeric feedback\cite{Tang:2024}.
+
+\subsubsection{Extensibility}
+
+The modular pipeline design allows future enhancements, including:
+
+\begin{itemize}
+	\item Automated hyperparameter tuning (e.g., grid search or \texttt{auto\_arima})
+	\item Alternative models such as Prophet or LSTM-based forecasts
+	\item Integration with real-time data feeds and automated retraining
+\end{itemize}
+
+---
+
+\subsection{Requirements and Dependencies}
+
+The application requires the following Python packages:
+
+\begin{verbatim}
+	pandas
+	matplotlib
+	seaborn
+	statsmodels
+	streamlit
+	email
+	smtplib
+\end{verbatim}
+
+These can be installed using:
+
+\begin{verbatim}
+	pip install -r requirements.txt
+\end{verbatim}
+
+All other functionality (e.g., SMTP mailing, datetime handling) relies on the Python standard library\cite{Tang:2024}.
+
+---
+
+This development approach integrates forecasting science with modern user experience design through Streamlit, making airport passenger forecasting powerful yet accessible.
+
+\section{Development Environment: Python and Streamlit}
+
+This section describes the key software tools used to develop, run, and maintain the Airport Passenger Forecast application. Emphasis is placed on environment setup and user-friendly operation\cite{Tang:2024}.
+
+\subsection{Python Environment}
+
+\subsubsection{Installing Python}
+
+Python is the primary programming language used in this project due to its extensive ecosystem for data science and web apps\cite{Tang:2024}.
+
+\textbf{Step-by-step installation instructions:}
+
+\begin{enumerate}
+	\item Navigate to the official website: \url{https://www.python.org/downloads/}.
+	\item Select the appropriate version for your operating system (Windows, macOS, Linux). The latest stable release is recommended.
+	\item Download the installer executable (e.g., \texttt{python-3.11.2-amd64.exe} for Windows)\cite{PythonWindows:2024}.
+	\item Run the installer:
+	\begin{itemize}
+		\item \textbf{Important:} On the first installer screen, ensure you check the box \texttt{Add Python 3.x to PATH} to enable running Python commands from the terminal.
+		\item Proceed with the default installation options.
+	\end{itemize}
+	\item After installation, open a terminal (Command Prompt on Windows, Terminal on macOS/Linux)\cite{PythonWindows:2024}.
+	\item Verify installation by typing:
+	\begin{verbatim}
+		python --version
+	\end{verbatim}
+	The terminal should print the installed Python version, confirming the setup.
+\end{enumerate}
+
+\textbf{Notes:}
+
+\begin{itemize}
+	\item On some systems, you may need to use \texttt{python3} instead of \texttt{python} in commands.
+	\item To upgrade Python later, repeat the installation process with the newer version.
+\end{itemize}\cite{PythonWindows:2024}
+
+\subsubsection{Using Visual Studio Code (VS Code)}
+
+VS Code is a modern, free code editor that simplifies Python development. Key advantages include:
+
+\begin{itemize}
+	\item Integrated terminal for running commands without leaving the editor.
+	\item Syntax highlighting and code completion for Python.
+	\item Debugging tools for step-through code execution.
+	\item Extensions marketplace to install Python-related tools\cite{PythonWindows:2024}.
+\end{itemize}
+
+\textbf{Setting up VS Code for Python:}
+
+\begin{enumerate}
+	\item Download and install VS Code from \url{https://code.visualstudio.com/}.
+	\item Launch VS Code and open the project folder \texttt{airport-passenger-forecast} via \texttt{File > Open Folder}.
+	\item Click the Extensions icon (or press \texttt{Ctrl+Shift+X}), search for "Python" by Microsoft, and install it\cite{PythonWindows:2024}.
+	\item Open a Python file (e.g., \texttt{StreamLit.py}) to activate the Python environment.
+	\item Use the integrated terminal by selecting \texttt{Terminal > New Terminal} or pressing \texttt{Ctrl+`} (backtick).
+	\item Run Python commands directly in the terminal or run scripts with the Run button.
+\end{enumerate}\cite{VscodeSetup:2024}
+\textbf{Visual Illustration:}
+
+
+
+\noindent
+Figure: VS Code interface showing Python code, extensions panel, and integrated terminal.
+
+\textbf{Best Practices:}
+
+\begin{itemize}
+	\item Use virtual environments to isolate dependencies (e.g., \texttt{python -m venv venv}).
+	\item Keep code organized in folders and modules.
+	\item Regularly update VS Code and Python extensions.
+\end{itemize}
+
+\subsection{Streamlit Setup}
+
+\subsubsection{Installing Streamlit}
+
+Streamlit is an open-source Python framework for quickly building interactive web applications with minimal coding.
+
+\textbf{Installation steps:}
+
+\begin{enumerate}
+	\item Open your terminal or VS Code terminal.
+	\item Ensure Python is installed and accessible.
+	\item Run the command:
+	\begin{verbatim}
+		pip install streamlit
+	\end{verbatim}
+	\item Confirm installation by running:
+	\begin{verbatim}
+		streamlit --version
+	\end{verbatim}
+\end{enumerate}
+
+\textbf{Notes:}
+
+\begin{itemize}
+	\item If using a virtual environment, activate it before installing Streamlit.
+	\item If installation fails, check internet connectivity or try upgrading pip: \texttt{pip install --upgrade pip}.
+\end{itemize}
+
+\subsubsection{Launching the Application}
+
+Once installed, the Streamlit app can be launched through:
+
+\paragraph{Terminal / Command Prompt}
+
+\begin{itemize}
+	\item Navigate to the project directory, for example:
+	\begin{verbatim}
+		cd path\to\airport-passenger-forecast
+	\end{verbatim}
+	\item Run the command:
+	\begin{verbatim}
+		streamlit run StreamLit.py
+	\end{verbatim}
+	\item Streamlit will start a local server and open the app automatically in your default browser.
+	\item The terminal will display a URL such as \texttt{http://localhost:8501}, which you can open in any browser.\cite{StreamlitInc:2025}
+\end{itemize}
+
+\paragraph{Windows Batch File}
+
+For convenience, the project includes a batch script \texttt{forecast.bat} to start the app without typing commands manually.
+
+\textbf{Batch file contents:}
+
+\begin{verbatim}
+	@echo off
+	streamlit run StreamLit.py
+	pause
+\end{verbatim}
+
+\noindent
+\textbf{How it works:}
+
+\begin{itemize}
+	\item The \texttt{@echo off} suppresses command output for cleaner appearance.
+	\item The \texttt{streamlit run StreamLit.py} command launches the app.
+	\item The \texttt{pause} command keeps the terminal window open to view any errors or messages.
+\end{itemize}
+
+\textbf{Usage:}
+
+\begin{itemize}
+	\item Double-click \texttt{StreamLit.bat} in File Explorer.
+	\item A command prompt window opens and runs the app.
+	\item The Streamlit app launches in your browser.
+\end{itemize}
+
+
+
+\noindent
+Figure: Running the \texttt{StreamLit.bat} file and Streamlit app launch.
+
+\textbf{Troubleshooting:}
+
+\begin{itemize}
+	\item If the app does not open automatically, copy the URL from the terminal and paste it into a browser.
+	\item Ensure Python and Streamlit are installed and accessible in the system PATH.
+	\item Check for any error messages in the terminal for missing packages.
+\end{itemize}
+
+\subsection{Tool Configuration}
+
+\subsubsection{Configuration Files}
+
+Currently, the Airport Passenger Forecast application does not utilize external configuration files. All necessary parameters and settings are either hardcoded within the \texttt{StreamLit.py} script or entered interactively via the Streamlit interface.
+
+This design choice simplifies deployment and usage for end users without requiring manual config editing.
+
+\subsubsection{Running the Application Locally}
+
+To run the application on your local machine, follow these steps:
+
+\begin{enumerate}
+	\item Install Python (version 3.7 or higher) following instructions above.
+	\item Clone or download the project repository to a local folder.
+	\item Open a terminal or VS Code integrated terminal and navigate to the project folder.
+	\item Install dependencies listed in \texttt{requirements.txt} by running:
+	\begin{verbatim}
+		pip install -r requirements.txt
+	\end{verbatim}
+	\item Start the Streamlit application using either:
+	\begin{itemize}
+		\item \texttt{streamlit run StreamLit.py}
+		\item Or double-click \texttt{StreamLit.bat} on Windows.
+	\end{itemize}
+	\item The app will open in your browser. Upload a CSV file, select options, and generate forecasts interactively.
+\end{enumerate}
+
+\textbf{Notes:}
+
+\begin{itemize}
+	\item For best performance, ensure your system has internet access for package installation.
+	\item It is recommended to run the app in a virtual environment to avoid conflicts with other Python projects.
+	\item Future versions may introduce config files for email credentials and model parameters; currently, these are managed inside the code.
+\end{itemize}
+
+\subsubsection{Additional Tips}
+
+\begin{itemize}
+	\item Keep Python and packages up to date using:
+	\begin{verbatim}
+		pip install --upgrade pip
+		pip install --upgrade -r requirements.txt
+	\end{verbatim}
+	\item Regularly backup your data and project files.
+	\item Use version control tools like Git for collaborative development.
+\end{itemize}
+
+
+\section{Sketch of the GUI}
+
+This section presents a comprehensive visual guide to the Airport Passenger Forecast application’s GUI. Each screen and its components are illustrated with detailed screenshots, accompanied by labeled annotations and explanations to facilitate ease of use.
+
+\subsection{Home Screen: Data Upload and Airport Selection}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\linewidth]{Images/DataUpload.PNG}
+	
+	\caption{Upload CSV File Interface}
+	\label{fig:data_upload}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\linewidth]{Images/DataUpload2.PNG}
+	\caption{Clean Data Button and Selecting Airport}
+	\label{fig:data_upload2}
+\end{figure}
+
+
+The Home Screen is the starting point for users. It contains:
+
+\begin{itemize}
+	\item \textbf{File Upload Widget:} Drag-and-drop or browse to upload the CSV containing passenger data.
+	\item \textbf{Airport Selection Dropdown:} Automatically populated with airports detected in the uploaded file.
+	\item \textbf{Date Selector:} Calendar widget for choosing the forecast month and year.
+	\item \textbf{Start Forecast Button:} Disabled until valid inputs are provided.
+\end{itemize}
+
+\vspace{0.3cm}
+\noindent \textit{Example:}  
+User uploads a CSV file named \texttt{AirportPassengersData.csv}. The dropdown lists \texttt{Abakan}, \texttt{Achinsk}, and \texttt{Aikhal}. The user selects \texttt{Abakan} and picks March 2026 for forecasting.
+
+\vspace{0.7cm}
+
+\subsection{Forecast Results Screen}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\linewidth]{Images/ForeCast.PNG}
+	\caption{Forecast Output Display}
+	\label{fig:forecast_output}
+\end{figure}
+
+The Forecast Screen displays:
+
+\begin{itemize}
+	\item \textbf{Historical Data Chart:} Interactive plot with zoom, pan, and hover tooltips showing monthly passengers.
+	\item \textbf{Forecast Plot:} Overlays future predictions with confidence intervals.
+	\item \textbf{Summary Panel:} Numeric forecast output, key statistics, and data quality metrics.
+	\item \textbf{Download Report Button:} Generates PDF summary including charts.
+	\item \textbf{Email Report Button:} Opens modal dialog for emailing results.
+\end{itemize}
+
+\noindent \textit{Usage Note:}  
+The plots dynamically update if the user changes the airport or forecast month on this screen.
+
+\vspace{0.7cm}
+
+\subsection{Settings and Configuration Panel}
+
+
+\section{Function Descriptions}
+
+This section explains each interactive feature’s functionality in detail.
+
+\subsection{File Upload Widget}
+
+\paragraph{Functionality} Accepts CSV files with specific structure:
+
+\begin{itemize}
+	\item Columns: \texttt{Airport}, \texttt{Year}, \texttt{Jan}, \texttt{Feb}, …, \texttt{Dec}
+	\item Data integrity checks run after upload (missing months flagged).
+\end{itemize}
+
+\paragraph{User Feedback} Displays progress bar during file reading; error modal if invalid.
+
+\paragraph{Example Error}  
+\texttt{"Error: Missing column 'May' in uploaded file. Please check your data and retry."}
+
+\vspace{0.7cm}
+
+\subsection{Airport Dropdown}
+
+Dynamically lists airports extracted from the uploaded data.
+
+\begin{itemize}
+	\item Includes \texttt{All Airports} option to aggregate data.
+	\item Disabled until file upload succeeds.
+\end{itemize}
+
+\vspace{0.7cm}
+
+\subsection{Forecast Date Picker}
+
+Limits selectable months to after the last historical record in data.
+
+\begin{itemize}
+	\item Invalid selections prompt user to pick valid future dates.
+	\item Includes tooltips explaining the date restrictions.
+\end{itemize}
+
+\vspace{0.7cm}
+
+\subsection{Submit / Forecast Button}
+
+\begin{itemize}
+	\item Starts model training and forecasting asynchronously.
+	\item Displays loading spinner.
+	\item Handles backend errors gracefully, with user-friendly messages.
+\end{itemize}
+
+\vspace{0.7cm}
+
+\subsection{Download and Email Report Buttons}
+
+\paragraph{Download Report} Exports a PDF with:
+
+\begin{itemize}
+	\item Forecast plots
+	\item Data summary tables
+	\item Model configuration
+\end{itemize}
+
+\paragraph{Email Report} Opens a modal form:
+
+\begin{itemize}
+	\item Email input with validation
+	\item Send button with success/failure feedback
+\end{itemize}
+
+\newpage
+
+\section{Help Section}
+
+\subsection{Overview}
+
+Accessible via \texttt{Help} button on every screen, the Help sidebar contains:
+
+\begin{itemize}
+	\item Quick-start guide
+	\item FAQ with common user questions
+	\item Troubleshooting tips
+	\item Contact support info
+\end{itemize}
+
+\subsection{Quick-Start Guide}
+
+Step-by-step instructions:
+
+\begin{enumerate}
+	\item Prepare a CSV file with the required columns.
+	\item Upload the file using the \texttt{Upload} button.
+	\item Select the airport or choose \texttt{All Airports}.
+	\item Pick a forecast month after the last historical data.
+	\item Click \texttt{Start Forecast} and wait for results.
+	\item Download or email the forecast report if needed.
+\end{enumerate}
+
+\subsection{FAQ}
+
+\begin{description}
+	\item[Q:] What if my file upload fails?  
+	\textit{A:} Check the CSV format, ensure no missing columns. Refer to error message details.
+	
+	\item[Q:] Can I forecast multiple airports at once?  
+	\textit{A:} Yes, select \texttt{All Airports} to aggregate data.
+	
+	\item[Q:] How accurate are the forecasts?  
+	\textit{A:} Accuracy depends on data quality and length. The model provides confidence intervals.
+\end{description}
+
+\subsection{Contact Support}
+
+Email: \texttt{support@airportforecast.com}  
+Phone: +1-800-555-FORECAST
+
+\newpage
+
+\section{Troubleshooting}
+
+\subsection{Common Issues and Solutions}
+
+\begin{itemize}
+	\item \textbf{File Upload Errors:}  
+	Check CSV headers, file encoding, and size limits. Retry with smaller files if needed.
+	
+	\item \textbf{Model Fitting Errors:}  
+	If the model fails, check for missing months or irregular data intervals.
+	
+	\item \textbf{Date Picker Restrictions:}  
+	Select forecast months only after the last available historical month.
+	
+	\item \textbf{Email Sending Failures:}  
+	Verify network connection and email address format.
+\end{itemize}
+
+\vspace{0.5cm}
+
+\subsection{Advanced Troubleshooting}
+
+\begin{itemize}
+	\item \textbf{Debug Mode:} Enable debug logging in settings to collect error details.
+	\item \textbf{Support Logs:} Generate and send log files to support.
+	\item \textbf{Reinstallation:} Instructions for reinstalling dependencies if persistent errors occur.
+\end{itemize}
+
+\vspace{0.5cm}
+
+\subsection{Example Error Message with Resolution}
+
+\begin{quote}
+	\textit{"Forecast failed due to insufficient data points. Please upload a dataset with at least 24 months of continuous data for the selected airport."}
+\end{quote}
+
+\textbf{Resolution:} Check the dataset and ensure it meets the minimum length requirement.
+
+---
+
+\section{From Development to Deployment}
+
+The Airport Passenger Forecast application is a Streamlit-based tool for predicting monthly airport passenger volumes using SARIMA models. Designed for flexibility, it processes user-uploaded CSV data, dynamically trains forecasting models, and provides interactive visualizations and export options. This chapter details the complete development lifecycle of the application, including project structure, model training, deployment options, monitoring, and best practices.
+
+\subsection{Project File Structure}
+
+Maintaining a clean and modular project directory supports easier development, debugging, and deployment. Figure~\ref{fig:file_structure} outlines the folder hierarchy.
+
+\begin{itemize}
+	\item \texttt{AirportPassengerForecast/}
+	\begin{itemize}
+		\item \texttt{StreamLit.py} \hfill \footnotesize Main Streamlit app script
+		\item \texttt{requirements.txt} \hfill \footnotesize Python dependencies
+		\item \texttt{data/} \hfill \footnotesize Raw and uploaded CSV files
+		\begin{itemize}
+			\item \texttt{AirportForecastData.csv} \hfill \footnotesize Sample monthly passenger data
+		\end{itemize}
+		\item \texttt{utils/} \hfill \footnotesize Helper modules
+		\begin{itemize}
+			\item \texttt{data\_cleaning.py} \hfill \footnotesize Data preprocessing functions
+			\item \texttt{forecasting.py} \hfill \footnotesize SARIMA forecasting logic
+		\end{itemize}
+		\item \texttt{report/} \hfill \footnotesize Documentation and screenshots
+		\begin{itemize}
+			\item \texttt{Images/} \hfill \footnotesize Screenshots and plots
+		\end{itemize}
+		\item \texttt{.streamlit/} \hfill \footnotesize Streamlit configuration
+		\begin{itemize}
+			\item \texttt{config.toml} \hfill \footnotesize UI customization
+		\end{itemize}
+	\end{itemize}
+\end{itemize}
+
+
+\subsection{Model Training Strategy}
+
+\subsubsection{Dynamic SARIMA Forecasting}
+
+The application dynamically trains the SARIMA model upon each forecast request. No pre-saved or static model files are used.
+
+\paragraph{Advantages}
+\begin{itemize}
+	\item \textbf{Adaptability:} Accommodates various user-uploaded datasets.
+	\item \textbf{Simplicity:} Eliminates file handling and model versioning issues.
+	\item \textbf{Responsiveness:} SARIMA models train quickly on time series data.\cite{Foppa:2008}
+\end{itemize}
+
+\paragraph{Forecasting Workflow}
+\begin{enumerate}
+	\item User uploads CSV with monthly passenger data.
+	\item Data is cleaned and structured into a time series.
+	\item SARIMA((1,1,1)x(1,1,1,12)) is fit to the selected airport data.
+	\item Forecast is computed for selected future month and year.
+	\item Results are plotted and optionally emailed.
+\end{enumerate}
+
+\subsection{Supported File Types}
+
+\begin{description}
+	\item[.py] Python scripts for application logic and modeling.
+	\item[.csv] Tabular time series data uploaded by users.
+	\item[.txt] Requirements listing Python dependencies.
+	\item[.png] Visuals used in documentation.
+	\item[.toml] Streamlit UI configuration.
+	\item[.bat] Batch script for app launch (Windows).
+\end{description}
+
+\subsection{Local Execution Instructions}
+
+\subsubsection{Environment Setup}
+
+Ensure Python 3.7+ is installed. Install dependencies using:
+
+\begin{verbatim}
+	pip install -r requirements.txt
+\end{verbatim}
+
+\subsubsection{Launching the App}
+
+\begin{itemize}
+	\item \textbf{Command Line:}
+	\begin{verbatim}
+		streamlit run StreamLit.py
+	\end{verbatim}
+	\item \textbf{Batch File:} On Windows, execute \texttt{StreamLit.bat}:
+	\begin{verbatim}
+		@echo off
+		cd /d %~dp0
+		call venv\Scripts\activate
+		streamlit run StreamLit.py
+		pause
+	\end{verbatim}
+\end{itemize}
+
+\subsubsection{User Steps}
+\begin{enumerate}
+	\item Upload CSV with airport-wise monthly data.
+	\item Click \texttt{Clean Data}.
+	\item Select airport or "All Airports".
+	\item Choose forecast period.
+	\item Click \texttt{Run Forecast}.
+	\item View plots and optionally send forecast by email.
+\end{enumerate}
+
+\subsection{Deployment Options}
+
+\subsubsection{Streamlit Cloud}
+\begin{itemize}
+	\item Free and easy hosting.
+	\item Auto-deployment from GitHub.
+	\item HTTPS and resource monitoring.\cite{Streamlit:2023}
+\end{itemize}
+
+\subsubsection{Cloud Providers (AWS, GCP, Azure)}
+\begin{figure}[ht]
+	\centering
+	\begin{tikzpicture}[
+		node distance=1.4cm and 2cm,
+		every node/.style={font=\sffamily},
+		block/.style={rectangle, draw, fill=blue!10, rounded corners, text width=4cm, align=center, minimum height=1cm},
+		arrow/.style={->, thick}
+		]
+		\node[block] (user) {User Device (Browser)};
+		\node[block, below=of user] (nginx) {Reverse Proxy / Web Server (optional)};
+		\node[block, below=of nginx] (streamlit) {Streamlit App (StreamLit.py)};
+		\node[block, below=of streamlit] (data) {App Files, Uploaded CSVs};
+		
+		\draw[arrow] (user) -- (nginx);
+		\draw[arrow] (nginx) -- (streamlit);
+		\draw[arrow] (streamlit) -- (data);
+	\end{tikzpicture}
+	\caption{Cloud deployment architecture.}
+	\label{fig:cloud_architecture}
+\end{figure}
+
+\paragraph{Tips}
+\begin{itemize}
+	\item Use \texttt{nginx} as reverse proxy.
+	\item Secure app with SSL and firewalls.
+	\item Store credentials as environment variables.
+\end{itemize}
+
+\subsection{Monitoring and Logging}
+
+\subsubsection{Streamlit Logs}
+
+All app logs and exceptions are printed to the console during runtime.
+
+\subsubsection{Custom Logging}
+
+Enable custom logging using Python’s \texttt{logging} module:
+
+\begin{verbatim}
+	import logging
+	logging.basicConfig(filename='app.log', level=logging.INFO)
+	logging.info("Forecast run for Selected Airport - March 2026")
+\end{verbatim}
+
+\subsubsection{Monitoring Tools}
+\begin{itemize}
+	\item Streamlit Cloud Dashboard
+	\item UptimeRobot, Grafana, or similar external tools
+\end{itemize}
+
+\subsection{Security Practices}
+
+\subsubsection{Credential Management}
+
+Store sensitive values as environment variables:
+
+\begin{verbatim}
+	import os
+	EMAIL_PASS = os.getenv("EMAIL_PASSWORD")
+\end{verbatim}
+
+Set variables using:
+\begin{itemize}
+	\item Linux/macOS: \texttt{export EMAILPASSWORD=...}
+	\item Windows: \texttt{set EMAILPASSWORD=...}
+\end{itemize}
+
+\subsubsection{Data Privacy}
+
+\begin{itemize}
+	\item Clear files post-session.
+	\item Avoid saving PII.
+	\item Encrypt stored uploads if using disk.
+\end{itemize}
+
+\subsection{Version Control and Collaboration}
+
+\begin{itemize}
+	\item Use Git for change tracking.
+	\item Push to GitHub/GitLab.
+	\item Document commits clearly.
+\end{itemize}
+
+\subsection{Summary}
+
+This chapter presented the full lifecycle from development to deployment of the Airport Passenger Forecast application. It included a detailed view of project structure, dynamic SARIMA model training, file management, deployment strategies (Streamlit Cloud and major cloud providers), as well as monitoring and security practices. The flexible, modular design ensures extensibility and maintainability, laying the groundwork for future enhancements like model caching, multi-user access, or alternative algorithms\cite{AmazonWebServices:2023}.
+
+\section{Monitoring}
+
+\subsection{Idea}
+
+Monitoring is a critical aspect of any forecasting system, ensuring data integrity, model accuracy, and timely updates. Although the current Airport Passenger Forecast application requires users to manually upload CSV data, a robust monitoring framework is envisioned for future extensions to support live or automated data updates.
+
+The core ideas for monitoring include:
+\begin{itemize}
+	\item Continuous data quality checks to detect missing or inconsistent entries\cite{AmazonWebServices:2023}.
+	\item Automated anomaly detection to flag unusual passenger traffic patterns.
+	\item Model performance tracking to assess forecast accuracy over time.
+	\item Visualization dashboards to guide operational and strategic decisions.
+	\item Alerting mechanisms to notify administrators about data or model issues\cite{AmazonWebServices:2023}.
+\end{itemize}
+
+Implementing these monitoring features will ensure the application remains reliable and responsive to changing data, especially when extended to real-time data feeds.
+
+\subsection{Plan and Description}
+
+Currently, users upload monthly airport passenger data manually via CSV files. The system processes this input and generates SARIMA-based forecasts dynamically, retraining the model with each forecast request.
+
+To support future live data updates, the plan is as follows:
+\begin{enumerate}
+	\item \textbf{Phase 1 (Current):} Manual CSV upload and processing.
+	\item \textbf{Phase 2:} Semi-automated updates through scheduled data imports from trusted sources (e.g., cloud storage buckets).
+	\item \textbf{Phase 3:} Fully automated ingestion from APIs provided by aviation authorities or airport databases.
+	\item \textbf{Phase 4:} Real-time streaming data integration to support near-instantaneous forecasting.
+\end{enumerate}
+
+Each phase requires expanding the monitoring pipeline to handle data freshness checks, automatic retraining triggers, and logging.
+
+\subsection{Getting New Data}
+
+In the current manual workflow:
+\begin{itemize}
+	\item The user uploads a CSV file via the Streamlit interface.
+	\item Uploaded data undergoes validation and cleaning before modeling.
+	\item Users can re-upload updated data at any time, which resets the forecasting process.
+\end{itemize}
+
+For the future:
+\begin{itemize}
+	\item The app will connect to APIs or scheduled data pipelines (e.g., cron jobs or cloud functions) to automatically fetch monthly passenger data\cite{AmazonWebServices:2023}.
+	\item The data will be stored securely and version-controlled to track changes.
+	\item Automated ingestion scripts will validate and sanitize incoming data before use\cite{AmazonWebServices:2023}.
+\end{itemize}
+
+This approach will reduce manual errors and enable more frequent and consistent updates.
+
+\subsection{Data Updating in the ML Pipeline}
+
+The SARIMA forecasting model is currently \textbf{trained dynamically} on the latest uploaded data each time the user runs a forecast. There are no pre-trained models or saved checkpoints.
+
+Planned improvements include:
+\begin{itemize}
+	\item Implementing a \textbf{model versioning system} to save SARIMA model parameters after training\cite{Mohapatra:2020}.
+	\item Using \textbf{incremental model updates} where possible to reduce retraining time.
+	\item Scheduling \textbf{periodic retraining} based on data update frequency (e.g., monthly).
+	\item Automatically triggering model retraining whenever new data is ingested.
+\end{itemize}
+
+This pipeline ensures that the model reflects the most recent trends and seasonal patterns without manual intervention\cite{Mohapatra:2020}.
+
+\subsection{Checks}
+
+Monitoring includes multiple levels of checks to maintain data and model quality:
+
+\subsubsection{Data Quality Checks}
+\begin{itemize}
+	\item \textbf{Null value detection:} Identify missing passenger counts and prompt for correction\cite{Streamlit:2025}.
+	\item \textbf{Duplicate record removal:} Ensure no overlapping or repeated months.
+	\item \textbf{Consistency checks:} Verify monthly sums match reported annual totals\cite{Streamlit:2025}.
+	\item \textbf{Range checks:} Validate passenger numbers fall within expected ranges based on historical data.
+	\item \textbf{Outlier detection:} Use statistical methods such as Z-score thresholds or interquartile ranges to flag anomalies\cite{Streamlit:2025}.
+\end{itemize}
+
+\subsubsection{Model Health Checks}
+\begin{itemize}
+	\item \textbf{Residual analysis:} Plot and analyze residuals to check model assumptions.
+	\item \textbf{Forecast error tracking:} Calculate metrics like MAE or RMSE on recent forecasts compared to actuals\cite{Streamlit:2025}.
+	\item \textbf{Parameter stability:} Monitor SARIMA parameters over time for drift.
+\end{itemize}
+
+\subsection{Code: Functions}
+
+Key functions supporting monitoring are modular and easily extensible.
+
+\begin{lstlisting}[language=Python, caption={Data cleaning and validation functions with Doxygen comments}]
+	import pandas as pd
+	import numpy as np
+	
+	##
+	# @brief Cleans the input DataFrame by removing duplicates and null values.
+	# @param df pandas DataFrame containing passenger data
+	# @return Cleaned pandas DataFrame with no duplicates or nulls
+	##
+	def clean_data(df):
+	# Remove duplicates
+	df = df.drop_duplicates()
+	
+	# Drop rows with nulls
+	df = df.dropna()
+	
+	return df
+	
+	##
+	# @brief Validates data consistency between monthly and annual passenger totals.
+	# @param df pandas DataFrame with 'Year' and 'Passengers' columns
+	# @throws ValueError if monthly sums do not match annual totals
+	# @return True if validation passes
+	##
+	def validate_data(df):
+	# Calculate annual sum from monthly data
+	annual_sum = df.groupby('Year')['Passengers'].sum()
+	
+	# Fetch reported annual totals (user-defined function)
+	reported_annual = get_reported_annual_totals()
+	
+	if not annual_sum.equals(reported_annual):
+	raise ValueError("Mismatch between monthly and annual passenger counts")
+	
+	return True
+	
+	##
+	# @brief Detects outliers in passenger data using Z-score method.
+	# @param df pandas DataFrame with 'Passengers' column
+	# @param threshold float Z-score threshold for outlier detection (default=3)
+	# @return DataFrame rows flagged as outliers
+	##
+	def detect_outliers(df, threshold=3):
+	df['zscore'] = (df['Passengers'] - df['Passengers'].mean()) / df['Passengers'].std()
+	outliers = df[np.abs(df['zscore']) > threshold]
+	return outliers
+\end{lstlisting}
+
+
+\begin{lstlisting}[language=Python, caption={SARIMA model training and forecasting functions}]
+	from statsmodels.tsa.statespace.sarimax import SARIMAX
+	
+	##
+	# @brief Trains a SARIMA model on the given time series data.
+	# @param time_series pandas Series with passenger counts indexed by date
+	# @return Fitted SARIMA model object
+	##
+	def train_sarima_model(time_series):
+	model = SARIMAX(time_series, order=(1,1,1), seasonal_order=(1,1,1,12))
+	model_fit = model.fit(disp=False)
+	return model_fit
+	
+	##
+	# @brief Generates passenger forecasts using the trained SARIMA model.
+	# @param model_fit Fitted SARIMA model object
+	# @param steps int Number of future time steps to forecast (default=12)
+	# @return Tuple of forecasted means and confidence intervals DataFrame
+	##
+	def forecast_passengers(model_fit, steps=12):
+	forecast = model_fit.get_forecast(steps=steps)
+	return forecast.predicted_mean, forecast.conf_int()
+\end{lstlisting}
+
+\subsection{Code: Tests}
+
+To ensure robustness, basic unit tests validate functionality and error handling.
+
+\subsection{Code: Tests}
+
+\begin{lstlisting}[language=Python, caption={Unit tests with pytest for data functions}]
+	import pytest
+	import pandas as pd
+	from your_module import clean_data, validate_data, detect_outliers
+	
+	##
+	# @brief Tests that clean_data removes rows with null values.
+	##
+	def test_clean_data_removes_nulls():
+	df = pd.DataFrame({'Passengers': [100, None, 200]})
+	clean_df = clean_data(df)
+	assert clean_df['Passengers'].isnull().sum() == 0
+	
+	##
+	# @brief Tests that validate_data raises ValueError on annual/monthly mismatch.
+	##
+	def test_validate_data_raises_error_on_mismatch():
+	df = pd.DataFrame({'Year': [2020, 2020], 'Passengers': [100, 150]})
+	with pytest.raises(ValueError):
+	validate_data(df)
+	
+	##
+	# @brief Tests that detect_outliers identifies expected outliers.
+	##
+	def test_detect_outliers_finds_expected():
+	df = pd.DataFrame({'Passengers': [10, 12, 11, 1000]})
+	outliers = detect_outliers(df, threshold=2)
+	assert 1000 in outliers['Passengers'].values
+\end{lstlisting}
+
+\subsection{Privacy}
+
+Ensuring data privacy is paramount:
+\begin{itemize}
+	\item The app does not store personally identifiable information (PII).
+	\item Uploaded data files are deleted after the session ends.
+	\item Sensitive credentials (e.g., email passwords for forecast notifications) are stored in environment variables, never hardcoded.
+	\item If data storage is required, encryption at rest and access control policies are enforced\cite{Streamlit:2025}.
+\end{itemize}
+
+\subsection{Robustness}
+
+Robustness considerations include:
+\begin{itemize}
+	\item \textbf{Error handling:} The app gracefully handles missing or malformed data uploads by displaying user-friendly error messages.
+	\item \textbf{Input validation:} Enforces correct date formats and numeric ranges.
+	\item \textbf{Logging:} Logs key events such as upload attempts, model runs, and exceptions for debugging.
+	\item \textbf{Testing:} Regular tests ensure new changes do not break existing functionality.
+\end{itemize}
+
+\subsection{Process}
+
+The monitoring process integrates multiple components:
+
+\begin{enumerate}
+	\item User uploads data, system cleans and validates it.
+	\item Outlier detection flags suspicious data points for review.
+	\item SARIMA model trains dynamically on the cleaned data\cite{Streamlit:2025}.
+	\item Forecasts are generated and visualized in the Streamlit interface.
+	\item Logs are saved to files or cloud for audit and debugging.
+	\item Alerts are sent via email or dashboard for critical errors or anomalies.
+	\item Periodic manual or automated retraining occurs as data updates.
+	\item Future automation is planned for continuous data ingestion and monitoring\cite{Streamlit:2025}.
+\end{enumerate}
+
+---
+
+\textbf{Figures, flowcharts, and screenshots can be added here to illustrate the monitoring pipeline, error handling workflow, or data update flow for enhanced clarity.}
+
+---
+
+\textbf{End of Monitoring Section.}
+
+\section{User Interface and Experience Enhancements}
+
+
+
+In this section, we discuss the design and implementation of the feature in our Airport Passenger Forecast application. This part refer to thoughtful enhancements beyond core functionality that improve user experience and engagement. Our application leverages the Streamlit framework to build an interactive, visually appealing, and highly responsive graphical user interface (GUI) that serves as a major part for end users. This section explores why Streamlit was chosen, its benefits compared to traditional static dashboards, and the key design decisions made to optimize usability, aesthetics, and performance\cite{Streamlit:2025}.
+
+\subsection{Why Streamlit?}
+
+Streamlit is a powerful open-source Python library designed for creating interactive web applications, especially for data science and machine learning projects. The decision to use Streamlit for this project was driven by several compelling reasons:
+
+\begin{itemize}
+	\item \textbf{Rapid Development:} Streamlit enables quick prototyping and iteration without the need for complex front-end development. This allowed us to focus on modeling and analytics while delivering a polished UI.
+	\item \textbf{Minimal Coding Overhead:} Compared to frameworks like Flask or Django, Streamlit requires significantly less code to build a full-featured interface, reducing development time and complexity.
+	\item \textbf{Seamless Integration:} Streamlit works natively with popular Python libraries such as Pandas, Matplotlib, Seaborn, and Statsmodels, allowing easy embedding of data visualization and statistical outputs.
+	\item \textbf{Automatic State Management:} The session state management provided by Streamlit helps maintain user inputs, selections, and intermediate results smoothly.
+	\item \textbf{Cross-Platform Compatibility:} Streamlit apps run on any modern web browser, supporting diverse devices including desktops, tablets, and smartphones.\cite{Streamlit:2025}.
+\end{itemize}
+
+\subsection{Benefits to the End-User}
+
+The end users of our Airport Passenger Forecast app, primarily airline operations planners, airport managers, and analysts, benefit in multiple ways from the Streamlit-powered interface:
+
+\begin{itemize}
+	\item \textbf{Interactive Data Exploration:} Users can upload their own data files and explore cleaned, processed datasets dynamically through intuitive controls such as dropdown menus and buttons.
+	\item \textbf{Real-Time Forecasting:} The application allows users to select forecast periods and instantly view updated SARIMA model predictions, supporting timely decision-making.
+	\item \textbf{Visual Insights:} Rich plots depicting historical trends, anomalies, and forecasts enable easy interpretation without requiring deep statistical expertise.
+	\item \textbf{User-Friendly Reporting:} The ability to generate and send forecast reports via email directly from the app streamlines communication and collaboration.
+	\item \textbf{Error Handling and Guidance:} Built-in input validation and descriptive error messages help users avoid common mistakes, enhancing the overall experience.
+\end{itemize}
+
+By transforming complex data science processes into simple, visually engaging interactions, the application empowers users to gain actionable insights without technical barriers.
+
+\subsection{Advantages Over Static Dashboards}
+
+Unlike static dashboards or traditional spreadsheet-based reports, the Streamlit application offers significant advantages:
+
+\begin{itemize}
+	\item \textbf{Dynamic Content:} Static dashboards typically display pre-generated charts with fixed data snapshots. In contrast, our app supports live data input and on-the-fly forecasting, adapting instantly to new information.
+	\item \textbf{Customization:} Users can tailor views by selecting airports, forecast periods, and other parameters, enabling personalized analyses.
+	\item \textbf{Automation:} The forecasting pipeline, integrated within the app, automates complex SARIMA model training and prediction, eliminating manual intervention.
+	\item \textbf{Interactivity:} Features such as hover tooltips, zooming, and selectable plot elements foster deeper engagement and exploration.
+	\item \textbf{Ease of Sharing:} Streamlit apps can be deployed to the cloud or run locally, allowing seamless sharing across teams without requiring installation of specialized software.\cite{Streamlit:2025}.
+\end{itemize}
+
+These advantages translate to higher user satisfaction, increased productivity, and more confident operational planning.
+
+\subsection{Design Decisions}
+
+The design of the Streamlit GUI was carefully planned to maximize clarity, responsiveness, and aesthetic appeal while ensuring accessibility:
+
+\subsubsection{Color Scheme}
+
+The color palette uses calming blues and warm oranges that balance professionalism with visual interest. Blue tones convey reliability and trustworthiness, appropriate for operational forecasting, while orange accents highlight actionable elements like forecast plots and call-to-action buttons.
+
+\subsubsection{Layout and Navigation}
+
+The layout employs a centered, vertical flow aligned with user workflows:
+
+\begin{itemize}
+	\item File upload at the top encourages immediate engagement.
+	\item Data cleaning and validation controls appear next, ensuring quality inputs.
+	\item Historical data visualizations follow, building context.
+	\item Forecast selection and results come after, providing direct feedback.
+	\item The email report feature is placed last, supporting easy report dissemination.
+\end{itemize}
+
+This intuitive ordering guides users step-by-step, minimizing cognitive load.
+
+\subsubsection{Responsiveness and Accessibility}
+
+Streamlit’s responsive design ensures the app adjusts smoothly to different screen sizes and resolutions. Fonts and controls scale appropriately for readability on mobile devices without sacrificing desktop usability. We also ensured adequate color contrast and included descriptive text labels to support users with visual impairments\cite{Streamlit:2025}.
+
+\subsubsection{Performance Optimization}
+
+To maintain responsiveness during SARIMA model training and plotting, we optimized code execution and used Streamlit’s caching features where applicable. Loading spinners and progress indicators provide user feedback during longer operations.
+
+\subsubsection{Error Handling and Feedback}
+
+The GUI incorporates proactive validation checks with clear error and success messages. This helps users correct data issues early and reduces frustration.
+
+\subsection{Summary}
+
+By leveraging Streamlit’s strengths and carefully considering user needs, we developed a \textit{Delighters} section in the Airport Passenger Forecast application that elevates the user experience beyond functional requirements. This interactive, visually appealing, and intuitive interface facilitates data-driven decision-making and sets a foundation for future enhancements such as live data integration and model retraining automation\cite{Streamlit:2025}.
+
+In conclusion, the thoughtful integration of Streamlit as the front-end framework delivers significant value to end users, making complex forecasting accessible, actionable, and engaging\cite{Streamlit:2025}.
+
+

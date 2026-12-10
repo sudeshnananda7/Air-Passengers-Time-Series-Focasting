@@ -1,0 +1,166 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Subash karapparambu Suresh Kumar $
+% $Datum: 2025-04-20 01:36:02Z $
+% $Pfad: D:/Github SS Main/BA25-06-Time-Series/report/Contents/en/SBOM.tex $
+% $Version: 1 $
+%
+% !TeX encoding = utf8
+% !TeX root = Rename
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+
+
+
+\chapter{Software Bill of Material}
+A Software Bill of Materials (SBOM) serves as a structured inventory of all software components, tools, libraries, and packages utilized in our project, \textit{Air Passenger Forecasting Using SARIMA}. The SBOM ensures transparency, reproducibility, and security by explicitly documenting dependencies, their versions, licenses, and origins. For data-driven applications such as time series forecasting, this level of clarity is essential for maintaining reliable outcomes and enabling seamless collaboration.
+
+\section{Overview}
+This section details the software stack used for forecasting Russian air passenger volumes using the SARIMA model. Each tool or library was selected for its relevance, maturity, and compatibility with time series forecasting and deployment needs. The structure follows the categories of Tool, Completeness, and Documentation.
+
+\section{Software Tools Used}
+
+\subsection{Python (v3.10+)}
+\textbf{Tool:} Python is the primary programming language used for all data processing, modeling, and visualization tasks.  
+
+\textbf{Completeness:} Python offers a comprehensive ecosystem of data science libraries. Its flexibility and community support make it ideal for time series forecasting workflows.  
+
+\textbf{Documentation:} Official Python docs (\url{https://docs.python.org/3/}) provide extensive guidance, supported by thousands of tutorials and Stack Overflow threads.
+
+\subsection{NumPy}
+\textbf{Tool:} Used for numerical operations, particularly with time-indexed arrays and matrix computations.  
+
+\textbf{Completeness:} Forms the backbone of almost every scientific Python library; efficient and robust.  
+
+\textbf{Documentation:} Available at \url{https://numpy.org/doc/}
+
+\subsection{pandas}
+\textbf{Tool:} Primary library for data manipulation, including time-indexed slicing, grouping, and filtering.  
+
+\textbf{Completeness:} Offers robust support for datetime operations and missing value handling, ideal for our air traffic dataset.  
+
+\textbf{Documentation:} \url{https://pandas.pydata.org/docs/}
+
+\subsection{Matplotlib}
+\textbf{Tool:} Standard 2D plotting library used for exploratory data analysis and evaluation plots.  
+
+\textbf{Completeness:} Fully customizable and integrates well with pandas and NumPy.  
+
+\textbf{Documentation:} \url{https://matplotlib.org/stable/contents.html}
+
+\subsection{Seaborn}
+\textbf{Tool:} Statistical plotting library built on Matplotlib. Used for visualizing distributions and correlation heatmaps.  
+
+\textbf{Completeness:} Aesthetically pleasing default styles and high-level API make it effective for quick EDA.  
+
+\textbf{Documentation:} \url{https://seaborn.pydata.org/}
+
+\subsection{statsmodels}
+\textbf{Tool:} Core library for implementing SARIMA, seasonal decomposition, and statistical diagnostics.  
+
+\textbf{Completeness:} Contains robust implementations of time series models with statistical interpretation tools.  
+
+\textbf{Documentation:} \url{https://www.statsmodels.org/stable/index.html}
+
+\subsection{scipy.stats}
+\textbf{Tool:} Used for z-score based outlier detection and statistical summaries.  
+
+\textbf{Completeness:} Rich suite of functions for hypothesis testing and distribution analysis.  
+
+\textbf{Documentation:} \url{https://docs.scipy.org/doc/scipy/}
+
+\subsection{Streamlit}
+\textbf{Tool:} Lightweight web framework for building interactive dashboards to display forecasts.  
+
+\textbf{Completeness:} Simple to use, deploys locally or to the cloud, and perfect for communicating results to stakeholders.  
+
+\textbf{Documentation:} \url{https://docs.streamlit.io/}
+
+\subsection{Jupyter Notebook}
+\textbf{Tool:} Interactive environment used during development and experimentation.  
+
+\textbf{Completeness:} Ideal for combining live code, markdown, and plots in a single document.  
+
+\textbf{Documentation:} \url{https://jupyter.org/documentation}
+
+\subsection{TeXLive + TeXstudio}
+\textbf{Tool:} Used for writing professional documentation and reports using LaTeX.  
+
+\textbf{Completeness:} Ensures academic quality with proper citation, layout control, and automated lists/tables.  
+
+\textbf{Documentation:} \url{https://www.tug.org/texlive/} and \url{https://www.texstudio.org/}
+
+\subsection{Git and GitHub}
+\textbf{Tool:} Version control and collaboration. GitHub was used to host source code, notebooks, and documentation.  
+
+\textbf{Completeness:} Allows history tracking, collaboration, and backup. GitHub Actions can automate testing or deployments.  
+
+\textbf{Documentation:} \url{https://git-scm.com/doc} and \url{https://docs.github.com/}
+
+\section{Conclusion}
+The selected software stack covers the complete data science lifecycle—from acquisition, preprocessing, and modeling to visualization and deployment. The libraries are well-documented, community-supported, and extensively tested, ensuring reproducibility and scalability of the air passenger forecasting system.
+\begin{table}[H]
+	\centering
+	\renewcommand{\arraystretch}{1.1}
+	\caption{Software Requirements}
+	\label{tab:software-requirements}
+	\begin{tabular}{||m{2.2cm}|m{1.4cm}|m{3cm}|m{2.5cm}|m{2.8cm}||}
+		\hline
+		\textbf{Software} & \textbf{Version} & \textbf{License} & \textbf{Dependencies} & \textbf{Libraries/Tools} \\
+		\hline
+		Python & 3.11.3 & PSF License & None mandatory; virtualenv recommended & pandas, NumPy, Matplotlib, statsmodels \\
+		\hline
+		Jupyter Notebook & Latest & BSD & Python, IPython kernel & Interactive code/visual output \\
+		\hline
+		PyCharm (Community) & 2023.1.2 & Apache 2.0 & JRE & Git, Python Interpreter \\
+		\hline
+		ARIMA Model (via statsmodels) & N/A & statsmodels BSD & numpy, scipy & Time series forecasting model \\
+		\hline
+	\end{tabular}
+\end{table}
+
+
+\begin{table}[H]
+	\centering
+	\caption{Python Packages and Dependencies}
+	\label{tab:python-packages}
+	\begin{tabular}{||m{3cm}|m{1.5cm}|m{3.5cm}|m{4cm}||}
+		\hline
+		\textbf{Package} & \textbf{Version} & \textbf{License} & \textbf{Dependencies} \\
+		\hline
+		pandas & 2.1.4 & BSD License & numpy (>=1.16.6), python-dateutil, pytz \\
+		\hline
+		numpy & 1.26.2 & BSD License & - \\
+		\hline
+		matplotlib & 3.8.2 & PSF License & numpy, kiwisolver, Pillow, cycler \\
+		\hline
+		statsmodels & 0.14.0 & BSD License & scipy, numpy, patsy \\
+		\hline
+		seaborn & 0.12.2 & BSD License & matplotlib, numpy, pandas \\
+		\hline
+	\end{tabular}
+\end{table}
+\begin{table}[H]
+	\centering
+	\caption{Hardware Requirements}
+	\label{tab:hardware}
+	\begin{tabular}{||m{4cm}|m{6cm}|m{2cm}||}
+		\hline
+		\textbf{Hardware} & \textbf{Description} & \textbf{Quantity} \\
+		\hline
+		Standard Laptop & Minimum 8GB RAM, i5 CPU or equivalent, required for model training and visualization & 1 \\
+		\hline
+		External Mouse & Optional for ease of interaction during notebook presentation & 1 \\
+		\hline
+	\end{tabular}
+\end{table}
+
+
+
+\FILE{requirements.txt}
+
+
+

@@ -1,0 +1,1148 @@
+\doxysection{Air\+Passengerscode\+\_\+doxygen\+\_\+full Namespace Reference}
+\hypertarget{namespace_air_passengerscode__doxygen__full}{}\label{namespace_air_passengerscode__doxygen__full}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a313d598a9e97ca2f43c7cb3ffd04902c}{create\+\_\+dashboard}} (\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_ac240cd5527c8b6070d2b2e08ca1e2fb9}{png\+\_\+files}}, output\+\_\+file=\textquotesingle{}passenger\+\_\+analysis\+\_\+dashboard.\+html\textquotesingle{})
+\begin{DoxyCompactList}\small\item\em Brief description of the {\ttfamily create\+\_\+dashboard} function. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a32a75b44fa28504440c8306afe15c906}{df}} = pd.\+read\+\_\+csv(\textquotesingle{}russian\+\_\+passenger\+\_\+air\+\_\+service\+\_\+2.\+csv\textquotesingle{}, parse\+\_\+dates=\mbox{[}\textquotesingle{}Month\textquotesingle{}\mbox{]})
+\begin{DoxyCompactList}\small\item\em Load dataset from CSV with appropriate error handling. \end{DoxyCompactList}\item 
+list \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a45e04ef88462eaa8997fccc5152b15f1}{monthly\+\_\+data}} = \mbox{[}$\,$\mbox{]}
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a58b192f21b9f711d4d53046190e1452f}{month\+\_\+name}} = pd.\+to\+\_\+datetime(str(month\+\_\+num), \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a4d7352bd70c55a7169bbba8d25932cd1}{format}}=\textquotesingle{}\%m\textquotesingle{}).strftime(\textquotesingle{}\%B\textquotesingle{})
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a299959b4c7b77645f9e7a1609054be1f}{month\+\_\+df}} = \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a32a75b44fa28504440c8306afe15c906}{df}}\mbox{[}\mbox{[}\textquotesingle{}Airport name\textquotesingle{}, \textquotesingle{}Year\textquotesingle{}, \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a58b192f21b9f711d4d53046190e1452f}{month\+\_\+name}}\mbox{]}\mbox{]}.copy()
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a4d7352bd70c55a7169bbba8d25932cd1}{format}}
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_aadb62ceead1971db8bfca3e3cf34ede1}{errors}}
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a84f184619919d79c46a01a4c9a92b43f}{figsize}}
+\begin{DoxyCompactList}\small\item\em Visualization block. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_aa51cf8480472465c2f8baf9ac2fff677}{bins}}
+\begin{DoxyCompactList}\small\item\em Visualization block. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a195e98b63c60344d07e6c775f82b5de8}{airport\+\_\+data}} = \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a32a75b44fa28504440c8306afe15c906}{df}}\mbox{[}\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a32a75b44fa28504440c8306afe15c906}{df}}\mbox{[}\textquotesingle{}Airport name\textquotesingle{}\mbox{]} == airport\mbox{]}
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_ae986902a94d35b81a68c2381cc8cd6dd}{label}}
+\begin{DoxyCompactList}\small\item\em Visualization block. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a291a23bdcea593cae2143df64515bcf6}{rotation}}
+\begin{DoxyCompactList}\small\item\em Visualization block. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a48b924b2bcf693a6ad7e1eebf13dc466}{result}} = seasonal\+\_\+decompose(\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a32a75b44fa28504440c8306afe15c906}{df}}\mbox{[}\textquotesingle{}Passengers\textquotesingle{}\mbox{]}, \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a2f3277d127fdcff330fc64119a28a097}{model}}=\textquotesingle{}additive\textquotesingle{}, period=12)
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_abbfee608f4cb0d4a67749ff7612c280a}{train}}
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a01c10bb586c7475fbeb8918352e87898}{test}}
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a395a92d74f3cdc71ac8efae50cddb38f}{test\+\_\+size}}
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_ab76457f5de15bcc2c40e6eff25ca378c}{shuffle}}
+\item 
+tuple \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a3b8b76123ac0404ef4edf2977572d4ba}{order}} = (1, 1, 1)
+\begin{DoxyCompactList}\small\item\em SARIMA model non-\/seasonal order (p, d, q). \end{DoxyCompactList}\item 
+tuple \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a04468a919d80cf51b3e0ced2e0faebeb}{seasonal\+\_\+order}} = (1, 1, 1, 12)
+\begin{DoxyCompactList}\small\item\em SARIMA model seasonal order (P, D, Q, s). \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a2f3277d127fdcff330fc64119a28a097}{model}} = SARIMAX(\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_abbfee608f4cb0d4a67749ff7612c280a}{train}}\mbox{[}\textquotesingle{}Passengers\+\_\+diff\textquotesingle{}\mbox{]}, \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a3b8b76123ac0404ef4edf2977572d4ba}{order}}=\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a3b8b76123ac0404ef4edf2977572d4ba}{order}}, \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a04468a919d80cf51b3e0ced2e0faebeb}{seasonal\+\_\+order}}=\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a04468a919d80cf51b3e0ced2e0faebeb}{seasonal\+\_\+order}})
+\begin{DoxyCompactList}\small\item\em Define and instantiate the SARIMAX model. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a0f2efad90f99136988579a76853a9470}{results}} = model.\+fit(maxiter=100)
+\begin{DoxyCompactList}\small\item\em Fit the SARIMA model to training data. \end{DoxyCompactList}\item 
+list \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_ac24e51921a7cdcc5abf5147b390c5160}{p}} = \mbox{[}0, 1, 2\mbox{]}
+\item 
+list \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a8d71025561ee9957e5896c4cf3996b78}{d}} = \mbox{[}0, 1\mbox{]}
+\item 
+list \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a484f2d6e32344f4b2bc3ae25f8956b77}{q}} = \mbox{[}0, 1, 2\mbox{]}
+\item 
+list \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a39f51963ddebc44b47a25788547d7906}{P}} = \mbox{[}0, 1\mbox{]}
+\item 
+list \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a3b8718bb3df01db286dacd5840467115}{D}} = \mbox{[}0, 1\mbox{]}
+\item 
+list \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a1df58df65db0175ed7268de90bc08c79}{Q}} = \mbox{[}0, 1\mbox{]}
+\item 
+list \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a85f707e762df969239d5c5cbf5c55b45}{s}} = \mbox{[}12\mbox{]}
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_ac84782906de4b875b3a0ceb94d09c0f2}{pdq}} = list(itertools.\+product(\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_ac24e51921a7cdcc5abf5147b390c5160}{p}}, \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a8d71025561ee9957e5896c4cf3996b78}{d}}, \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a484f2d6e32344f4b2bc3ae25f8956b77}{q}}))
+\item 
+list \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a34ceb0f534583cd736019d3fc6e056bb}{seasonal\+\_\+pdq}} = \mbox{[}(\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_ac519730eb7a6700320b6304d442c1600}{x}}\mbox{[}0\mbox{]}, \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_ac519730eb7a6700320b6304d442c1600}{x}}\mbox{[}1\mbox{]}, \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_ac519730eb7a6700320b6304d442c1600}{x}}\mbox{[}2\mbox{]}, 12) for \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_ac519730eb7a6700320b6304d442c1600}{x}} in list(itertools.\+product(\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a39f51963ddebc44b47a25788547d7906}{P}}, \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a3b8718bb3df01db286dacd5840467115}{D}}, \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a1df58df65db0175ed7268de90bc08c79}{Q}}))\mbox{]}
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a6f4add299d2f1764ccb9224c4ddff2e2}{best\+\_\+params}} = None
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_ad0e45dc23a5d463b214aea0819aada1f}{best\+\_\+rmse}} = float(\textquotesingle{}inf\textquotesingle{})
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_aaf724b9487eba2b6bf7323cea885e8fc}{pred}} = results.\+get\+\_\+prediction(start=len(\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_abbfee608f4cb0d4a67749ff7612c280a}{train}}), end=len(\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a32a75b44fa28504440c8306afe15c906}{df}})-\/1)
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a8d2ce44273a0199dec5ce6ee27fa2459}{predictions}} = pred.\+predicted\+\_\+mean
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a637845e496c57974ebf8b04efa6f8df4}{rmse}} = np.\+sqrt(mean\+\_\+squared\+\_\+error(\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a01c10bb586c7475fbeb8918352e87898}{test}}\mbox{[}\textquotesingle{}Passengers\+\_\+diff\textquotesingle{}\mbox{]}, \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a8d2ce44273a0199dec5ce6ee27fa2459}{predictions}}))
+\item 
+dict \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a76901be83a42aa1de68f55b99e2f0b85}{data}}
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_af8133e62ebbd762d80dc429193619578}{kde}}
+\begin{DoxyCompactList}\small\item\em Visualization block. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_ae9e4d999eb8516b722131fceeac12b63}{True}}
+\begin{DoxyCompactList}\small\item\em Visualization block. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a8e6bf62bd351bbf0384092020a08b2d2}{color}}
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_ac519730eb7a6700320b6304d442c1600}{x}}
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a1f24a98c79571966275fff4e6afa2d3c}{palette}}
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_ad978ecea1c840d3024e68e58c28b79ab}{fig1}}
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_ada99186f3253d18fa35ef0970a599a82}{ax1}}
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a6a5e2000e8c45eff823fb9cadfcba98d}{ax}}
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_ac85568adc32b8209b5c04c7e5e074d3f}{fig2}}
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a86c11c3189aab16c8ce384975361691b}{ax2}}
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_aaf1c2e06a9c61b167b780a59bba7eb9d}{fig3}} = result.\+plot()
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a1c28bfe0c78a3743684d21818cbfcc3a}{y}}
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a54240dab911e8d16b7ca2c4d17e8c51b}{rect}}
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a346c948744c241e9d6949164b12b1f3a}{fig4}}
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a812252319644b686312a61529dbfe7f8}{ax4}}
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_ab3339caf89bfb3122330a9a59f359a7d}{train\+\_\+data}} = \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a32a75b44fa28504440c8306afe15c906}{df}}\mbox{[}\textquotesingle{}Passengers\textquotesingle{}\mbox{]}
+\begin{DoxyCompactList}\small\item\em Suppress warnings during model fitting or processing. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a2aad746163aacb29efa51dac2b08978c}{fitted\+\_\+model}} = model.\+fit(disp=False)
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_aa218d7ae14ab6c381bd0566da4a2838a}{forecast\+\_\+1\+\_\+year}} = fitted\+\_\+model.\+get\+\_\+forecast(steps=12)
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a550436669d73cd898ebc511b94f28ed1}{forecast\+\_\+3\+\_\+years}} = fitted\+\_\+model.\+get\+\_\+forecast(steps=36)
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a43c0ed5c9968baf9c2685e3345add94e}{forecast\+\_\+5\+\_\+years}} = fitted\+\_\+model.\+get\+\_\+forecast(steps=60)
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_ad88a479229aed062fa0280937fb75b79}{freq}} = df.\+index.\+freq
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a985a83933836a63aeb925f8365573a15}{forecast\+\_\+start}} = pd.\+Timestamp(\textquotesingle{}2020-\/01-\/01\textquotesingle{})
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a27a9743ffa8f2de6374a016b8b66df73}{forecast\+\_\+dates\+\_\+1yr}} = pd.\+date\+\_\+range(start=\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a985a83933836a63aeb925f8365573a15}{forecast\+\_\+start}}, periods=12, \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_ad88a479229aed062fa0280937fb75b79}{freq}}=\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_ad88a479229aed062fa0280937fb75b79}{freq}})
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_ab0082311ffeadf0b9265e995b43d5908}{forecast\+\_\+dates\+\_\+3yr}} = pd.\+date\+\_\+range(start=\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a985a83933836a63aeb925f8365573a15}{forecast\+\_\+start}}, periods=36, \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_ad88a479229aed062fa0280937fb75b79}{freq}}=\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_ad88a479229aed062fa0280937fb75b79}{freq}})
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a3bf28b610d15b6c38f392cbf36b76148}{forecast\+\_\+dates\+\_\+5yr}} = pd.\+date\+\_\+range(start=\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a985a83933836a63aeb925f8365573a15}{forecast\+\_\+start}}, periods=60, \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_ad88a479229aed062fa0280937fb75b79}{freq}}=\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_ad88a479229aed062fa0280937fb75b79}{freq}})
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a9b03b64ef59282c42c8c5a20ec2b4929}{fig}}
+\begin{DoxyCompactList}\small\item\em Visualization block. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a002ffc4ebc8ba7dec795af92a357c887}{axes}}
+\begin{DoxyCompactList}\small\item\em Visualization block. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a98f96d3ebc9a65d4791770b51125159e}{fontsize}}
+\begin{DoxyCompactList}\small\item\em Visualization block. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_afdfee8802879cdf625d60e04c42a9fe5}{fontweight}}
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a61f7ac1490a92adeb1870cc3eebcfd45}{recent\+\_\+data}} = df.\+loc\mbox{[}df.\+index $>$= \textquotesingle{}2015-\/01-\/01\textquotesingle{}\mbox{]} if any(df.\+index $>$= \textquotesingle{}2015-\/01-\/01\textquotesingle{}) else df.\+iloc\mbox{[}-\/60\+:\mbox{]}
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_adf2bc77d1bb73fb500f85eb0e7bcc8f7}{linewidth}}
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a79db62e33bc7f5c6e6b45b3d1855d308}{linestyle}}
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_aa17acfdd3948e0be8a89f9403881b3c8}{alpha}}
+\begin{DoxyCompactList}\small\item\em Visualization block. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_ac7fd197ce8b0cbed52637ed404e54a3e}{markersize}}
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a57b95177177a4406d744270e25c0a6a7}{axis}}
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a67fc41c9ee544573439ddd69679419e1}{dpi}}
+\begin{DoxyCompactList}\small\item\em Visualization block. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a8979bbb5aa22fa72e6da5a92414bb5c7}{bbox\+\_\+inches}}
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_acb65c0fa233f48f5ebe99df4c46ba0f7}{forecast\+\_\+2021\+\_\+2022}} = forecast\+\_\+3\+\_\+years.\+predicted\+\_\+mean\mbox{[}12\+:36\mbox{]}
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_ad8d094e8a6a82a2eeb2ae6aefb77c8f4}{forecast\+\_\+2023\+\_\+2024}} = forecast\+\_\+5\+\_\+years.\+predicted\+\_\+mean\mbox{[}36\+:60\mbox{]}
+\item 
+dict \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a38d19705d47b07b9126c43744915321d}{yearly\+\_\+forecasts}}
+\item 
+list \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_ac240cd5527c8b6070d2b2e08ca1e2fb9}{png\+\_\+files}}
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_ab6dd6877ac268d997c18e2aebb4b3de4}{dashboard\+\_\+file}} = \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a313d598a9e97ca2f43c7cb3ffd04902c}{create\+\_\+dashboard}}(\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_ac240cd5527c8b6070d2b2e08ca1e2fb9}{png\+\_\+files}})
+\begin{DoxyCompactList}\small\item\em Generate an interactive HTML dashboard from saved plot images. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a326159211358b4407ab6829ef353c44a}{encoding}}
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a8ac5bc843c0bb51d048e4b7c6d40c6a5}{html\+\_\+content}} = f.\+read()
+\item 
+\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a54001f1e7352b4af98126188a4bade97}{file\+\_\+path}} = os.\+path.\+abspath(\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_ab6dd6877ac268d997c18e2aebb4b3de4}{dashboard\+\_\+file}})
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a313d598a9e97ca2f43c7cb3ffd04902c}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!create\_dashboard@{create\_dashboard}}
+\index{create\_dashboard@{create\_dashboard}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{create\_dashboard()}{create\_dashboard()}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a313d598a9e97ca2f43c7cb3ffd04902c} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+create\+\_\+dashboard (\begin{DoxyParamCaption}\item[{}]{png\+\_\+files}{, }\item[{}]{output\+\_\+file}{ = {\ttfamily \textquotesingle{}passenger\+\_\+analysis\+\_\+dashboard.html\textquotesingle{}}}\end{DoxyParamCaption})}
+
+
+
+Brief description of the {\ttfamily create\+\_\+dashboard} function. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em png\+\_\+files} & Description of png\+\_\+files. \\
+\hline
+{\em output\+\_\+file=\textquotesingle{}passenger\+\_\+analysis\+\_\+dashboard.\+html\textquotesingle{}} & Description of output\+\_\+file=\textquotesingle{}passenger\+\_\+analysis\+\_\+dashboard.\+html\textquotesingle{}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Description of the return value.
+\end{DoxyReturn}
+\begin{DoxyVerb}Creates an interactive dashboard HTML file displaying PNG images
+
+Args:
+    png_files (list): List of PNG file paths
+    output_file (str): Output HTML file name
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00857}{857}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a195e98b63c60344d07e6c775f82b5de8}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!airport\_data@{airport\_data}}
+\index{airport\_data@{airport\_data}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{airport\_data}{airport\_data}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a195e98b63c60344d07e6c775f82b5de8} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+airport\+\_\+data = \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a32a75b44fa28504440c8306afe15c906}{df}}\mbox{[}\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a32a75b44fa28504440c8306afe15c906}{df}}\mbox{[}\textquotesingle{}Airport name\textquotesingle{}\mbox{]} == airport\mbox{]}}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00141}{141}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_aa17acfdd3948e0be8a89f9403881b3c8}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!alpha@{alpha}}
+\index{alpha@{alpha}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{alpha}{alpha}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_aa17acfdd3948e0be8a89f9403881b3c8} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+alpha}
+
+
+
+Visualization block. 
+
+Visualization block.
+
+Visualization block.
+
+Visualization block. 
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00685}{685}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a6a5e2000e8c45eff823fb9cadfcba98d}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!ax@{ax}}
+\index{ax@{ax}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{ax}{ax}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a6a5e2000e8c45eff823fb9cadfcba98d} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+ax}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00571}{571}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_ada99186f3253d18fa35ef0970a599a82}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!ax1@{ax1}}
+\index{ax1@{ax1}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{ax1}{ax1}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_ada99186f3253d18fa35ef0970a599a82} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+ax1}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00570}{570}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a86c11c3189aab16c8ce384975361691b}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!ax2@{ax2}}
+\index{ax2@{ax2}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{ax2}{ax2}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a86c11c3189aab16c8ce384975361691b} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+ax2}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00578}{578}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a812252319644b686312a61529dbfe7f8}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!ax4@{ax4}}
+\index{ax4@{ax4}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{ax4}{ax4}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a812252319644b686312a61529dbfe7f8} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+ax4}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00598}{598}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a002ffc4ebc8ba7dec795af92a357c887}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!axes@{axes}}
+\index{axes@{axes}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{axes}{axes}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a002ffc4ebc8ba7dec795af92a357c887} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+axes}
+
+
+
+Visualization block. 
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00673}{673}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a57b95177177a4406d744270e25c0a6a7}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!axis@{axis}}
+\index{axis@{axis}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{axis}{axis}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a57b95177177a4406d744270e25c0a6a7} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+axis}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00741}{741}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a8979bbb5aa22fa72e6da5a92414bb5c7}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!bbox\_inches@{bbox\_inches}}
+\index{bbox\_inches@{bbox\_inches}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{bbox\_inches}{bbox\_inches}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a8979bbb5aa22fa72e6da5a92414bb5c7} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+bbox\+\_\+inches}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00746}{746}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a6f4add299d2f1764ccb9224c4ddff2e2}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!best\_params@{best\_params}}
+\index{best\_params@{best\_params}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{best\_params}{best\_params}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a6f4add299d2f1764ccb9224c4ddff2e2} 
+tuple Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+best\+\_\+params = None}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00268}{268}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_ad0e45dc23a5d463b214aea0819aada1f}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!best\_rmse@{best\_rmse}}
+\index{best\_rmse@{best\_rmse}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{best\_rmse}{best\_rmse}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_ad0e45dc23a5d463b214aea0819aada1f} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+best\+\_\+rmse = float(\textquotesingle{}inf\textquotesingle{})}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00269}{269}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_aa51cf8480472465c2f8baf9ac2fff677}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!bins@{bins}}
+\index{bins@{bins}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{bins}{bins}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_aa51cf8480472465c2f8baf9ac2fff677} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+bins}
+
+
+
+Visualization block. 
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00127}{127}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a8e6bf62bd351bbf0384092020a08b2d2}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!color@{color}}
+\index{color@{color}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{color}{color}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a8e6bf62bd351bbf0384092020a08b2d2} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+color}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00352}{352}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a3b8718bb3df01db286dacd5840467115}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!D@{D}}
+\index{D@{D}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{D}{D}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a3b8718bb3df01db286dacd5840467115} 
+list Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+D = \mbox{[}0, 1\mbox{]}}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00260}{260}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a8d71025561ee9957e5896c4cf3996b78}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!d@{d}}
+\index{d@{d}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{d}{d}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a8d71025561ee9957e5896c4cf3996b78} 
+list Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+d = \mbox{[}0, 1\mbox{]}}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00257}{257}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_ab6dd6877ac268d997c18e2aebb4b3de4}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!dashboard\_file@{dashboard\_file}}
+\index{dashboard\_file@{dashboard\_file}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{dashboard\_file}{dashboard\_file}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_ab6dd6877ac268d997c18e2aebb4b3de4} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+dashboard\+\_\+file = \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a313d598a9e97ca2f43c7cb3ffd04902c}{create\+\_\+dashboard}}(\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_ac240cd5527c8b6070d2b2e08ca1e2fb9}{png\+\_\+files}})}
+
+
+
+Generate an interactive HTML dashboard from saved plot images. 
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l01268}{1268}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a76901be83a42aa1de68f55b99e2f0b85}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!data@{data}}
+\index{data@{data}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{data}{data}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a76901be83a42aa1de68f55b99e2f0b85} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+data}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ =\ \ \{\textcolor{stringliteral}{'col1'}:\ np.random.rand(100),}
+\DoxyCodeLine{00002\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'col2'}:\ np.random.randint(0,\ 10,\ 100),}
+\DoxyCodeLine{00003\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'col3'}:\ np.random.choice([\textcolor{stringliteral}{'A'},\ \textcolor{stringliteral}{'B'},\ \textcolor{stringliteral}{'C'}],\ 100)\}}
+
+\end{DoxyCode}
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00332}{332}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a32a75b44fa28504440c8306afe15c906}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!df@{df}}
+\index{df@{df}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{df}{df}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a32a75b44fa28504440c8306afe15c906} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+df = pd.\+read\+\_\+csv(\textquotesingle{}russian\+\_\+passenger\+\_\+air\+\_\+service\+\_\+2.\+csv\textquotesingle{}, parse\+\_\+dates=\mbox{[}\textquotesingle{}Month\textquotesingle{}\mbox{]})}
+
+
+
+Load dataset from CSV with appropriate error handling. 
+
+Visualization block.
+
+Concatenate monthly data into a unified Data\+Frame.
+
+Visualization block.
+
+Load dataset from CSV with appropriate error handling. 
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00011}{11}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a67fc41c9ee544573439ddd69679419e1}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!dpi@{dpi}}
+\index{dpi@{dpi}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{dpi}{dpi}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a67fc41c9ee544573439ddd69679419e1} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+dpi}
+
+
+
+Visualization block. 
+
+Visualization block.
+
+Visualization block.
+
+Visualization block. 
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00746}{746}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a326159211358b4407ab6829ef353c44a}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!encoding@{encoding}}
+\index{encoding@{encoding}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{encoding}{encoding}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a326159211358b4407ab6829ef353c44a} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+encoding}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l01274}{1274}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_aadb62ceead1971db8bfca3e3cf34ede1}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!errors@{errors}}
+\index{errors@{errors}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{errors}{errors}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_aadb62ceead1971db8bfca3e3cf34ede1} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+errors}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00084}{84}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a9b03b64ef59282c42c8c5a20ec2b4929}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!fig@{fig}}
+\index{fig@{fig}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{fig}{fig}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a9b03b64ef59282c42c8c5a20ec2b4929} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+fig}
+
+
+
+Visualization block. 
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00673}{673}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_ad978ecea1c840d3024e68e58c28b79ab}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!fig1@{fig1}}
+\index{fig1@{fig1}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{fig1}{fig1}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_ad978ecea1c840d3024e68e58c28b79ab} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+fig1}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00570}{570}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_ac85568adc32b8209b5c04c7e5e074d3f}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!fig2@{fig2}}
+\index{fig2@{fig2}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{fig2}{fig2}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_ac85568adc32b8209b5c04c7e5e074d3f} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+fig2}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00578}{578}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_aaf1c2e06a9c61b167b780a59bba7eb9d}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!fig3@{fig3}}
+\index{fig3@{fig3}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{fig3}{fig3}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_aaf1c2e06a9c61b167b780a59bba7eb9d} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+fig3 = result.\+plot()}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00592}{592}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a346c948744c241e9d6949164b12b1f3a}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!fig4@{fig4}}
+\index{fig4@{fig4}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{fig4}{fig4}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a346c948744c241e9d6949164b12b1f3a} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+fig4}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00598}{598}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a84f184619919d79c46a01a4c9a92b43f}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!figsize@{figsize}}
+\index{figsize@{figsize}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{figsize}{figsize}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a84f184619919d79c46a01a4c9a92b43f} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+figsize}
+
+
+
+Visualization block. 
+
+Visualization block.
+
+Visualization block.
+
+Visualization block.
+
+Visualization block.
+
+Visualization block.
+
+Visualization block.
+
+Visualization block. 
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00125}{125}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a54001f1e7352b4af98126188a4bade97}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!file\_path@{file\_path}}
+\index{file\_path@{file\_path}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{file\_path}{file\_path}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a54001f1e7352b4af98126188a4bade97} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+file\+\_\+path = os.\+path.\+abspath(\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_ab6dd6877ac268d997c18e2aebb4b3de4}{dashboard\+\_\+file}})}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l01284}{1284}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a2aad746163aacb29efa51dac2b08978c}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!fitted\_model@{fitted\_model}}
+\index{fitted\_model@{fitted\_model}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{fitted\_model}{fitted\_model}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a2aad746163aacb29efa51dac2b08978c} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+fitted\+\_\+model = model.\+fit(disp=False)}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00645}{645}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a98f96d3ebc9a65d4791770b51125159e}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!fontsize@{fontsize}}
+\index{fontsize@{fontsize}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{fontsize}{fontsize}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a98f96d3ebc9a65d4791770b51125159e} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+fontsize}
+
+
+
+Visualization block. 
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00674}{674}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_afdfee8802879cdf625d60e04c42a9fe5}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!fontweight@{fontweight}}
+\index{fontweight@{fontweight}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{fontweight}{fontweight}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_afdfee8802879cdf625d60e04c42a9fe5} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+fontweight}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00674}{674}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_aa218d7ae14ab6c381bd0566da4a2838a}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!forecast\_1\_year@{forecast\_1\_year}}
+\index{forecast\_1\_year@{forecast\_1\_year}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{forecast\_1\_year}{forecast\_1\_year}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_aa218d7ae14ab6c381bd0566da4a2838a} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+forecast\+\_\+1\+\_\+year = fitted\+\_\+model.\+get\+\_\+forecast(steps=12)}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00649}{649}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_acb65c0fa233f48f5ebe99df4c46ba0f7}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!forecast\_2021\_2022@{forecast\_2021\_2022}}
+\index{forecast\_2021\_2022@{forecast\_2021\_2022}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{forecast\_2021\_2022}{forecast\_2021\_2022}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_acb65c0fa233f48f5ebe99df4c46ba0f7} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+forecast\+\_\+2021\+\_\+2022 = forecast\+\_\+3\+\_\+years.\+predicted\+\_\+mean\mbox{[}12\+:36\mbox{]}}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00809}{809}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_ad8d094e8a6a82a2eeb2ae6aefb77c8f4}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!forecast\_2023\_2024@{forecast\_2023\_2024}}
+\index{forecast\_2023\_2024@{forecast\_2023\_2024}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{forecast\_2023\_2024}{forecast\_2023\_2024}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_ad8d094e8a6a82a2eeb2ae6aefb77c8f4} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+forecast\+\_\+2023\+\_\+2024 = forecast\+\_\+5\+\_\+years.\+predicted\+\_\+mean\mbox{[}36\+:60\mbox{]}}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00815}{815}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a550436669d73cd898ebc511b94f28ed1}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!forecast\_3\_years@{forecast\_3\_years}}
+\index{forecast\_3\_years@{forecast\_3\_years}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{forecast\_3\_years}{forecast\_3\_years}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a550436669d73cd898ebc511b94f28ed1} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+forecast\+\_\+3\+\_\+years = fitted\+\_\+model.\+get\+\_\+forecast(steps=36)}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00650}{650}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a43c0ed5c9968baf9c2685e3345add94e}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!forecast\_5\_years@{forecast\_5\_years}}
+\index{forecast\_5\_years@{forecast\_5\_years}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{forecast\_5\_years}{forecast\_5\_years}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a43c0ed5c9968baf9c2685e3345add94e} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+forecast\+\_\+5\+\_\+years = fitted\+\_\+model.\+get\+\_\+forecast(steps=60)}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00651}{651}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a27a9743ffa8f2de6374a016b8b66df73}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!forecast\_dates\_1yr@{forecast\_dates\_1yr}}
+\index{forecast\_dates\_1yr@{forecast\_dates\_1yr}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{forecast\_dates\_1yr}{forecast\_dates\_1yr}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a27a9743ffa8f2de6374a016b8b66df73} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+forecast\+\_\+dates\+\_\+1yr = pd.\+date\+\_\+range(start=\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a985a83933836a63aeb925f8365573a15}{forecast\+\_\+start}}, periods=12, \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_ad88a479229aed062fa0280937fb75b79}{freq}}=\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_ad88a479229aed062fa0280937fb75b79}{freq}})}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00662}{662}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_ab0082311ffeadf0b9265e995b43d5908}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!forecast\_dates\_3yr@{forecast\_dates\_3yr}}
+\index{forecast\_dates\_3yr@{forecast\_dates\_3yr}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{forecast\_dates\_3yr}{forecast\_dates\_3yr}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_ab0082311ffeadf0b9265e995b43d5908} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+forecast\+\_\+dates\+\_\+3yr = pd.\+date\+\_\+range(start=\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a985a83933836a63aeb925f8365573a15}{forecast\+\_\+start}}, periods=36, \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_ad88a479229aed062fa0280937fb75b79}{freq}}=\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_ad88a479229aed062fa0280937fb75b79}{freq}})}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00663}{663}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a3bf28b610d15b6c38f392cbf36b76148}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!forecast\_dates\_5yr@{forecast\_dates\_5yr}}
+\index{forecast\_dates\_5yr@{forecast\_dates\_5yr}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{forecast\_dates\_5yr}{forecast\_dates\_5yr}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a3bf28b610d15b6c38f392cbf36b76148} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+forecast\+\_\+dates\+\_\+5yr = pd.\+date\+\_\+range(start=\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a985a83933836a63aeb925f8365573a15}{forecast\+\_\+start}}, periods=60, \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_ad88a479229aed062fa0280937fb75b79}{freq}}=\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_ad88a479229aed062fa0280937fb75b79}{freq}})}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00664}{664}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a985a83933836a63aeb925f8365573a15}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!forecast\_start@{forecast\_start}}
+\index{forecast\_start@{forecast\_start}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{forecast\_start}{forecast\_start}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a985a83933836a63aeb925f8365573a15} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+forecast\+\_\+start = pd.\+Timestamp(\textquotesingle{}2020-\/01-\/01\textquotesingle{})}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00661}{661}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a4d7352bd70c55a7169bbba8d25932cd1}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!format@{format}}
+\index{format@{format}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{format}{format}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a4d7352bd70c55a7169bbba8d25932cd1} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+format}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00055}{55}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_ad88a479229aed062fa0280937fb75b79}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!freq@{freq}}
+\index{freq@{freq}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{freq}{freq}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_ad88a479229aed062fa0280937fb75b79} 
+str Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+freq = df.\+index.\+freq}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00656}{656}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a8ac5bc843c0bb51d048e4b7c6d40c6a5}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!html\_content@{html\_content}}
+\index{html\_content@{html\_content}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{html\_content}{html\_content}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a8ac5bc843c0bb51d048e4b7c6d40c6a5} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+html\+\_\+content = f.\+read()}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l01275}{1275}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_af8133e62ebbd762d80dc429193619578}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!kde@{kde}}
+\index{kde@{kde}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{kde}{kde}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_af8133e62ebbd762d80dc429193619578} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+kde}
+
+
+
+Visualization block. 
+
+Visualization block. 
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00352}{352}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_ae986902a94d35b81a68c2381cc8cd6dd}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!label@{label}}
+\index{label@{label}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{label}{label}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_ae986902a94d35b81a68c2381cc8cd6dd} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+label}
+
+
+
+Visualization block. 
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00143}{143}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a79db62e33bc7f5c6e6b45b3d1855d308}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!linestyle@{linestyle}}
+\index{linestyle@{linestyle}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{linestyle}{linestyle}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a79db62e33bc7f5c6e6b45b3d1855d308} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+linestyle}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00681}{681}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_adf2bc77d1bb73fb500f85eb0e7bcc8f7}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!linewidth@{linewidth}}
+\index{linewidth@{linewidth}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{linewidth}{linewidth}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_adf2bc77d1bb73fb500f85eb0e7bcc8f7} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+linewidth}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00679}{679}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_ac7fd197ce8b0cbed52637ed404e54a3e}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!markersize@{markersize}}
+\index{markersize@{markersize}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{markersize}{markersize}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_ac7fd197ce8b0cbed52637ed404e54a3e} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+markersize}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00727}{727}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a2f3277d127fdcff330fc64119a28a097}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!model@{model}}
+\index{model@{model}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{model}{model}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a2f3277d127fdcff330fc64119a28a097} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+model = SARIMAX(\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_abbfee608f4cb0d4a67749ff7612c280a}{train}}\mbox{[}\textquotesingle{}Passengers\+\_\+diff\textquotesingle{}\mbox{]}, \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a3b8b76123ac0404ef4edf2977572d4ba}{order}}=\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a3b8b76123ac0404ef4edf2977572d4ba}{order}}, \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a04468a919d80cf51b3e0ced2e0faebeb}{seasonal\+\_\+order}}=\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a04468a919d80cf51b3e0ced2e0faebeb}{seasonal\+\_\+order}})}
+
+
+
+Define and instantiate the SARIMAX model. 
+
+Suppress warnings during model fitting or processing.
+
+Grid search over SARIMA parameters to find the best model.
+
+Define and instantiate the SARIMAX model. 
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00234}{234}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a299959b4c7b77645f9e7a1609054be1f}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!month\_df@{month\_df}}
+\index{month\_df@{month\_df}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{month\_df}{month\_df}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a299959b4c7b77645f9e7a1609054be1f} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+month\+\_\+df = \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a32a75b44fa28504440c8306afe15c906}{df}}\mbox{[}\mbox{[}\textquotesingle{}Airport name\textquotesingle{}, \textquotesingle{}Year\textquotesingle{}, \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a58b192f21b9f711d4d53046190e1452f}{month\+\_\+name}}\mbox{]}\mbox{]}.copy()}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00054}{54}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a58b192f21b9f711d4d53046190e1452f}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!month\_name@{month\_name}}
+\index{month\_name@{month\_name}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{month\_name}{month\_name}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a58b192f21b9f711d4d53046190e1452f} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+month\+\_\+name = pd.\+to\+\_\+datetime(str(month\+\_\+num), \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a4d7352bd70c55a7169bbba8d25932cd1}{format}}=\textquotesingle{}\%m\textquotesingle{}).strftime(\textquotesingle{}\%B\textquotesingle{})}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00053}{53}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a45e04ef88462eaa8997fccc5152b15f1}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!monthly\_data@{monthly\_data}}
+\index{monthly\_data@{monthly\_data}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{monthly\_data}{monthly\_data}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a45e04ef88462eaa8997fccc5152b15f1} 
+list Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+monthly\+\_\+data = \mbox{[}$\,$\mbox{]}}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00051}{51}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a3b8b76123ac0404ef4edf2977572d4ba}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!order@{order}}
+\index{order@{order}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{order}{order}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a3b8b76123ac0404ef4edf2977572d4ba} 
+tuple Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+order = (1, 1, 1)}
+
+
+
+SARIMA model non-\/seasonal order (p, d, q). 
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00227}{227}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a39f51963ddebc44b47a25788547d7906}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!P@{P}}
+\index{P@{P}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{P}{P}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a39f51963ddebc44b47a25788547d7906} 
+list Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+P = \mbox{[}0, 1\mbox{]}}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00259}{259}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_ac24e51921a7cdcc5abf5147b390c5160}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!p@{p}}
+\index{p@{p}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{p}{p}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_ac24e51921a7cdcc5abf5147b390c5160} 
+list Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+p = \mbox{[}0, 1, 2\mbox{]}}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00256}{256}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a1f24a98c79571966275fff4e6afa2d3c}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!palette@{palette}}
+\index{palette@{palette}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{palette}{palette}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a1f24a98c79571966275fff4e6afa2d3c} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+palette}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00369}{369}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_ac84782906de4b875b3a0ceb94d09c0f2}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!pdq@{pdq}}
+\index{pdq@{pdq}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{pdq}{pdq}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_ac84782906de4b875b3a0ceb94d09c0f2} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+pdq = list(itertools.\+product(\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_ac24e51921a7cdcc5abf5147b390c5160}{p}}, \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a8d71025561ee9957e5896c4cf3996b78}{d}}, \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a484f2d6e32344f4b2bc3ae25f8956b77}{q}}))}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00265}{265}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_ac240cd5527c8b6070d2b2e08ca1e2fb9}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!png\_files@{png\_files}}
+\index{png\_files@{png\_files}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{png\_files}{png\_files}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_ac240cd5527c8b6070d2b2e08ca1e2fb9} 
+list Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+png\+\_\+files}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ =\ \ [}
+\DoxyCodeLine{00002\ \ \ \ \ \textcolor{stringliteral}{'distribution\_of\_passengers\_after\_cleaning.png'},}
+\DoxyCodeLine{00003\ \ \ \ \ \textcolor{stringliteral}{'passenger\_count\_over\_time\_after\_cleaning.png'},}
+\DoxyCodeLine{00004\ \ \ \ \ \textcolor{stringliteral}{'seasonal\_decomposition.png'},}
+\DoxyCodeLine{00005\ \ \ \ \ \textcolor{stringliteral}{'differenced\_passenger\_count\_over\_time.png'},}
+\DoxyCodeLine{00006\ \ \ \ \ \textcolor{stringliteral}{'sarima\_forecast\_2020\_2025.png'},\ \ \ \ \ \ \ \ \textcolor{comment}{\#\ New\ comprehensive\ forecast\ plot}}
+\DoxyCodeLine{00007\ \ \ \ \ \textcolor{stringliteral}{'sarima\_forecast\_focus\_2020\_2025.png'}\ \ \ \textcolor{comment}{\#\ New\ focused\ forecast\ plot}}
+\DoxyCodeLine{00008\ ]}
+
+\end{DoxyCode}
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l01257}{1257}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_aaf724b9487eba2b6bf7323cea885e8fc}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!pred@{pred}}
+\index{pred@{pred}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{pred}{pred}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_aaf724b9487eba2b6bf7323cea885e8fc} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+pred = results.\+get\+\_\+prediction(start=len(\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_abbfee608f4cb0d4a67749ff7612c280a}{train}}), end=len(\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a32a75b44fa28504440c8306afe15c906}{df}})-\/1)}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00285}{285}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a8d2ce44273a0199dec5ce6ee27fa2459}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!predictions@{predictions}}
+\index{predictions@{predictions}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{predictions}{predictions}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a8d2ce44273a0199dec5ce6ee27fa2459} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+predictions = pred.\+predicted\+\_\+mean}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00286}{286}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a1df58df65db0175ed7268de90bc08c79}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!Q@{Q}}
+\index{Q@{Q}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{Q}{Q}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a1df58df65db0175ed7268de90bc08c79} 
+list Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+Q = \mbox{[}0, 1\mbox{]}}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00261}{261}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a484f2d6e32344f4b2bc3ae25f8956b77}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!q@{q}}
+\index{q@{q}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{q}{q}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a484f2d6e32344f4b2bc3ae25f8956b77} 
+list Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+q = \mbox{[}0, 1, 2\mbox{]}}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00258}{258}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a61f7ac1490a92adeb1870cc3eebcfd45}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!recent\_data@{recent\_data}}
+\index{recent\_data@{recent\_data}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{recent\_data}{recent\_data}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a61f7ac1490a92adeb1870cc3eebcfd45} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+recent\+\_\+data = df.\+loc\mbox{[}df.\+index $>$= \textquotesingle{}2015-\/01-\/01\textquotesingle{}\mbox{]} if any(df.\+index $>$= \textquotesingle{}2015-\/01-\/01\textquotesingle{}) else df.\+iloc\mbox{[}-\/60\+:\mbox{]}}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00677}{677}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a54240dab911e8d16b7ca2c4d17e8c51b}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!rect@{rect}}
+\index{rect@{rect}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{rect}{rect}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a54240dab911e8d16b7ca2c4d17e8c51b} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+rect}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00594}{594}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a48b924b2bcf693a6ad7e1eebf13dc466}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!result@{result}}
+\index{result@{result}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{result}{result}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a48b924b2bcf693a6ad7e1eebf13dc466} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+result = seasonal\+\_\+decompose(\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a32a75b44fa28504440c8306afe15c906}{df}}\mbox{[}\textquotesingle{}Passengers\textquotesingle{}\mbox{]}, \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a2f3277d127fdcff330fc64119a28a097}{model}}=\textquotesingle{}additive\textquotesingle{}, period=12)}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00189}{189}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a0f2efad90f99136988579a76853a9470}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!results@{results}}
+\index{results@{results}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{results}{results}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a0f2efad90f99136988579a76853a9470} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+results = model.\+fit(maxiter=100)}
+
+
+
+Fit the SARIMA model to training data. 
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00238}{238}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a637845e496c57974ebf8b04efa6f8df4}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!rmse@{rmse}}
+\index{rmse@{rmse}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{rmse}{rmse}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a637845e496c57974ebf8b04efa6f8df4} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+rmse = np.\+sqrt(mean\+\_\+squared\+\_\+error(\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a01c10bb586c7475fbeb8918352e87898}{test}}\mbox{[}\textquotesingle{}Passengers\+\_\+diff\textquotesingle{}\mbox{]}, \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a8d2ce44273a0199dec5ce6ee27fa2459}{predictions}}))}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00289}{289}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a291a23bdcea593cae2143df64515bcf6}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!rotation@{rotation}}
+\index{rotation@{rotation}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{rotation}{rotation}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a291a23bdcea593cae2143df64515bcf6} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+rotation}
+
+
+
+Visualization block. 
+
+Visualization block.
+
+Visualization block.
+
+Visualization block.
+
+Visualization block. 
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00154}{154}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a85f707e762df969239d5c5cbf5c55b45}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!s@{s}}
+\index{s@{s}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{s}{s}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a85f707e762df969239d5c5cbf5c55b45} 
+list Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+s = \mbox{[}12\mbox{]}}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00262}{262}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a04468a919d80cf51b3e0ced2e0faebeb}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!seasonal\_order@{seasonal\_order}}
+\index{seasonal\_order@{seasonal\_order}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{seasonal\_order}{seasonal\_order}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a04468a919d80cf51b3e0ced2e0faebeb} 
+tuple Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+seasonal\+\_\+order = (1, 1, 1, 12)}
+
+
+
+SARIMA model seasonal order (P, D, Q, s). 
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00229}{229}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a34ceb0f534583cd736019d3fc6e056bb}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!seasonal\_pdq@{seasonal\_pdq}}
+\index{seasonal\_pdq@{seasonal\_pdq}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{seasonal\_pdq}{seasonal\_pdq}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a34ceb0f534583cd736019d3fc6e056bb} 
+list Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+seasonal\+\_\+pdq = \mbox{[}(\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_ac519730eb7a6700320b6304d442c1600}{x}}\mbox{[}0\mbox{]}, \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_ac519730eb7a6700320b6304d442c1600}{x}}\mbox{[}1\mbox{]}, \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_ac519730eb7a6700320b6304d442c1600}{x}}\mbox{[}2\mbox{]}, 12) for \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_ac519730eb7a6700320b6304d442c1600}{x}} in list(itertools.\+product(\mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a39f51963ddebc44b47a25788547d7906}{P}}, \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a3b8718bb3df01db286dacd5840467115}{D}}, \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a1df58df65db0175ed7268de90bc08c79}{Q}}))\mbox{]}}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00266}{266}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_ab76457f5de15bcc2c40e6eff25ca378c}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!shuffle@{shuffle}}
+\index{shuffle@{shuffle}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{shuffle}{shuffle}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_ab76457f5de15bcc2c40e6eff25ca378c} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+shuffle}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00215}{215}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a01c10bb586c7475fbeb8918352e87898}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!test@{test}}
+\index{test@{test}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{test}{test}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a01c10bb586c7475fbeb8918352e87898} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+test}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00215}{215}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a395a92d74f3cdc71ac8efae50cddb38f}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!test\_size@{test\_size}}
+\index{test\_size@{test\_size}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{test\_size}{test\_size}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a395a92d74f3cdc71ac8efae50cddb38f} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+test\+\_\+size}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00215}{215}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_abbfee608f4cb0d4a67749ff7612c280a}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!train@{train}}
+\index{train@{train}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{train}{train}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_abbfee608f4cb0d4a67749ff7612c280a} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+train}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00215}{215}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_ab3339caf89bfb3122330a9a59f359a7d}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!train\_data@{train\_data}}
+\index{train\_data@{train\_data}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{train\_data}{train\_data}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_ab3339caf89bfb3122330a9a59f359a7d} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+train\+\_\+data = \mbox{\hyperlink{namespace_air_passengerscode__doxygen__full_a32a75b44fa28504440c8306afe15c906}{df}}\mbox{[}\textquotesingle{}Passengers\textquotesingle{}\mbox{]}}
+
+
+
+Suppress warnings during model fitting or processing. 
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00637}{637}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_ae9e4d999eb8516b722131fceeac12b63}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!True@{True}}
+\index{True@{True}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{True}{True}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_ae9e4d999eb8516b722131fceeac12b63} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+True}
+
+
+
+Visualization block. 
+
+Visualization block.
+
+Visualization block.
+
+Visualization block. 
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00352}{352}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_ac519730eb7a6700320b6304d442c1600}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!x@{x}}
+\index{x@{x}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{x}{x}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_ac519730eb7a6700320b6304d442c1600} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+x}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00369}{369}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a1c28bfe0c78a3743684d21818cbfcc3a}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!y@{y}}
+\index{y@{y}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{y}{y}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a1c28bfe0c78a3743684d21818cbfcc3a} 
+Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+y}
+
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00593}{593}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+
+\Hypertarget{namespace_air_passengerscode__doxygen__full_a38d19705d47b07b9126c43744915321d}\index{AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}!yearly\_forecasts@{yearly\_forecasts}}
+\index{yearly\_forecasts@{yearly\_forecasts}!AirPassengerscode\_doxygen\_full@{AirPassengerscode\_doxygen\_full}}
+\doxysubsubsection{\texorpdfstring{yearly\_forecasts}{yearly\_forecasts}}
+{\footnotesize\ttfamily \label{namespace_air_passengerscode__doxygen__full_a38d19705d47b07b9126c43744915321d} 
+dict Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+yearly\+\_\+forecasts}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ =\ \ \{}
+\DoxyCodeLine{00002\ \ \ \ \ \ \ \ \ \ \ \ \ 2020:\ forecast\_1\_year.predicted\_mean.mean(),}
+\DoxyCodeLine{00003\ \ \ \ \ \ \ \ \ \ \ \ \ 2021:\ forecast\_3\_years.predicted\_mean[12:24].mean(),}
+\DoxyCodeLine{00004\ \ \ \ \ \ \ \ \ \ \ \ \ 2022:\ forecast\_3\_years.predicted\_mean[24:36].mean(),}
+\DoxyCodeLine{00005\ \ \ \ \ \ \ \ \ \ \ \ \ 2023:\ forecast\_5\_years.predicted\_mean[36:48].mean(),}
+\DoxyCodeLine{00006\ \ \ \ \ \ \ \ \ \ \ \ \ 2024:\ forecast\_5\_years.predicted\_mean[48:60].mean()}
+\DoxyCodeLine{00007\ \ \ \ \ \ \ \ \ \}}
+
+\end{DoxyCode}
+
+
+Definition at line \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source_l00822}{822}} of file \mbox{\hyperlink{_air_passengerscode__doxygen__full_8py_source}{Air\+Passengerscode\+\_\+doxygen\+\_\+full.\+py}}.
+

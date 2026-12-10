@@ -1,0 +1,188 @@
+\doxysection{Documentation\+Development Namespace Reference}
+\hypertarget{namespace_documentation_development}{}\label{namespace_documentation_development}\index{DocumentationDevelopment@{DocumentationDevelopment}}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespace_documentation_development_abd88da818da89fcf80ac3f7cd4a3a326}{data}} = pd.\+read\+\_\+csv(\textquotesingle{}data.\+csv\textquotesingle{})
+\begin{DoxyCompactList}\small\item\em Load dataset from a CSV file. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_documentation_development_af40d0ed926563575b71301a330856e0b}{X}} = data.\+drop(\textquotesingle{}label\textquotesingle{}, axis=1)
+\begin{DoxyCompactList}\small\item\em Feature matrix (X) and target vector (y). \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_documentation_development_a01c28a163b9ca3044fe16ff2cf4b7918}{y}} = \mbox{\hyperlink{namespace_documentation_development_abd88da818da89fcf80ac3f7cd4a3a326}{data}}\mbox{[}\textquotesingle{}label\textquotesingle{}\mbox{]}
+\item 
+\mbox{\hyperlink{namespace_documentation_development_a87961ffe5bc73a1c906002ab0f963362}{X\+\_\+train}}
+\begin{DoxyCompactList}\small\item\em Split the data into training and testing sets. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_documentation_development_ab5afc595c769ffe7e1dbb7eb1cea8e66}{X\+\_\+test}}
+\begin{DoxyCompactList}\small\item\em Split the data into training and testing sets. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_documentation_development_a06e8888c7e05df8f45db5bdcd2ad52cc}{y\+\_\+train}}
+\begin{DoxyCompactList}\small\item\em Split the data into training and testing sets. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_documentation_development_aa20e12442ac83113a627ddb3d1a04ec4}{y\+\_\+test}}
+\begin{DoxyCompactList}\small\item\em Split the data into training and testing sets. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_documentation_development_a65cec37b13664711e7eb5fd3bf541d8c}{test\+\_\+size}}
+\item 
+\mbox{\hyperlink{namespace_documentation_development_a2ae9cb38025014d968a7e7b75d1dc060}{random\+\_\+state}}
+\item 
+\mbox{\hyperlink{namespace_documentation_development_aaac94672f83a9421f0b5f783b0f0ce73}{model}} = Logistic\+Regression()
+\begin{DoxyCompactList}\small\item\em Initialize and train the Logistic Regression model. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_documentation_development_ab77df4dd295f0cb67040f54e88354dd8}{y\+\_\+pred}} = model.\+predict(\mbox{\hyperlink{namespace_documentation_development_ab5afc595c769ffe7e1dbb7eb1cea8e66}{X\+\_\+test}})
+\begin{DoxyCompactList}\small\item\em Predict labels for the test set. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_documentation_development_a67fac4985949fefa60261b6eafd976b1}{accuracy}} = accuracy\+\_\+score(\mbox{\hyperlink{namespace_documentation_development_aa20e12442ac83113a627ddb3d1a04ec4}{y\+\_\+test}}, \mbox{\hyperlink{namespace_documentation_development_ab77df4dd295f0cb67040f54e88354dd8}{y\+\_\+pred}})
+\begin{DoxyCompactList}\small\item\em Evaluate the model and print accuracy. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{namespace_documentation_development_a67fac4985949fefa60261b6eafd976b1}\index{DocumentationDevelopment@{DocumentationDevelopment}!accuracy@{accuracy}}
+\index{accuracy@{accuracy}!DocumentationDevelopment@{DocumentationDevelopment}}
+\doxysubsubsection{\texorpdfstring{accuracy}{accuracy}}
+{\footnotesize\ttfamily \label{namespace_documentation_development_a67fac4985949fefa60261b6eafd976b1} 
+Documentation\+Development.\+accuracy = accuracy\+\_\+score(\mbox{\hyperlink{namespace_documentation_development_aa20e12442ac83113a627ddb3d1a04ec4}{y\+\_\+test}}, \mbox{\hyperlink{namespace_documentation_development_ab77df4dd295f0cb67040f54e88354dd8}{y\+\_\+pred}})}
+
+
+
+Evaluate the model and print accuracy. 
+
+
+
+Definition at line \mbox{\hyperlink{_documentation_development_8py_source_l00031}{31}} of file \mbox{\hyperlink{_documentation_development_8py_source}{Documentation\+Development.\+py}}.
+
+\Hypertarget{namespace_documentation_development_abd88da818da89fcf80ac3f7cd4a3a326}\index{DocumentationDevelopment@{DocumentationDevelopment}!data@{data}}
+\index{data@{data}!DocumentationDevelopment@{DocumentationDevelopment}}
+\doxysubsubsection{\texorpdfstring{data}{data}}
+{\footnotesize\ttfamily \label{namespace_documentation_development_abd88da818da89fcf80ac3f7cd4a3a326} 
+Documentation\+Development.\+data = pd.\+read\+\_\+csv(\textquotesingle{}data.\+csv\textquotesingle{})}
+
+
+
+Load dataset from a CSV file. 
+
+
+
+Definition at line \mbox{\hyperlink{_documentation_development_8py_source_l00012}{12}} of file \mbox{\hyperlink{_documentation_development_8py_source}{Documentation\+Development.\+py}}.
+
+\Hypertarget{namespace_documentation_development_aaac94672f83a9421f0b5f783b0f0ce73}\index{DocumentationDevelopment@{DocumentationDevelopment}!model@{model}}
+\index{model@{model}!DocumentationDevelopment@{DocumentationDevelopment}}
+\doxysubsubsection{\texorpdfstring{model}{model}}
+{\footnotesize\ttfamily \label{namespace_documentation_development_aaac94672f83a9421f0b5f783b0f0ce73} 
+Documentation\+Development.\+model = Logistic\+Regression()}
+
+
+
+Initialize and train the Logistic Regression model. 
+
+
+
+Definition at line \mbox{\hyperlink{_documentation_development_8py_source_l00024}{24}} of file \mbox{\hyperlink{_documentation_development_8py_source}{Documentation\+Development.\+py}}.
+
+\Hypertarget{namespace_documentation_development_a2ae9cb38025014d968a7e7b75d1dc060}\index{DocumentationDevelopment@{DocumentationDevelopment}!random\_state@{random\_state}}
+\index{random\_state@{random\_state}!DocumentationDevelopment@{DocumentationDevelopment}}
+\doxysubsubsection{\texorpdfstring{random\_state}{random\_state}}
+{\footnotesize\ttfamily \label{namespace_documentation_development_a2ae9cb38025014d968a7e7b75d1dc060} 
+Documentation\+Development.\+random\+\_\+state}
+
+
+
+Definition at line \mbox{\hyperlink{_documentation_development_8py_source_l00020}{20}} of file \mbox{\hyperlink{_documentation_development_8py_source}{Documentation\+Development.\+py}}.
+
+\Hypertarget{namespace_documentation_development_a65cec37b13664711e7eb5fd3bf541d8c}\index{DocumentationDevelopment@{DocumentationDevelopment}!test\_size@{test\_size}}
+\index{test\_size@{test\_size}!DocumentationDevelopment@{DocumentationDevelopment}}
+\doxysubsubsection{\texorpdfstring{test\_size}{test\_size}}
+{\footnotesize\ttfamily \label{namespace_documentation_development_a65cec37b13664711e7eb5fd3bf541d8c} 
+Documentation\+Development.\+test\+\_\+size}
+
+
+
+Definition at line \mbox{\hyperlink{_documentation_development_8py_source_l00020}{20}} of file \mbox{\hyperlink{_documentation_development_8py_source}{Documentation\+Development.\+py}}.
+
+\Hypertarget{namespace_documentation_development_af40d0ed926563575b71301a330856e0b}\index{DocumentationDevelopment@{DocumentationDevelopment}!X@{X}}
+\index{X@{X}!DocumentationDevelopment@{DocumentationDevelopment}}
+\doxysubsubsection{\texorpdfstring{X}{X}}
+{\footnotesize\ttfamily \label{namespace_documentation_development_af40d0ed926563575b71301a330856e0b} 
+Documentation\+Development.\+X = data.\+drop(\textquotesingle{}label\textquotesingle{}, axis=1)}
+
+
+
+Feature matrix (X) and target vector (y). 
+
+
+
+Definition at line \mbox{\hyperlink{_documentation_development_8py_source_l00015}{15}} of file \mbox{\hyperlink{_documentation_development_8py_source}{Documentation\+Development.\+py}}.
+
+\Hypertarget{namespace_documentation_development_ab5afc595c769ffe7e1dbb7eb1cea8e66}\index{DocumentationDevelopment@{DocumentationDevelopment}!X\_test@{X\_test}}
+\index{X\_test@{X\_test}!DocumentationDevelopment@{DocumentationDevelopment}}
+\doxysubsubsection{\texorpdfstring{X\_test}{X\_test}}
+{\footnotesize\ttfamily \label{namespace_documentation_development_ab5afc595c769ffe7e1dbb7eb1cea8e66} 
+Documentation\+Development.\+X\+\_\+test}
+
+
+
+Split the data into training and testing sets. 
+
+
+
+Definition at line \mbox{\hyperlink{_documentation_development_8py_source_l00019}{19}} of file \mbox{\hyperlink{_documentation_development_8py_source}{Documentation\+Development.\+py}}.
+
+\Hypertarget{namespace_documentation_development_a87961ffe5bc73a1c906002ab0f963362}\index{DocumentationDevelopment@{DocumentationDevelopment}!X\_train@{X\_train}}
+\index{X\_train@{X\_train}!DocumentationDevelopment@{DocumentationDevelopment}}
+\doxysubsubsection{\texorpdfstring{X\_train}{X\_train}}
+{\footnotesize\ttfamily \label{namespace_documentation_development_a87961ffe5bc73a1c906002ab0f963362} 
+Documentation\+Development.\+X\+\_\+train}
+
+
+
+Split the data into training and testing sets. 
+
+
+
+Definition at line \mbox{\hyperlink{_documentation_development_8py_source_l00019}{19}} of file \mbox{\hyperlink{_documentation_development_8py_source}{Documentation\+Development.\+py}}.
+
+\Hypertarget{namespace_documentation_development_a01c28a163b9ca3044fe16ff2cf4b7918}\index{DocumentationDevelopment@{DocumentationDevelopment}!y@{y}}
+\index{y@{y}!DocumentationDevelopment@{DocumentationDevelopment}}
+\doxysubsubsection{\texorpdfstring{y}{y}}
+{\footnotesize\ttfamily \label{namespace_documentation_development_a01c28a163b9ca3044fe16ff2cf4b7918} 
+Documentation\+Development.\+y = \mbox{\hyperlink{namespace_documentation_development_abd88da818da89fcf80ac3f7cd4a3a326}{data}}\mbox{[}\textquotesingle{}label\textquotesingle{}\mbox{]}}
+
+
+
+Definition at line \mbox{\hyperlink{_documentation_development_8py_source_l00016}{16}} of file \mbox{\hyperlink{_documentation_development_8py_source}{Documentation\+Development.\+py}}.
+
+\Hypertarget{namespace_documentation_development_ab77df4dd295f0cb67040f54e88354dd8}\index{DocumentationDevelopment@{DocumentationDevelopment}!y\_pred@{y\_pred}}
+\index{y\_pred@{y\_pred}!DocumentationDevelopment@{DocumentationDevelopment}}
+\doxysubsubsection{\texorpdfstring{y\_pred}{y\_pred}}
+{\footnotesize\ttfamily \label{namespace_documentation_development_ab77df4dd295f0cb67040f54e88354dd8} 
+Documentation\+Development.\+y\+\_\+pred = model.\+predict(\mbox{\hyperlink{namespace_documentation_development_ab5afc595c769ffe7e1dbb7eb1cea8e66}{X\+\_\+test}})}
+
+
+
+Predict labels for the test set. 
+
+
+
+Definition at line \mbox{\hyperlink{_documentation_development_8py_source_l00028}{28}} of file \mbox{\hyperlink{_documentation_development_8py_source}{Documentation\+Development.\+py}}.
+
+\Hypertarget{namespace_documentation_development_aa20e12442ac83113a627ddb3d1a04ec4}\index{DocumentationDevelopment@{DocumentationDevelopment}!y\_test@{y\_test}}
+\index{y\_test@{y\_test}!DocumentationDevelopment@{DocumentationDevelopment}}
+\doxysubsubsection{\texorpdfstring{y\_test}{y\_test}}
+{\footnotesize\ttfamily \label{namespace_documentation_development_aa20e12442ac83113a627ddb3d1a04ec4} 
+Documentation\+Development.\+y\+\_\+test}
+
+
+
+Split the data into training and testing sets. 
+
+
+
+Definition at line \mbox{\hyperlink{_documentation_development_8py_source_l00019}{19}} of file \mbox{\hyperlink{_documentation_development_8py_source}{Documentation\+Development.\+py}}.
+
+\Hypertarget{namespace_documentation_development_a06e8888c7e05df8f45db5bdcd2ad52cc}\index{DocumentationDevelopment@{DocumentationDevelopment}!y\_train@{y\_train}}
+\index{y\_train@{y\_train}!DocumentationDevelopment@{DocumentationDevelopment}}
+\doxysubsubsection{\texorpdfstring{y\_train}{y\_train}}
+{\footnotesize\ttfamily \label{namespace_documentation_development_a06e8888c7e05df8f45db5bdcd2ad52cc} 
+Documentation\+Development.\+y\+\_\+train}
+
+
+
+Split the data into training and testing sets. 
+
+
+
+Definition at line \mbox{\hyperlink{_documentation_development_8py_source_l00019}{19}} of file \mbox{\hyperlink{_documentation_development_8py_source}{Documentation\+Development.\+py}}.
+

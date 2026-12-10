@@ -1,0 +1,69 @@
+%%%%%%%%%%%%
+%
+% $Autor: Sudeshna $
+% $Datum: 2019-03-05 08:03:15Z $
+% $Pfad: SetUp.tex $
+% $Version: 4250 $
+% !TeX spellcheck = en_GB/de_DE
+% !TeX encoding = utf8
+% !TeX root = manual 
+% !TeX TXS-program:bibliography = txs:///biber
+%
+%%%%%%%%%%%%
+
+\chapter{\textcolor{blue}{What the File Should Look Like}}
+	
+
+This section explains exactly how your passenger data CSV file should be structured for the forecasting tool to work correctly. Understanding this will help you avoid common upload errors and make sure your forecasts are accurate.
+
+\section*{Required Columns}
+
+
+Your CSV file must include the following columns, each representing important information:
+
+\begin{itemize}
+	\item \textbf{Airport Name}: The name of the airport (e.g., \textit{Heathrow}, \textit{JFK}, or \textit{All} if you want a national forecast).
+	\item \textbf{Year}: The calendar year of the data row (e.g., 2018, 2019, 2020).
+	\item \textbf{January} through \textbf{December}: Monthly passenger counts for each month of that year. These should be numbers, ideally integers (whole numbers).
+\end{itemize}
+
+
+
+\section*{Important Formatting Tips}
+
+\begin{itemize}
+	\item The file must be saved as a \textbf{CSV (Comma Separated Values)} file. This means columns are separated by commas, and there are no extra tabs or semicolons.
+	\item \textbf{Column names} (header row) must exactly match the names above, including spelling and capitalization.
+	\item Each row should have passenger numbers for all 12 months. If some data is missing, use zero (\texttt{0}) or leave the field blank, but avoid text or special characters.
+	\item Avoid special characters like quotes, commas inside airport names, or extra spaces.
+	\item The \textbf{Year} column must contain only valid years (e.g., 2018, 2019) and no text.
+\end{itemize}
+
+\section*{Common Upload Problems}
+
+\begin{tcolorbox}[colback=red!10, colframe=red!80, boxrule=0.8pt]
+	\textbf{Problem:} Upload fails or data does not appear correctly.
+	
+	\textbf{Possible Causes:}
+	\begin{itemize}
+		\item Incorrect file format (not CSV).
+		\item Missing required columns or column names typed differently.
+		\item Passenger data contains text or special characters.
+		\item Extra columns or merged cells in the spreadsheet.
+	\end{itemize}
+	
+	\textbf{Solution:} Double-check your file matches the example format above and try saving it again as CSV (using “Save As” in Excel or your spreadsheet software).
+\end{tcolorbox}
+
+\section*{Next Step}
+
+Once your file is correctly formatted and uploaded, you can proceed to clean your data or start selecting airports and forecast dates — explained in the upcoming sections.
+
+\bigskip
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.8\textwidth]{C:/Users/lavan/OneDrive/Documents/GitHub/BA25-03-Time-Series/ManualStreamLitGUI/General/CSV.png}
+	\caption{CSV File Example}
+	\label{fig:CSV}
+\end{figure}
+

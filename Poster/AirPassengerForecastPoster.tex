@@ -1,0 +1,168 @@
+
+
+
+\documentclass[25pt,a0paper, portrait]{tikzposter}
+\usepackage[utf8]{inputenc}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{multicol}
+\usepackage{adjustbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+
+\colorlet{blocktitlebgcolor}{black}
+\colorlet{titlefgcolor}{white}
+
+\makeatletter
+\def\TP@titlegraphictotitledistance{-6cm}
+\settitle{ \centering \vbox{
+		\@titlegraphic \\ [\TP@titlegraphictotitledistance] 
+		\centering
+		\color{titlefgcolor}
+		{\bfseries \Huge \sc \@title \par}
+		\vspace*{2em}
+		{\huge \@author \par}
+}}
+\makeatother
+
+\setlength{\columnsep}{2.5cm}
+\title{Air Passengers Forecasting}
+\author{\textcolor{black}{Subash, Sudeshna, Lavanya}}
+
+\titlegraphic{
+	\includegraphics[height=5cm]{images/logo_hs_technik}
+	\hfill
+	\includegraphics[width=12cm]{images/logo2}
+}
+
+\usetheme{Desert}
+
+\begin{document}
+	
+	\maketitle
+	
+	\begin{columns}
+		\column{1.0}
+		\colorlet{blocktitlebgcolor}{black}
+		\block{Introduction}{
+			Air passenger forecasting is a vital task for airlines, airport authorities,
+			and policymakers to support effective decision-making related to capacity planning, resource allocation, and infrastructure development. This project focuses on forecasting monthly air passenger volumes in Russia using historical time series data from the Kaggle dataset “Russian Passenger Air Service (2007–2020)”. The dataset contains monthly statistics on passenger traffic across Russian air transport services over a 14-year period, encompassing economic fluctuations, policy shifts, and seasonal travel trends.
+			The aim is to develop a robust and interpretable time series forecasting model using ARIMA (Autoregressive Integrated Moving Average) and SARIMA (Seasonal ARIMA) techniques. These models are well-suited to capturing both underlying trends and recurring seasonal patterns in
+			transportation data.
+		}
+	\end{columns}
+	
+	\vspace{1cm}
+	
+	\begin{columns} 
+		
+		\column{0.40}
+		\colorlet{blocktitlebgcolor}{black}
+		\block{Overview and Problem Description}{
+			The aviation industry in Russia experiences seasonal variation and external disruptions. With data spanning 2007–2020, including the COVID-19 period, accurate forecasting is challenging yet vital. The objective is to predict monthly passenger counts and explore the effects of seasonality and anomalies using interpretable statistical models.
+		}
+		
+		\block{Setup of System}{
+			\begin{multicols}{2}
+				
+				\textbf{Software Stack:}
+				\begin{itemize}
+					\item Programming Language: Python
+					\item Libraries: Pandas, NumPy
+					\item Forecasting Models: ARIMA, SARIMA (via Statsmodels)
+					\item Visualization Tools: HTML Dashboards
+					\item Environment: Jupyter 
+					
+				\end{itemize}
+				
+				\columnbreak
+				
+				\textbf{Hardware Configuration:}
+				\begin{itemize}
+					\item OS: Windows 11 , 64-bit
+					\item Processor: Intel Core i7-4710HQ processor
+					\item GPU: NVIDIA GTX 1650+ (CUDA-enabled)
+					\item Peripherals: Laptop, keyboard, mouse
+				\end{itemize}
+				
+			\end{multicols}
+		}
+		
+		
+		\block{Dataset}{
+			\begin{itemize}
+				\item \textbf{Source:} Kaggle – Russian Passenger Air Service (2007 – 2020)
+				\item \textbf{Attributes:} Month, Region, Airport, Passenger Type, Passenger Count
+				\item \textbf{Granularity:} Monthly
+				\item \textbf{Coverage:} National air traffic across Russia
+			\end{itemize}
+		}
+		
+		\block{Project Steps}{
+			\begin{enumerate}
+				\item Load and clean dataset
+				\item Perform exploratory data analysis
+				\item STL decomposition to extract seasonality/trend
+				\item Cluster airports using time series KMeans
+				\item Fit ARIMA and SARIMA models
+				\item Evaluate using RMSE and MAE
+				\item Dashboard for results visualization
+			\end{enumerate}
+		}
+		
+		\block{Challenges and Solutions}{
+			\textbf{Challenges:}
+			\begin{itemize}
+				\item \textbf{Missing/Zero Values:} Incomplete data entries in key months affecting trend consistency.
+				\item \textbf{COVID-19 Impact:} Structural break in the data leading to sharp drop in air traffic.
+				\item \textbf{Regional Seasonality:} Differing patterns across airports in various Russian regions.
+				\item \textbf{Model Selection:} Identifying optimal time series models to balance accuracy and interpretability.
+			\end{itemize}
+			
+			\textbf{Solutions:}
+			\begin{itemize}
+				\item Interpolation for missing values
+				\item STL decomposition for trend/seasonality
+				\item Fourier terms in SARIMA
+				\item Regional clustering using DTW-KMeans
+			\end{itemize}
+		}
+		
+		\column{0.60}
+		\colorlet{blocktitlebgcolor}{black}
+		
+		\block{Results}{
+			\begin{center}
+				\includegraphics[width=0.85\linewidth]{images/result.png} % Reduced size for balance
+			\end{center}
+			\begin{itemize}
+				\item \textbf{Dashboard Module:} Interactive web-based dashboard built using Tkinter 
+				\item \textbf{Feature:} Dynamic distribution analysis after cleaning shows variation in passenger volumes
+				\item \textbf{Key Insight:} Log transformation of passenger counts improved visibility of data patterns
+				\item \textbf{Visualization Range:} 6 analysis charts and 6 visualization types for seasonal and trend analysis
+				\item \textbf{Forecasting Model:} SARIMA integrated within dashboard for forward-looking insights
+				\item \textbf{Anomaly Detection:} Periods with abnormal dips or spikes in traffic (e.g., early 2020) were highlighted for analysis using z-score-based techniques.
+				\item \textbf{Scalability Insight:} The forecasting pipeline is modular and can be extended to other countries' datasets with minimal adjustments.
+				
+			\end{itemize}
+		}
+		
+		\block{Conclusion}{
+			This project successfully applied SARIMA-based time series modeling to forecast monthly air passenger traffic across Russian airports. The approach effectively captured complex seasonal patterns, long-term trends, and structural disruptions such as the COVID-19 impact. Data preprocessing techniques like STL decomposition and regional clustering significantly improved model accuracy and interpretability. Forecasts demonstrated low RMSE and MAE values, validating the robustness of the chosen models. These results provide a strong foundation for data-driven decision-making in aviation planning, capacity management, and policy formulation.
+		}
+		
+		\block{Future Scope}{
+			\begin{itemize}
+				\item Integrate external regressors such as GDP, oil prices, weather, and public holidays to improve forecasting accuracy
+				\item Explore advanced deep learning architectures like LSTM, GRU, and Transformer-based models for time series forecasting
+				\item Extend forecasting to include cargo traffic and other operational metrics for holistic air transport planning
+				\item Deploy real-time dashboards using tools like Dash, Streamlit, or Power BI for live monitoring and decision support
+				\item Implement anomaly detection systems to proactively flag disruptions and trend shifts in air traffic
+				\item Evaluate hybrid modeling approaches combining classical statistical models with neural networks
+				\item Adapt the model pipeline for international datasets to support comparative regional forecasting
+			\end{itemize}
+		}
+		
+	\end{columns}
+	
+\end{document}

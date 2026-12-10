@@ -1,0 +1,24 @@
+\doxysection{Arima\+\_\+2.\+py File Reference}
+\hypertarget{_arima__2_8py}{}\label{_arima__2_8py}\index{Arima\_2.py@{Arima\_2.py}}
+\doxysubsubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+namespace \mbox{\hyperlink{namespace_arima__2}{Arima\+\_\+2}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespace_arima__2_af652a979a1044e122c726cf995ec4e8e}{Arima\+\_\+2.\+data}} = pd.\+read\+\_\+csv(\textquotesingle{}Air\+Passengers.\+csv\textquotesingle{}, index\+\_\+col=\textquotesingle{}Month\textquotesingle{}, parse\+\_\+dates=True)
+\begin{DoxyCompactList}\small\item\em Load dataset. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_arima__2_a38df88728e47c87818a57ec587d31dd9}{Arima\+\_\+2.\+ts}} = \mbox{\hyperlink{namespace_arima__2_af652a979a1044e122c726cf995ec4e8e}{data}}\mbox{[}\textquotesingle{}\#Passengers\textquotesingle{}\mbox{]}
+\item 
+\mbox{\hyperlink{namespace_arima__2_a201c2ca69baed7e516a4266649d364e3}{Arima\+\_\+2.\+model}} = ARIMA(\mbox{\hyperlink{namespace_arima__2_a38df88728e47c87818a57ec587d31dd9}{ts}}, order=(1,1,1))
+\begin{DoxyCompactList}\small\item\em Fit ARIMA model. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_arima__2_a19e21eb7fe449cb43afae8258235f819}{Arima\+\_\+2.\+results}} = model.\+fit()
+\item 
+\mbox{\hyperlink{namespace_arima__2_a49f13e9ae00b93e78c37f3f616a01be7}{Arima\+\_\+2.\+forecast}} = results.\+forecast(steps=12)
+\begin{DoxyCompactList}\small\item\em Forecast next 12 months. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_arima__2_a367eb6c712c96b8966b5d4d16a0a2e11}{Arima\+\_\+2.\+label}}
+\begin{DoxyCompactList}\small\item\em Plot actual and forecast. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_arima__2_ace3d436e2691d5e6ef775eca7573acc6}{Arima\+\_\+2.\+linestyle}}
+\end{DoxyCompactItemize}

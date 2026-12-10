@@ -1,0 +1,63 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Sudeshna Nanda $
+% $Datum: 2020-07-24 09:05:07Z $
+% $Pfad: GDV/Vortraege/latex - Ausarbeitung/Kapitel/Einleitung.tex $
+% $Version: 4732 $
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{Introduction}
+
+\section{Introduction}
+
+\subsection{Problem Description}
+\subsubsection*{2.1.1 Introduction}
+
+Air passenger forecasting is a vital task for airlines, airport authorities, and policymakers to support effective decision-making related to capacity planning, resource allocation, and infrastructure development. This project focuses on forecasting monthly air passenger volumes in Russia using historical time series data from the \textit{Kaggle dataset ``Russian Passenger Air Service (2007--2020)''} by \cite{Malcev:2021}. The dataset contains monthly statistics on passenger traffic across Russian air transport services over a 14-year period, encompassing economic fluctuations, policy shifts, and seasonal travel trends.
+
+The aim is to develop a robust and interpretable time series forecasting model using \textbf{ARIMA} (Autoregressive Integrated Moving Average) and \textbf{SARIMA} (Seasonal ARIMA) techniques. These models are well-suited to capturing both underlying trends and recurring seasonal patterns in transportation data.
+
+Time series forecasting has a rich background in econometrics and statistical modeling. Foundational contributions by \cite{jenkins:2015} introduced ARIMA models for handling non-seasonal structures, while \cite{Hyndman:2018} outlined modern workflows for time series analysis and forecasting. The importance of seasonal components in travel and tourism demand has been discussed by \cite{Garcia:2021}, and the SARIMA framework, used in this project, draws from the seasonal modeling strategies outlined in \cite{Shumway:2017}.
+
+
+\subsection{Challenges}
+Key challenges include: 
+\begin{itemize}
+	\item Handling non-stationarity in time series data (trends, seasonality) \cite{Shumway:2017}.
+	\item Selecting optimal hyperparameters (e.g., \(p, d, q\) for ARIMA; seasonal components for SARIMA) \cite{Hyndman:2018}.
+	\item Avoiding overfitting while balancing model complexity \cite{Hyndman:2021}.
+	\item Validating forecasts against limited historical data \cite{Shumway:2017}.
+\end{itemize}
+
+\subsection{Solution}
+The proposed solution addresses these challenges as follows:
+\begin{itemize}
+	\item \textbf{Employing SARIMA}: Combines ARIMA with seasonal differencing to explicitly model monthly patterns \cite{jenkins:2015}.
+	\item \textbf{Systematic workflow}: Follows a structured approach including EDA, stationarity testing (ADF), and decomposition \cite{Hyndman:2021}.
+	\item \textbf{Seasonal decomposition}: Uses additive/multiplicative decomposition to isolate trend, seasonality, and residuals \cite{Shumway:2017}.
+	\item \textbf{Iterative parameter tuning}: Utilizes AIC/BIC criteria for optimal \((p, d, q)(P, D, Q)_s\) selection \cite{Hyndman:2021}.
+\end{itemize}
+
+\subsection{Report Structure}
+The report is organized as follows: 
+\begin{itemize}
+	\item Application                \ref{Application}
+	\item Packages-Numpy             \ref{NumPy}
+	\item Packages-ARIMA             \ref{ARIMA}
+	\item Packages-SARIMA            \ref{SARIMA}
+	\item Data Mining                \ref{DM}
+	\item Development Environment    \ref{DevEnv}
+	\item Methodology                \ref{Methodology}
+	\item Database                   \ref{Data}
+	\item KDD Data Selection         \ref{Database}
+	\item KDD Data Transformation    \ref{KDDDT}
+	\item KDD Data Mining            \ref{KDDDM}
+	\item Documentation Development  \ref{DocDev}
+	\item Development To Deployment  \ref{Dev2Dep}
+	\item Evaluation                 \ref{Evaluation}
+	\item Monitoring                 \ref{Monitoring}
+	\item Deployment                 \ref{Deployment}
+	\item Appendix                   \ref{Appendix}
+\end{itemize}
+

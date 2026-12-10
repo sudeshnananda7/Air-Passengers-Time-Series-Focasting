@@ -1,0 +1,22 @@
+\doxysection{Application.\+py File Reference}
+\hypertarget{_application_8py}{}\label{_application_8py}\index{Application.py@{Application.py}}
+\doxysubsubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+namespace \mbox{\hyperlink{namespace_application}{Application}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespace_application_a81ffde3ee001b12c338623860c18ea7a}{Application.\+monthly\+\_\+columns}} = df.\+columns\mbox{[}2\+:14\mbox{]}
+\begin{DoxyCompactList}\small\item\em Select monthly passenger columns from the Data\+Frame for outlier detection. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_application_a87d1ff6c691d45d195244e53d4307cd6}{Application.\+z\+\_\+scores}} = np.\+abs(zscore(df\mbox{[}\mbox{\hyperlink{namespace_application_a81ffde3ee001b12c338623860c18ea7a}{monthly\+\_\+columns}}\mbox{]}))
+\begin{DoxyCompactList}\small\item\em Calculate absolute Z-\/scores for each value in monthly columns to detect outliers. \end{DoxyCompactList}\item 
+tuple \mbox{\hyperlink{namespace_application_ae9409ed0b1242e9e601cf955696dcf59}{Application.\+outliers}} = (\mbox{\hyperlink{namespace_application_a87d1ff6c691d45d195244e53d4307cd6}{z\+\_\+scores}} $>$ 3).any(axis=1)
+\begin{DoxyCompactList}\small\item\em Identify rows with any Z-\/score greater than 3 as potential outliers. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_application_a7e62e5e4c8d2ef1dba2369c46bd5933e}{Application.\+figsize}}
+\begin{DoxyCompactList}\small\item\em Plot distributions and boxplots for each monthly column. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_application_ad312b5d20a183b6d40e602a1d42f0668}{Application.\+kde}}
+\begin{DoxyCompactList}\small\item\em Plot histogram with KDE for current month\textquotesingle{}s data. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespace_application_a2993ccd97a08daf93ce3964a7b3fe163}{Application.\+x}}
+\begin{DoxyCompactList}\small\item\em Plot boxplot to visualize outliers for current month\textquotesingle{}s data. \end{DoxyCompactList}\end{DoxyCompactItemize}

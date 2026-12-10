@@ -1,0 +1,3339 @@
+{\rtf1\ansi\ansicpg1252\uc1 \deff0\deflang1033\deflangfe1033
+{\fonttbl {\f0\froman\fcharset0\fprq2{\*\panose 02020603050405020304}Times New Roman;}
+{\f1\fswiss\fcharset0\fprq2{\*\panose 020b0604020202020204}Arial;}
+{\f2\fmodern\fcharset0\fprq1{\*\panose 02070309020205020404}Courier New;}
+{\f3\froman\fcharset2\fprq2{\*\panose 05050102010706020507}Symbol;}
+}
+{\colortbl;\red0\green0\blue0;\red0\green0\blue255;\red0\green255\blue255;\red0\green255\blue0;\red255\green0\blue255;\red255\green0\blue0;\red255\green255\blue0;\red255\green255\blue255;\red0\green0\blue128;\red0\green128\blue128;\red0\green128\blue0;\red128\green0\blue128;\red128\green0\blue0;\red128\green128\blue0;\red128\green128\blue128;\red192\green192\blue192;\red0\green128\blue0;\red96\green64\blue32;\rede0\green128\blue0;\red128\green0\blue0;\red128\green96\blue32;\red0\green32\blue128;\red0\green128\blue128;\red255\green0\blue255;\red0\green0\blue0;\red112\green0\blue112;\red255\green0\blue0;}
+{\stylesheet
+{\widctlpar\adjustright \fs20\cgrid \snext0 Normal;}
+{\paperw11900\paperh16840\margl1800\margr1800\margt1440\margb1440\gutter0\ltrsect}
+{\s1\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs36\kerning36\cgrid \sbasedon0 \snext0 heading 1;}
+{\s2\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs28\kerning28\cgrid \sbasedon0 \snext0 heading 2;}
+{\s3\sb240\sa60\keepn\widctlpar\adjustright \b\f1\cgrid \sbasedon0 \snext0 heading 3;}
+{\s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid \sbasedon0 \snext0 heading 4;}{\*\cs10 \additive Default Paragraph Font;}
+{\s5\sb90\sa30\keepn\widctlpar\adjustright \b\f1\fs16\cgrid \sbasedon0 \snext0 heading 5;}{\*\cs10 \additive Default Paragraph Font;}
+{\s6\sb90\sa30\keepn\widctlpar\adjustright \b\f1\fs12\cgrid \sbasedon0 \snext0 heading 6;}{\*\cs10 \additive Default Paragraph Font;}
+{\s15\qc\sb240\sa60\widctlpar\outlinelevel0\adjustright \b\f1\fs32\kerning28\cgrid \sbasedon0 \snext15 Title;}
+{\s16\qc\sa60\widctlpar\outlinelevel1\adjustright \f1\cgrid \sbasedon0 \snext16 Subtitle;}
+{\s17\sa60\sb30\widctlpar\qj \fs22\cgrid \sbasedon0 \snext17 BodyText;}
+{\s18\widctlpar\fs22\cgrid \sbasedon0 \snext18 DenseText;}
+{\s28\widctlpar\tqc\tx4320\tqr\tx8640\adjustright \fs20\cgrid \sbasedon0 \snext28 header;}
+{\s29\widctlpar\tqc\tx4320\tqr\tx8640\qr\adjustright \fs20\cgrid \sbasedon0 \snext29 footer;}
+{\s30\li360\sa60\sb120\keepn\widctlpar\adjustright \b\f1\fs20\cgrid \sbasedon0 \snext30 GroupHeader;}
+{\s40\li0\widctlpar\adjustright \shading1000\cbpat8 \f2\fs16\cgrid \sbasedon0 \snext41 Code Example 0;}
+{\s41\li360\widctlpar\adjustright \shading1000\cbpat8 \f2\fs16\cgrid \sbasedon0 \snext42 Code Example 1;}
+{\s42\li720\widctlpar\adjustright \shading1000\cbpat8 \f2\fs16\cgrid \sbasedon0 \snext43 Code Example 2;}
+{\s43\li1080\widctlpar\adjustright \shading1000\cbpat8 \f2\fs16\cgrid \sbasedon0 \snext44 Code Example 3;}
+{\s44\li1440\widctlpar\adjustright \shading1000\cbpat8 \f2\fs16\cgrid \sbasedon0 \snext45 Code Example 4;}
+{\s45\li1800\widctlpar\adjustright \shading1000\cbpat8 \f2\fs16\cgrid \sbasedon0 \snext46 Code Example 5;}
+{\s46\li2160\widctlpar\adjustright \shading1000\cbpat8 \f2\fs16\cgrid \sbasedon0 \snext47 Code Example 6;}
+{\s47\li2520\widctlpar\adjustright \shading1000\cbpat8 \f2\fs16\cgrid \sbasedon0 \snext48 Code Example 7;}
+{\s48\li2880\widctlpar\adjustright \shading1000\cbpat8 \f2\fs16\cgrid \sbasedon0 \snext49 Code Example 8;}
+{\s49\li3240\widctlpar\adjustright \shading1000\cbpat8 \f2\fs16\cgrid \sbasedon0 \snext50 Code Example 9;}
+{\s50\li3600\widctlpar\adjustright \shading1000\cbpat8 \f2\fs16\cgrid \sbasedon0 \snext51 Code Example 10;}
+{\s51\li3960\widctlpar\adjustright \shading1000\cbpat8 \f2\fs16\cgrid \sbasedon0 \snext52 Code Example 11;}
+{\s52\li4320\widctlpar\adjustright \shading1000\cbpat8 \f2\fs16\cgrid \sbasedon0 \snext53 Code Example 12;}
+{\s53\li4680\widctlpar\adjustright \shading1000\cbpat8 \f2\fs16\cgrid \sbasedon0 \snext53 Code Example 13;}
+{\s60\li0\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid \sbasedon0 \snext61 List Continue 0;}
+{\s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid \sbasedon0 \snext62 List Continue 1;}
+{\s62\li720\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid \sbasedon0 \snext63 List Continue 2;}
+{\s63\li1080\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid \sbasedon0 \snext64 List Continue 3;}
+{\s64\li1440\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid \sbasedon0 \snext65 List Continue 4;}
+{\s65\li1800\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid \sbasedon0 \snext66 List Continue 5;}
+{\s66\li2160\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid \sbasedon0 \snext67 List Continue 6;}
+{\s67\li2520\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid \sbasedon0 \snext68 List Continue 7;}
+{\s68\li2880\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid \sbasedon0 \snext69 List Continue 8;}
+{\s69\li3240\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid \sbasedon0 \snext70 List Continue 9;}
+{\s70\li3600\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid \sbasedon0 \snext71 List Continue 10;}
+{\s71\li3960\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid \sbasedon0 \snext72 List Continue 11;}
+{\s72\li4320\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid \sbasedon0 \snext73 List Continue 12;}
+{\s73\li4680\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid \sbasedon0 \snext73 List Continue 13;}
+{\s80\li0\widctlpar\ql\adjustright \fs20\cgrid \sbasedon0 \snext81 DescContinue 0;}
+{\s81\li360\widctlpar\ql\adjustright \fs20\cgrid \sbasedon0 \snext82 DescContinue 1;}
+{\s82\li720\widctlpar\ql\adjustright \fs20\cgrid \sbasedon0 \snext83 DescContinue 2;}
+{\s83\li1080\widctlpar\ql\adjustright \fs20\cgrid \sbasedon0 \snext84 DescContinue 3;}
+{\s84\li1440\widctlpar\ql\adjustright \fs20\cgrid \sbasedon0 \snext85 DescContinue 4;}
+{\s85\li1800\widctlpar\ql\adjustright \fs20\cgrid \sbasedon0 \snext86 DescContinue 5;}
+{\s86\li2160\widctlpar\ql\adjustright \fs20\cgrid \sbasedon0 \snext87 DescContinue 6;}
+{\s87\li2520\widctlpar\ql\adjustright \fs20\cgrid \sbasedon0 \snext88 DescContinue 7;}
+{\s88\li2880\widctlpar\ql\adjustright \fs20\cgrid \sbasedon0 \snext89 DescContinue 8;}
+{\s89\li3240\widctlpar\ql\adjustright \fs20\cgrid \sbasedon0 \snext90 DescContinue 9;}
+{\s90\li3600\widctlpar\ql\adjustright \fs20\cgrid \sbasedon0 \snext91 DescContinue 10;}
+{\s91\li3960\widctlpar\ql\adjustright \fs20\cgrid \sbasedon0 \snext92 DescContinue 11;}
+{\s92\li4320\widctlpar\ql\adjustright \fs20\cgrid \sbasedon0 \snext93 DescContinue 12;}
+{\s93\li4680\widctlpar\ql\adjustright \fs20\cgrid \sbasedon0 \snext93 DescContinue 13;}
+{\s100\li0\sa30\sb30\widctlpar\tqr\tldot\tx8640\adjustright \fs20\cgrid \sbasedon0 \snext101 LatexTOC 0;}
+{\s101\li360\sa27\sb27\widctlpar\tqr\tldot\tx8640\adjustright \fs20\cgrid \sbasedon0 \snext102 LatexTOC 1;}
+{\s102\li720\sa24\sb24\widctlpar\tqr\tldot\tx8640\adjustright \fs20\cgrid \sbasedon0 \snext103 LatexTOC 2;}
+{\s103\li1080\sa21\sb21\widctlpar\tqr\tldot\tx8640\adjustright \fs20\cgrid \sbasedon0 \snext104 LatexTOC 3;}
+{\s104\li1440\sa18\sb18\widctlpar\tqr\tldot\tx8640\adjustright \fs20\cgrid \sbasedon0 \snext105 LatexTOC 4;}
+{\s105\li1800\sa15\sb15\widctlpar\tqr\tldot\tx8640\adjustright \fs20\cgrid \sbasedon0 \snext106 LatexTOC 5;}
+{\s106\li2160\sa12\sb12\widctlpar\tqr\tldot\tx8640\adjustright \fs20\cgrid \sbasedon0 \snext107 LatexTOC 6;}
+{\s107\li2520\sa9\sb9\widctlpar\tqr\tldot\tx8640\adjustright \fs20\cgrid \sbasedon0 \snext108 LatexTOC 7;}
+{\s108\li2880\sa6\sb6\widctlpar\tqr\tldot\tx8640\adjustright \fs20\cgrid \sbasedon0 \snext109 LatexTOC 8;}
+{\s109\li3240\sa3\sb3\widctlpar\tqr\tldot\tx8640\adjustright \fs20\cgrid \sbasedon0 \snext110 LatexTOC 9;}
+{\s110\li3600\sa3\sb3\widctlpar\tqr\tldot\tx8640\adjustright \fs20\cgrid \sbasedon0 \snext111 LatexTOC 10;}
+{\s111\li3960\sa3\sb3\widctlpar\tqr\tldot\tx8640\adjustright \fs20\cgrid \sbasedon0 \snext112 LatexTOC 11;}
+{\s112\li4320\sa3\sb3\widctlpar\tqr\tldot\tx8640\adjustright \fs20\cgrid \sbasedon0 \snext113 LatexTOC 12;}
+{\s113\li4680\sa3\sb3\widctlpar\tqr\tldot\tx8640\adjustright \fs20\cgrid \sbasedon0 \snext113 LatexTOC 13;}
+{\s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid \sbasedon0 \snext121 \sautoupd List Bullet 0;}
+{\s121\fi-360\li720\widctlpar\jclisttab\tx720{\*\pn \pnlvlbody\ilvl0\ls2\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid \sbasedon0 \snext122 \sautoupd List Bullet 1;}
+{\s122\fi-360\li1080\widctlpar\jclisttab\tx1080{\*\pn \pnlvlbody\ilvl0\ls3\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid \sbasedon0 \snext123 \sautoupd List Bullet 2;}
+{\s123\fi-360\li1440\widctlpar\jclisttab\tx1440{\*\pn \pnlvlbody\ilvl0\ls4\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid \sbasedon0 \snext124 \sautoupd List Bullet 3;}
+{\s124\fi-360\li1800\widctlpar\jclisttab\tx1800{\*\pn \pnlvlbody\ilvl0\ls5\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid \sbasedon0 \snext125 \sautoupd List Bullet 4;}
+{\s125\fi-360\li2160\widctlpar\jclisttab\tx2160{\*\pn \pnlvlbody\ilvl0\ls6\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid \sbasedon0 \snext126 \sautoupd List Bullet 5;}
+{\s126\fi-360\li2520\widctlpar\jclisttab\tx2520{\*\pn \pnlvlbody\ilvl0\ls7\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid \sbasedon0 \snext127 \sautoupd List Bullet 6;}
+{\s127\fi-360\li2880\widctlpar\jclisttab\tx2880{\*\pn \pnlvlbody\ilvl0\ls8\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid \sbasedon0 \snext128 \sautoupd List Bullet 7;}
+{\s128\fi-360\li3240\widctlpar\jclisttab\tx3240{\*\pn \pnlvlbody\ilvl0\ls9\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid \sbasedon0 \snext129 \sautoupd List Bullet 8;}
+{\s129\fi-360\li3600\widctlpar\jclisttab\tx3600{\*\pn \pnlvlbody\ilvl0\ls10\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid \sbasedon0 \snext130 \sautoupd List Bullet 9;}
+{\s130\fi-360\li3960\widctlpar\jclisttab\tx3960{\*\pn \pnlvlbody\ilvl0\ls11\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid \sbasedon0 \snext131 \sautoupd List Bullet 10;}
+{\s131\fi-360\li4320\widctlpar\jclisttab\tx4320{\*\pn \pnlvlbody\ilvl0\ls12\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid \sbasedon0 \snext132 \sautoupd List Bullet 11;}
+{\s132\fi-360\li4680\widctlpar\jclisttab\tx4680{\*\pn \pnlvlbody\ilvl0\ls13\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid \sbasedon0 \snext133 \sautoupd List Bullet 12;}
+{\s133\fi-360\li5040\widctlpar\jclisttab\tx5040{\*\pn \pnlvlbody\ilvl0\ls14\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid \sbasedon0 \snext133 \sautoupd List Bullet 13;}
+{\s140\fi-360\li360\widctlpar\fs20\cgrid \sbasedon0 \snext141 \sautoupd List Enum 0;}
+{\s141\fi-360\li720\widctlpar\fs20\cgrid \sbasedon0 \snext142 \sautoupd List Enum 1;}
+{\s142\fi-360\li1080\widctlpar\fs20\cgrid \sbasedon0 \snext143 \sautoupd List Enum 2;}
+{\s143\fi-360\li1440\widctlpar\fs20\cgrid \sbasedon0 \snext144 \sautoupd List Enum 3;}
+{\s144\fi-360\li1800\widctlpar\fs20\cgrid \sbasedon0 \snext145 \sautoupd List Enum 4;}
+{\s145\fi-360\li2160\widctlpar\fs20\cgrid \sbasedon0 \snext146 \sautoupd List Enum 5;}
+{\s146\fi-360\li2520\widctlpar\fs20\cgrid \sbasedon0 \snext147 \sautoupd List Enum 6;}
+{\s147\fi-360\li2880\widctlpar\fs20\cgrid \sbasedon0 \snext148 \sautoupd List Enum 7;}
+{\s148\fi-360\li3240\widctlpar\fs20\cgrid \sbasedon0 \snext149 \sautoupd List Enum 8;}
+{\s149\fi-360\li3600\widctlpar\fs20\cgrid \sbasedon0 \snext150 \sautoupd List Enum 9;}
+{\s150\fi-360\li3960\widctlpar\fs20\cgrid \sbasedon0 \snext151 \sautoupd List Enum 10;}
+{\s151\fi-360\li4320\widctlpar\fs20\cgrid \sbasedon0 \snext152 \sautoupd List Enum 11;}
+{\s152\fi-360\li4680\widctlpar\fs20\cgrid \sbasedon0 \snext153 \sautoupd List Enum 12;}
+{\s153\fi-360\li5040\widctlpar\fs20\cgrid \sbasedon0 \snext153 \sautoupd List Enum 13;}
+}
+{\*\listtable
+{\list\listtemplateid1
+{ \listlevel\levelnfc23\leveljc0\levelstartat1\levelfollow0{\leveltext \'01\u8226 ?;}{\levelnumbers;}\f8\dbch\af3\fi-360\li360 }
+{ \listlevel\levelnfc23\leveljc0\levelstartat1\levelfollow0{\leveltext \'01\u9702 ?;}{\levelnumbers;}\f8\dbch\af3\fi-360\li720 }
+{ \listlevel\levelnfc23\leveljc0\levelstartat1\levelfollow0{\leveltext \'01\u9642 ?;}{\levelnumbers;}\f8\dbch\af3\fi-360\li1080 }
+{ \listlevel\levelnfc23\leveljc0\levelstartat1\levelfollow0{\leveltext \'01\u8226 ?;}{\levelnumbers;}\f8\dbch\af3\fi-360\li1440 }
+{ \listlevel\levelnfc23\leveljc0\levelstartat1\levelfollow0{\leveltext \'01\u9702 ?;}{\levelnumbers;}\f8\dbch\af3\fi-360\li1800 }
+{ \listlevel\levelnfc23\leveljc0\levelstartat1\levelfollow0{\leveltext \'01\u9642 ?;}{\levelnumbers;}\f8\dbch\af3\fi-360\li2160 }
+{ \listlevel\levelnfc23\leveljc0\levelstartat1\levelfollow0{\leveltext \'01\u8662 ?;}{\levelnumbers;}\f8\dbch\af3\fi-360\li2520 }
+{ \listlevel\levelnfc23\leveljc0\levelstartat1\levelfollow0{\leveltext \'01\u9702 ?;}{\levelnumbers;}\f8\dbch\af3\fi-360\li2880 }
+{ \listlevel\levelnfc23\leveljc0\levelstartat1\levelfollow0{\leveltext \'01\u9642 ?;}{\levelnumbers;}\f8\dbch\af3\fi-360\li3600 }
+\listid1}
+{\list\listtemplateid2
+{ \listlevel\levelnfc23\leveljc0\levelstartat1\levelfollow0{\leveltext \'01\u9744 ?;}{\levelnumbers;}\f8\dbch\af3\fi-360\li360 }
+{ \listlevel\levelnfc23\leveljc0\levelstartat1\levelfollow0{\leveltext \'01\u9744 ?;}{\levelnumbers;}\f8\dbch\af3\fi-360\li720 }
+{ \listlevel\levelnfc23\leveljc0\levelstartat1\levelfollow0{\leveltext \'01\u9744 ?;}{\levelnumbers;}\f8\dbch\af3\fi-360\li1080 }
+{ \listlevel\levelnfc23\leveljc0\levelstartat1\levelfollow0{\leveltext \'01\u9744 ?;}{\levelnumbers;}\f8\dbch\af3\fi-360\li1440 }
+{ \listlevel\levelnfc23\leveljc0\levelstartat1\levelfollow0{\leveltext \'01\u9744 ?;}{\levelnumbers;}\f8\dbch\af3\fi-360\li1800 }
+{ \listlevel\levelnfc23\leveljc0\levelstartat1\levelfollow0{\leveltext \'01\u9744 ?;}{\levelnumbers;}\f8\dbch\af3\fi-360\li2160 }
+{ \listlevel\levelnfc23\leveljc0\levelstartat1\levelfollow0{\leveltext \'01\u9744 ?;}{\levelnumbers;}\f8\dbch\af3\fi-360\li2520 }
+{ \listlevel\levelnfc23\leveljc0\levelstartat1\levelfollow0{\leveltext \'01\u9744 ?;}{\levelnumbers;}\f8\dbch\af3\fi-360\li2880 }
+{ \listlevel\levelnfc23\leveljc0\levelstartat1\levelfollow0{\leveltext \'01\u9744 ?;}{\levelnumbers;}\f8\dbch\af3\fi-360\li3600 }
+\listid2}
+{\list\listtemplateid3
+{ \listlevel\levelnfc23\leveljc0\levelstartat1\levelfollow0{\leveltext \'01\u9746 ?;}{\levelnumbers;}\f8\dbch\af3\fi-360\li360 }
+{ \listlevel\levelnfc23\leveljc0\levelstartat1\levelfollow0{\leveltext \'01\u9746 ?;}{\levelnumbers;}\f8\dbch\af3\fi-360\li720 }
+{ \listlevel\levelnfc23\leveljc0\levelstartat1\levelfollow0{\leveltext \'01\u9746 ?;}{\levelnumbers;}\f8\dbch\af3\fi-360\li1080 }
+{ \listlevel\levelnfc23\leveljc0\levelstartat1\levelfollow0{\leveltext \'01\u9746 ?;}{\levelnumbers;}\f8\dbch\af3\fi-360\li1440 }
+{ \listlevel\levelnfc23\leveljc0\levelstartat1\levelfollow0{\leveltext \'01\u9746 ?;}{\levelnumbers;}\f8\dbch\af3\fi-360\li1800 }
+{ \listlevel\levelnfc23\leveljc0\levelstartat1\levelfollow0{\leveltext \'01\u9746 ?;}{\levelnumbers;}\f8\dbch\af3\fi-360\li2160 }
+{ \listlevel\levelnfc23\leveljc0\levelstartat1\levelfollow0{\leveltext \'01\u9746 ?;}{\levelnumbers;}\f8\dbch\af3\fi-360\li2520 }
+{ \listlevel\levelnfc23\leveljc0\levelstartat1\levelfollow0{\leveltext \'01\u9746 ?;}{\levelnumbers;}\f8\dbch\af3\fi-360\li2880 }
+{ \listlevel\levelnfc23\leveljc0\levelstartat1\levelfollow0{\leveltext \'01\u9746 ?;}{\levelnumbers;}\f8\dbch\af3\fi-360\li3600 }
+\listid3}
+}
+{\listoverridetable
+{\listoverride\listid1\listoverridecount0\ls1}
+{\listoverride\listid2\listoverridecount0\ls2}
+{\listoverride\listid3\listoverridecount0\ls3}
+}
+{\info 
+{\title {\comment My Project }My Project}
+{\comment Generated by doxygen 1.13.2.}
+}\pard\plain 
+\sectd\pgnlcrm
+{\footer \s29\widctlpar\tqc\tx4320\tqr\tx8640\qr\adjustright \fs20\cgrid {\chpgn}}
+\pard\plain \s16\qc\sa60\widctlpar\outlinelevel1\adjustright \f1\cgrid 
+\vertalc\qc\par\par\par\par\par\par\par
+\pard\plain \s15\qc\sb240\sa60\widctlpar\outlinelevel0\adjustright \b\f1\fs32\kerning28\cgrid 
+{\field\fldedit {\*\fldinst TITLE \\*MERGEFORMAT}{\fldrslt My Project}}\par
+\pard\plain \s16\qc\sa60\widctlpar\outlinelevel1\adjustright \f1\cgrid 
+\par
+\par\par\par\par\par\par\par\par\par\par\par\par
+\pard\plain \s16\qc\sa60\widctlpar\outlinelevel1\adjustright \f1\cgrid 
+{\field\fldedit {\*\fldinst AUTHOR \\*MERGEFORMAT}{\fldrslt AUTHOR}}\par
+Version \par\page\page\vertalt
+\pard\plain 
+\s1\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs36\kerning36\cgrid Table of Contents\par
+\pard\plain \par
+{\field\fldedit {\*\fldinst TOC \\f \\*MERGEFORMAT}{\fldrslt Table of contents}}\par
+\pard\plain 
+\sect \sbkpage \pgndec \pgnrestart
+\sect \sectd \sbknone
+{\footer \s29\widctlpar\tqc\tx4320\tqr\tx8640\qr\adjustright \fs20\cgrid {\chpgn}}
+
+\pard\plain \sect\sbkpage
+\s1\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs36\kerning36\cgrid 
+Namespace Index\par \pard\plain 
+{\tc \v Namespace Index}
+\pard\plain \s2\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs28\kerning28\cgrid 
+Namespace List\par \pard\plain 
+{
+\pard\plain \s17\sa60\sb30\widctlpar\qj \fs22\cgrid Here is a list of all namespaces with brief descriptions:}
+{
+\par
+\pard\plain \s101\li360\sa27\sb27\widctlpar\tqr\tldot\tx8640\adjustright \fs20\cgrid 
+{\b {\b AirPassengerscode_doxygen_full} } \tab {\field\fldedit {\*\fldinst PAGEREF AAAAAAAAAC \\*MERGEFORMAT}{\fldrslt pagenum}}
+\par
+\par}
+\pard\plain \sect\sbkpage
+\s1\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs36\kerning36\cgrid 
+File Index\par \pard\plain 
+{\tc \v File Index}
+\pard\plain \s2\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs28\kerning28\cgrid 
+File List\par \pard\plain 
+{
+\pard\plain \s17\sa60\sb30\widctlpar\qj \fs22\cgrid Here is a list of all files with brief descriptions:}
+{
+\par
+\pard\plain \s101\li360\sa27\sb27\widctlpar\tqr\tldot\tx8640\adjustright \fs20\cgrid 
+{\b {\b AirPassengerscode_doxygen_full.py} } \tab {\field\fldedit {\*\fldinst PAGEREF AAAAAAAAAB \\*MERGEFORMAT}{\fldrslt pagenum}}
+\par
+\par}
+\pard\plain \sect\sbkpage
+\s1\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs36\kerning36\cgrid 
+Namespace Documentation\par \pard\plain 
+\pard\plain \s2\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs28\kerning28\cgrid 
+AirPassengerscode_doxygen_full Namespace Reference\par \pard\plain 
+{\tc\tcl2 \v AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full}
+{\bkmkstart AAAAAAAAAC}
+{\bkmkend AAAAAAAAAC}
+\pard\plain \s3\sb240\sa60\keepn\widctlpar\adjustright \b\f1\cgrid 
+Functions\par
+\pard\plain 
+
+{
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b create_dashboard} ({\b png_files}, output_file='passenger_analysis_dashboard.html')\par
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid {\i {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Brief description of the {\f2 create_dashboard}  function. }{
+}\par
+}\par}
+}
+\pard\plain \s3\sb240\sa60\keepn\widctlpar\adjustright \b\f1\cgrid 
+Variables\par
+\pard\plain 
+
+{
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b df} = pd.read_csv('russian_passenger_air_service_2.csv', parse_dates=['Month'])\par
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid {\i {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Load dataset from CSV with appropriate error handling. }{
+}\par
+}\par}
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+list {\b monthly_data} = []\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b month_name} = pd.to_datetime(str(month_num), {\b format}='%m').strftime('%B')\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b month_df} = {\b df}[['Airport name', 'Year', {\b month_name}]].copy()\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b format}\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b errors}\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b figsize}\par
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid {\i {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Visualization block. }{
+}\par
+}\par}
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b bins}{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid {\i {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Visualization block. }{
+}\par
+}\par}
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b airport_data} = {\b df}[{\b df}['Airport name'] == airport]\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b label}\par
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid {\i {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Visualization block. }{
+}\par
+}\par}
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b rotation}{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid {\i {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Visualization block. }{
+}\par
+}\par}
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b result} = seasonal_decompose({\b df}['Passengers'], {\b model}='additive', period=12)\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b train}\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b test}\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b test_size}\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b shuffle}\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+tuple {\b order} = (1, 1, 1)\par
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid {\i {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+SARIMA model non-seasonal order (p, d, q). }{
+}\par
+}\par}
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+tuple {\b seasonal_order} = (1, 1, 1, 12)\par
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid {\i {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+SARIMA model seasonal order (P, D, Q, s). }{
+}\par
+}\par}
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b model} = SARIMAX({\b train}['Passengers_diff'], {\b order}={\b order}, {\b seasonal_order}={\b seasonal_order})\par
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid {\i {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Define and instantiate the SARIMAX model. }{
+}\par
+}\par}
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b results} = model.fit(maxiter=100)\par
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid {\i {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Fit the SARIMA model to training data. }{
+}\par
+}\par}
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+list {\b p} = [0, 1, 2]\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+list {\b d} = [0, 1]\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+list {\b q} = [0, 1, 2]\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+list {\b P} = [0, 1]\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+list {\b D} = [0, 1]\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+list {\b Q} = [0, 1]\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+list {\b s} = [12]\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b pdq} = list(itertools.product({\b p}, {\b d}, {\b q}))\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+list {\b seasonal_pdq} = [({\b x}[0], {\b x}[1], {\b x}[2], 12) for {\b x} in list(itertools.product({\b P}, {\b D}, {\b Q}))]\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b best_params} = None\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b best_rmse} = float('inf')\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b pred} = results.get_prediction(start=len({\b train}), end=len({\b df})-1)\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b predictions} = pred.predicted_mean\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b rmse} = np.sqrt(mean_squared_error({\b test}['Passengers_diff'], {\b predictions}))\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+dict {\b data}\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b kde}\par
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid {\i {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Visualization block. }{
+}\par
+}\par}
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b True}{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid {\i {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Visualization block. }{
+}\par
+}\par}
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b color}\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b x}\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b palette}\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b fig1}\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b ax1}\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b ax}\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b fig2}\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b ax2}\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b fig3} = result.plot()\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b y}\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b rect}\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b fig4}\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b ax4}\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b train_data} = {\b df}['Passengers']\par
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid {\i {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Suppress warnings during model fitting or processing. }{
+}\par
+}\par}
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b fitted_model} = model.fit(disp=False)\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b forecast_1_year} = fitted_model.get_forecast(steps=12)\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b forecast_3_years} = fitted_model.get_forecast(steps=36)\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b forecast_5_years} = fitted_model.get_forecast(steps=60)\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b freq} = df.index.freq\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b forecast_start} = pd.Timestamp('2020-01-01')\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b forecast_dates_1yr} = pd.date_range(start={\b forecast_start}, periods=12, {\b freq}={\b freq})\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b forecast_dates_3yr} = pd.date_range(start={\b forecast_start}, periods=36, {\b freq}={\b freq})\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b forecast_dates_5yr} = pd.date_range(start={\b forecast_start}, periods=60, {\b freq}={\b freq})\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b fig}\par
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid {\i {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Visualization block. }{
+}\par
+}\par}
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b axes}{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid {\i {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Visualization block. }{
+}\par
+}\par}
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b fontsize}{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid {\i {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Visualization block. }{
+}\par
+}\par}
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b fontweight}\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b recent_data} = df.loc[df.index >= '2015-01-01'] if any(df.index >= '2015-01-01') else df.iloc[-60:]\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b linewidth}\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b linestyle}\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b alpha}\par
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid {\i {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Visualization block. }{
+}\par
+}\par}
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b markersize}\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b axis}\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b dpi}\par
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid {\i {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Visualization block. }{
+}\par
+}\par}
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b bbox_inches}\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b forecast_2021_2022} = forecast_3_years.predicted_mean[12:36]\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b forecast_2023_2024} = forecast_5_years.predicted_mean[36:60]\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+dict {\b yearly_forecasts}\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+list {\b png_files}\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b dashboard_file} = {\b create_dashboard}({\b png_files})\par
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid {\i {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Generate an interactive HTML dashboard from saved plot images. }{
+}\par
+}\par}
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b encoding}\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b html_content} = f.read()\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b file_path} = os.path.abspath({\b dashboard_file})\par
+}
+{\pard\widctlpar\brdrb\brdrs\brdrw5\brsp20 \adjustright \par}
+\pard\plain \s3\sb240\sa60\keepn\widctlpar\adjustright \b\f1\cgrid 
+Function Documentation\par
+\pard\plain 
+{\xe \v create_dashboard\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:create_dashboard}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.create_dashboard ( png_files,  output_file = {\f2 'passenger_analysis_dashboard.html'})}}
+\par
+{\bkmkstart AAAAAAAAAD}
+{\bkmkend AAAAAAAAAD}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+{\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Brief description of the {\f2 create_dashboard}  function. }}\par
+{\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+{\par
+{\s5\sb90\sa30\keepn\widctlpar\adjustright \b\f1\fs16\cgrid 
+Parameters\par}
+\pard\plain \s81\li360\widctlpar\ql\adjustright \fs20\cgrid \trowd \trgaph108\trleft426\tblind426\trbrdrt\brdrs\brdrw10\brdrcf15 \trbrdrl\brdrs\brdrw10\brdrcf15 \trbrdrb\brdrs\brdrw10\brdrcf15 \trbrdrr\brdrs\brdrw10\brdrcf15 \trbrdrh\brdrs\brdrw10\brdrcf15 \trbrdrv\brdrs\brdrw10\brdrcf15 
+\clvertalt\clbrdrt\brdrs\brdrw10\brdrcf15 \clbrdrl\brdrs\brdrw10\brdrcf15 \clbrdrb\brdrs\brdrw10\brdrcf15 \clbrdrr \brdrs\brdrw10\brdrcf15 \cltxlrtb \cellx2187
+\clvertalt\clbrdrt\brdrs\brdrw10\brdrcf15 \clbrdrl\brdrs\brdrw10\brdrcf15 \clbrdrb\brdrs\brdrw10\brdrcf15 \clbrdrr \brdrs\brdrw10\brdrcf15 \cltxlrtb \cellx8748
+\pard \widctlpar\intbl\adjustright
+{{\i png_files} \cell }{Description of png_files. \cell }
+{\row }
+\trowd \trgaph108\trleft426\tblind426\trbrdrt\brdrs\brdrw10\brdrcf15 \trbrdrl\brdrs\brdrw10\brdrcf15 \trbrdrb\brdrs\brdrw10\brdrcf15 \trbrdrr\brdrs\brdrw10\brdrcf15 \trbrdrh\brdrs\brdrw10\brdrcf15 \trbrdrv\brdrs\brdrw10\brdrcf15 
+\clvertalt\clbrdrt\brdrs\brdrw10\brdrcf15 \clbrdrl\brdrs\brdrw10\brdrcf15 \clbrdrb\brdrs\brdrw10\brdrcf15 \clbrdrr \brdrs\brdrw10\brdrcf15 \cltxlrtb \cellx2187
+\clvertalt\clbrdrt\brdrs\brdrw10\brdrcf15 \clbrdrl\brdrs\brdrw10\brdrcf15 \clbrdrb\brdrs\brdrw10\brdrcf15 \clbrdrr \brdrs\brdrw10\brdrcf15 \cltxlrtb \cellx8748
+\pard \widctlpar\intbl\adjustright
+{{\i output_file='passenger_analysis_dashboard.html'} \cell }{Description of output_file='passenger_analysis_dashboard.html'. \cell }
+{\row }
+}
+{{\s5\sb90\sa30\keepn\widctlpar\adjustright \b\f1\fs16\cgrid 
+Returns\par}\pard\plain \s82\li720\widctlpar\ql\adjustright \fs20\cgrid {\s17 \sa60 \sb30
+Description of the return value.\par
+}}{
+\par
+\pard\plain \s41\li360\widctlpar\adjustright \shading1000\cbpat8 \f2\fs16\cgrid Creates an interactive dashboard HTML file displaying PNG images\par
+\par
+Args:\par
+    png_files (list): List of PNG file paths\par
+    output_file (str): Output HTML file name\par
+}
+ \par
+}{
+Definition at line {\b 857} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\pard\widctlpar\brdrb\brdrs\brdrw5\brsp20 \adjustright \par}
+\pard\plain \s3\sb240\sa60\keepn\widctlpar\adjustright \b\f1\cgrid 
+Variable Documentation\par
+\pard\plain 
+{\xe \v airport_data\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:airport_data}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.airport_data = {\b df}[{\b df}['Airport name'] == airport]}}
+\par
+{\bkmkstart AAAAAAAAAE}
+{\bkmkend AAAAAAAAAE}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 141} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v alpha\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:alpha}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.alpha}}
+\par
+{\bkmkstart AAAAAAAAAF}
+{\bkmkend AAAAAAAAAF}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+{\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Visualization block. }}\par
+{\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Visualization block.\par
+Visualization block.\par
+Visualization block. \par
+}{
+Definition at line {\b 685} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v ax\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:ax}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.ax}}
+\par
+{\bkmkstart AAAAAAAAAG}
+{\bkmkend AAAAAAAAAG}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 571} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v ax1\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:ax1}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.ax1}}
+\par
+{\bkmkstart AAAAAAAAAH}
+{\bkmkend AAAAAAAAAH}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 570} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v ax2\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:ax2}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.ax2}}
+\par
+{\bkmkstart AAAAAAAAAI}
+{\bkmkend AAAAAAAAAI}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 578} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v ax4\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:ax4}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.ax4}}
+\par
+{\bkmkstart AAAAAAAAAJ}
+{\bkmkend AAAAAAAAAJ}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 598} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v axes\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:axes}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.axes}}
+\par
+{\bkmkstart AAAAAAAAAK}
+{\bkmkend AAAAAAAAAK}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+{\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Visualization block. }}\par
+{
+Definition at line {\b 673} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v axis\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:axis}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.axis}}
+\par
+{\bkmkstart AAAAAAAAAL}
+{\bkmkend AAAAAAAAAL}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 741} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v bbox_inches\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:bbox_inches}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.bbox_inches}}
+\par
+{\bkmkstart AAAAAAAAAM}
+{\bkmkend AAAAAAAAAM}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 746} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v best_params\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:best_params}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+tuple AirPassengerscode_doxygen_full.best_params = None}}
+\par
+{\bkmkstart AAAAAAAAAN}
+{\bkmkend AAAAAAAAAN}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 268} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v best_rmse\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:best_rmse}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.best_rmse = float('inf')}}
+\par
+{\bkmkstart AAAAAAAAAO}
+{\bkmkend AAAAAAAAAO}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 269} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v bins\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:bins}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.bins}}
+\par
+{\bkmkstart AAAAAAAAAP}
+{\bkmkend AAAAAAAAAP}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+{\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Visualization block. }}\par
+{
+Definition at line {\b 127} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v color\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:color}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.color}}
+\par
+{\bkmkstart AAAAAAAAAQ}
+{\bkmkend AAAAAAAAAQ}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 352} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v D\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:D}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+list AirPassengerscode_doxygen_full.D = [0, 1]}}
+\par
+{\bkmkstart AAAAAAAAAR}
+{\bkmkend AAAAAAAAAR}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 260} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v d\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:d}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+list AirPassengerscode_doxygen_full.d = [0, 1]}}
+\par
+{\bkmkstart AAAAAAAAAS}
+{\bkmkend AAAAAAAAAS}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 257} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v dashboard_file\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:dashboard_file}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.dashboard_file = {\b create_dashboard}({\b png_files})}}
+\par
+{\bkmkstart AAAAAAAAAT}
+{\bkmkend AAAAAAAAAT}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+{\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Generate an interactive HTML dashboard from saved plot images. }}\par
+{
+Definition at line {\b 1268} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v data\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:data}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.data}}
+\par
+{\bkmkstart AAAAAAAAAU}
+{\bkmkend AAAAAAAAAU}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+{\b Initial value:}{
+\par
+\pard\plain \s41\li360\widctlpar\adjustright \shading1000\cbpat8 \f2\fs16\cgrid 00001 =  \{{\cf22 'col1'}: np.random.rand(100),\par
+00002         {\cf22 'col2'}: np.random.randint(0, 10, 100),\par
+00003         {\cf22 'col3'}: np.random.choice([{\cf22 'A'}, {\cf22 'B'}, {\cf22 'C'}], 100)\}\par
+}
+{
+Definition at line {\b 332} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v df\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:df}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.df = pd.read_csv('russian_passenger_air_service_2.csv', parse_dates=['Month'])}}
+\par
+{\bkmkstart AAAAAAAAAV}
+{\bkmkend AAAAAAAAAV}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+{\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Load dataset from CSV with appropriate error handling. }}\par
+{\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Visualization block.\par
+Concatenate monthly data into a unified DataFrame.\par
+Visualization block.\par
+Load dataset from CSV with appropriate error handling. \par
+}{
+Definition at line {\b 11} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v dpi\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:dpi}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.dpi}}
+\par
+{\bkmkstart AAAAAAAAAW}
+{\bkmkend AAAAAAAAAW}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+{\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Visualization block. }}\par
+{\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Visualization block.\par
+Visualization block.\par
+Visualization block. \par
+}{
+Definition at line {\b 746} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v encoding\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:encoding}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.encoding}}
+\par
+{\bkmkstart AAAAAAAAAX}
+{\bkmkend AAAAAAAAAX}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 1274} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v errors\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:errors}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.errors}}
+\par
+{\bkmkstart AAAAAAAAAY}
+{\bkmkend AAAAAAAAAY}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 84} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v fig\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:fig}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.fig}}
+\par
+{\bkmkstart AAAAAAAAAZ}
+{\bkmkend AAAAAAAAAZ}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+{\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Visualization block. }}\par
+{
+Definition at line {\b 673} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v fig1\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:fig1}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.fig1}}
+\par
+{\bkmkstart AAAAAAAABA}
+{\bkmkend AAAAAAAABA}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 570} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v fig2\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:fig2}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.fig2}}
+\par
+{\bkmkstart AAAAAAAABB}
+{\bkmkend AAAAAAAABB}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 578} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v fig3\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:fig3}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.fig3 = result.plot()}}
+\par
+{\bkmkstart AAAAAAAABC}
+{\bkmkend AAAAAAAABC}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 592} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v fig4\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:fig4}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.fig4}}
+\par
+{\bkmkstart AAAAAAAABD}
+{\bkmkend AAAAAAAABD}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 598} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v figsize\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:figsize}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.figsize}}
+\par
+{\bkmkstart AAAAAAAABE}
+{\bkmkend AAAAAAAABE}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+{\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Visualization block. }}\par
+{\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Visualization block.\par
+Visualization block.\par
+Visualization block.\par
+Visualization block.\par
+Visualization block.\par
+Visualization block.\par
+Visualization block. \par
+}{
+Definition at line {\b 125} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v file_path\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:file_path}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.file_path = os.path.abspath({\b dashboard_file})}}
+\par
+{\bkmkstart AAAAAAAABF}
+{\bkmkend AAAAAAAABF}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 1284} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v fitted_model\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:fitted_model}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.fitted_model = model.fit(disp=False)}}
+\par
+{\bkmkstart AAAAAAAABG}
+{\bkmkend AAAAAAAABG}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 645} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v fontsize\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:fontsize}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.fontsize}}
+\par
+{\bkmkstart AAAAAAAABH}
+{\bkmkend AAAAAAAABH}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+{\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Visualization block. }}\par
+{
+Definition at line {\b 674} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v fontweight\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:fontweight}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.fontweight}}
+\par
+{\bkmkstart AAAAAAAABI}
+{\bkmkend AAAAAAAABI}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 674} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v forecast_1_year\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:forecast_1_year}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.forecast_1_year = fitted_model.get_forecast(steps=12)}}
+\par
+{\bkmkstart AAAAAAAABJ}
+{\bkmkend AAAAAAAABJ}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 649} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v forecast_2021_2022\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:forecast_2021_2022}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.forecast_2021_2022 = forecast_3_years.predicted_mean[12:36]}}
+\par
+{\bkmkstart AAAAAAAABK}
+{\bkmkend AAAAAAAABK}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 809} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v forecast_2023_2024\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:forecast_2023_2024}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.forecast_2023_2024 = forecast_5_years.predicted_mean[36:60]}}
+\par
+{\bkmkstart AAAAAAAABL}
+{\bkmkend AAAAAAAABL}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 815} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v forecast_3_years\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:forecast_3_years}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.forecast_3_years = fitted_model.get_forecast(steps=36)}}
+\par
+{\bkmkstart AAAAAAAABM}
+{\bkmkend AAAAAAAABM}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 650} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v forecast_5_years\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:forecast_5_years}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.forecast_5_years = fitted_model.get_forecast(steps=60)}}
+\par
+{\bkmkstart AAAAAAAABN}
+{\bkmkend AAAAAAAABN}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 651} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v forecast_dates_1yr\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:forecast_dates_1yr}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.forecast_dates_1yr = pd.date_range(start={\b forecast_start}, periods=12, {\b freq}={\b freq})}}
+\par
+{\bkmkstart AAAAAAAABO}
+{\bkmkend AAAAAAAABO}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 662} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v forecast_dates_3yr\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:forecast_dates_3yr}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.forecast_dates_3yr = pd.date_range(start={\b forecast_start}, periods=36, {\b freq}={\b freq})}}
+\par
+{\bkmkstart AAAAAAAABP}
+{\bkmkend AAAAAAAABP}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 663} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v forecast_dates_5yr\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:forecast_dates_5yr}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.forecast_dates_5yr = pd.date_range(start={\b forecast_start}, periods=60, {\b freq}={\b freq})}}
+\par
+{\bkmkstart AAAAAAAABQ}
+{\bkmkend AAAAAAAABQ}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 664} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v forecast_start\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:forecast_start}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.forecast_start = pd.Timestamp('2020-01-01')}}
+\par
+{\bkmkstart AAAAAAAABR}
+{\bkmkend AAAAAAAABR}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 661} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v format\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:format}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.format}}
+\par
+{\bkmkstart AAAAAAAABS}
+{\bkmkend AAAAAAAABS}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 55} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v freq\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:freq}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+str AirPassengerscode_doxygen_full.freq = df.index.freq}}
+\par
+{\bkmkstart AAAAAAAABT}
+{\bkmkend AAAAAAAABT}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 656} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v html_content\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:html_content}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.html_content = f.read()}}
+\par
+{\bkmkstart AAAAAAAABU}
+{\bkmkend AAAAAAAABU}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 1275} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v kde\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:kde}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.kde}}
+\par
+{\bkmkstart AAAAAAAABV}
+{\bkmkend AAAAAAAABV}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+{\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Visualization block. }}\par
+{\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Visualization block. \par
+}{
+Definition at line {\b 352} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v label\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:label}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.label}}
+\par
+{\bkmkstart AAAAAAAABW}
+{\bkmkend AAAAAAAABW}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+{\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Visualization block. }}\par
+{
+Definition at line {\b 143} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v linestyle\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:linestyle}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.linestyle}}
+\par
+{\bkmkstart AAAAAAAABX}
+{\bkmkend AAAAAAAABX}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 681} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v linewidth\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:linewidth}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.linewidth}}
+\par
+{\bkmkstart AAAAAAAABY}
+{\bkmkend AAAAAAAABY}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 679} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v markersize\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:markersize}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.markersize}}
+\par
+{\bkmkstart AAAAAAAABZ}
+{\bkmkend AAAAAAAABZ}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 727} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v model\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:model}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.model = SARIMAX({\b train}['Passengers_diff'], {\b order}={\b order}, {\b seasonal_order}={\b seasonal_order})}}
+\par
+{\bkmkstart AAAAAAAACA}
+{\bkmkend AAAAAAAACA}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+{\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Define and instantiate the SARIMAX model. }}\par
+{\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Suppress warnings during model fitting or processing.\par
+Grid search over SARIMA parameters to find the best model.\par
+Define and instantiate the SARIMAX model. \par
+}{
+Definition at line {\b 234} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v month_df\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:month_df}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.month_df = {\b df}[['Airport name', 'Year', {\b month_name}]].copy()}}
+\par
+{\bkmkstart AAAAAAAACB}
+{\bkmkend AAAAAAAACB}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 54} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v month_name\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:month_name}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.month_name = pd.to_datetime(str(month_num), {\b format}='%m').strftime('%B')}}
+\par
+{\bkmkstart AAAAAAAACC}
+{\bkmkend AAAAAAAACC}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 53} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v monthly_data\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:monthly_data}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+list AirPassengerscode_doxygen_full.monthly_data = []}}
+\par
+{\bkmkstart AAAAAAAACD}
+{\bkmkend AAAAAAAACD}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 51} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v order\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:order}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+tuple AirPassengerscode_doxygen_full.order = (1, 1, 1)}}
+\par
+{\bkmkstart AAAAAAAACE}
+{\bkmkend AAAAAAAACE}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+{\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+SARIMA model non-seasonal order (p, d, q). }}\par
+{
+Definition at line {\b 227} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v P\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:P}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+list AirPassengerscode_doxygen_full.P = [0, 1]}}
+\par
+{\bkmkstart AAAAAAAACF}
+{\bkmkend AAAAAAAACF}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 259} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v p\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:p}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+list AirPassengerscode_doxygen_full.p = [0, 1, 2]}}
+\par
+{\bkmkstart AAAAAAAACG}
+{\bkmkend AAAAAAAACG}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 256} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v palette\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:palette}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.palette}}
+\par
+{\bkmkstart AAAAAAAACH}
+{\bkmkend AAAAAAAACH}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 369} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v pdq\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:pdq}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.pdq = list(itertools.product({\b p}, {\b d}, {\b q}))}}
+\par
+{\bkmkstart AAAAAAAACI}
+{\bkmkend AAAAAAAACI}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 265} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v png_files\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:png_files}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+list AirPassengerscode_doxygen_full.png_files}}
+\par
+{\bkmkstart AAAAAAAACJ}
+{\bkmkend AAAAAAAACJ}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+{\b Initial value:}{
+\par
+\pard\plain \s41\li360\widctlpar\adjustright \shading1000\cbpat8 \f2\fs16\cgrid 00001 =  [\par
+00002     {\cf22 'distribution_of_passengers_after_cleaning.png'},\par
+00003     {\cf22 'passenger_count_over_time_after_cleaning.png'},\par
+00004     {\cf22 'seasonal_decomposition.png'},\par
+00005     {\cf22 'differenced_passenger_count_over_time.png'},\par
+00006     {\cf22 'sarima_forecast_2020_2025.png'},        {\cf20 # New comprehensive forecast plot}\par
+00007     {\cf22 'sarima_forecast_focus_2020_2025.png'}   {\cf20 # New focused forecast plot}\par
+00008 ]\par
+}
+{
+Definition at line {\b 1257} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v pred\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:pred}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.pred = results.get_prediction(start=len({\b train}), end=len({\b df})-1)}}
+\par
+{\bkmkstart AAAAAAAACK}
+{\bkmkend AAAAAAAACK}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 285} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v predictions\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:predictions}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.predictions = pred.predicted_mean}}
+\par
+{\bkmkstart AAAAAAAACL}
+{\bkmkend AAAAAAAACL}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 286} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v Q\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:Q}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+list AirPassengerscode_doxygen_full.Q = [0, 1]}}
+\par
+{\bkmkstart AAAAAAAACM}
+{\bkmkend AAAAAAAACM}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 261} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v q\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:q}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+list AirPassengerscode_doxygen_full.q = [0, 1, 2]}}
+\par
+{\bkmkstart AAAAAAAACN}
+{\bkmkend AAAAAAAACN}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 258} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v recent_data\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:recent_data}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.recent_data = df.loc[df.index >= '2015-01-01'] if any(df.index >= '2015-01-01') else df.iloc[-60:]}}
+\par
+{\bkmkstart AAAAAAAACO}
+{\bkmkend AAAAAAAACO}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 677} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v rect\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:rect}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.rect}}
+\par
+{\bkmkstart AAAAAAAACP}
+{\bkmkend AAAAAAAACP}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 594} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v result\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:result}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.result = seasonal_decompose({\b df}['Passengers'], {\b model}='additive', period=12)}}
+\par
+{\bkmkstart AAAAAAAACQ}
+{\bkmkend AAAAAAAACQ}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 189} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v results\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:results}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.results = model.fit(maxiter=100)}}
+\par
+{\bkmkstart AAAAAAAACR}
+{\bkmkend AAAAAAAACR}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+{\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Fit the SARIMA model to training data. }}\par
+{
+Definition at line {\b 238} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v rmse\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:rmse}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.rmse = np.sqrt(mean_squared_error({\b test}['Passengers_diff'], {\b predictions}))}}
+\par
+{\bkmkstart AAAAAAAACS}
+{\bkmkend AAAAAAAACS}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 289} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v rotation\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:rotation}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.rotation}}
+\par
+{\bkmkstart AAAAAAAACT}
+{\bkmkend AAAAAAAACT}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+{\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Visualization block. }}\par
+{\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Visualization block.\par
+Visualization block.\par
+Visualization block.\par
+Visualization block. \par
+}{
+Definition at line {\b 154} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v s\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:s}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+list AirPassengerscode_doxygen_full.s = [12]}}
+\par
+{\bkmkstart AAAAAAAACU}
+{\bkmkend AAAAAAAACU}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 262} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v seasonal_order\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:seasonal_order}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+tuple AirPassengerscode_doxygen_full.seasonal_order = (1, 1, 1, 12)}}
+\par
+{\bkmkstart AAAAAAAACV}
+{\bkmkend AAAAAAAACV}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+{\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+SARIMA model seasonal order (P, D, Q, s). }}\par
+{
+Definition at line {\b 229} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v seasonal_pdq\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:seasonal_pdq}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+list AirPassengerscode_doxygen_full.seasonal_pdq = [({\b x}[0], {\b x}[1], {\b x}[2], 12) for {\b x} in list(itertools.product({\b P}, {\b D}, {\b Q}))]}}
+\par
+{\bkmkstart AAAAAAAACW}
+{\bkmkend AAAAAAAACW}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 266} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v shuffle\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:shuffle}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.shuffle}}
+\par
+{\bkmkstart AAAAAAAACX}
+{\bkmkend AAAAAAAACX}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 215} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v test\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:test}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.test}}
+\par
+{\bkmkstart AAAAAAAACY}
+{\bkmkend AAAAAAAACY}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 215} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v test_size\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:test_size}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.test_size}}
+\par
+{\bkmkstart AAAAAAAACZ}
+{\bkmkend AAAAAAAACZ}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 215} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v train\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:train}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.train}}
+\par
+{\bkmkstart AAAAAAAADA}
+{\bkmkend AAAAAAAADA}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 215} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v train_data\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:train_data}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.train_data = {\b df}['Passengers']}}
+\par
+{\bkmkstart AAAAAAAADB}
+{\bkmkend AAAAAAAADB}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+{\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Suppress warnings during model fitting or processing. }}\par
+{
+Definition at line {\b 637} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v True\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:True}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.True}}
+\par
+{\bkmkstart AAAAAAAADC}
+{\bkmkend AAAAAAAADC}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+{\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Visualization block. }}\par
+{\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Visualization block.\par
+Visualization block.\par
+Visualization block. \par
+}{
+Definition at line {\b 352} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v x\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:x}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.x}}
+\par
+{\bkmkstart AAAAAAAADD}
+{\bkmkend AAAAAAAADD}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 369} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v y\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:y}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+AirPassengerscode_doxygen_full.y}}
+\par
+{\bkmkstart AAAAAAAADE}
+{\bkmkend AAAAAAAADE}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+\par
+{
+Definition at line {\b 593} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+{\xe \v yearly_forecasts\:AirPassengerscode_doxygen_full}
+{\xe \v AirPassengerscode_doxygen_full\:yearly_forecasts}
+\pard\plain \s4\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs20\cgrid {
+{\b 
+dict AirPassengerscode_doxygen_full.yearly_forecasts}}
+\par
+{\bkmkstart AAAAAAAADF}
+{\bkmkend AAAAAAAADF}
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid 
+{\b Initial value:}{
+\par
+\pard\plain \s41\li360\widctlpar\adjustright \shading1000\cbpat8 \f2\fs16\cgrid 00001 =  \{\par
+00002             2020: forecast_1_year.predicted_mean.mean(),\par
+00003             2021: forecast_3_years.predicted_mean[12:24].mean(),\par
+00004             2022: forecast_3_years.predicted_mean[24:36].mean(),\par
+00005             2023: forecast_5_years.predicted_mean[36:48].mean(),\par
+00006             2024: forecast_5_years.predicted_mean[48:60].mean()\par
+00007         \}\par
+}
+{
+Definition at line {\b 822} of file {\b AirPassengerscode_doxygen_full.py}.}\par
+}
+
+\pard\plain \sect\sbkpage
+\s1\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs36\kerning36\cgrid 
+File Documentation{\tc \v File Documentation}
+\par \pard\plain 
+\pard\plain \s2\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs28\kerning28\cgrid 
+AirPassengerscode_doxygen_full.py File Reference\par \pard\plain 
+{\tc\tcl2 \v AirPassengerscode_doxygen_full.py}
+{\xe \v AirPassengerscode_doxygen_full.py}
+{\bkmkstart AAAAAAAAAB}
+{\bkmkend AAAAAAAAAB}
+\pard\plain \s3\sb240\sa60\keepn\widctlpar\adjustright \b\f1\cgrid 
+Namespaces\par
+\pard\plain 
+
+{
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+namespace {\b AirPassengerscode_doxygen_full}\par
+}
+\pard\plain \s3\sb240\sa60\keepn\widctlpar\adjustright \b\f1\cgrid 
+Functions\par
+\pard\plain 
+
+{
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.create_dashboard} ({\b png_files}, output_file='passenger_analysis_dashboard.html')\par
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid {\i {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Brief description of the {\f2 create_dashboard}  function. }{
+}\par
+}\par}
+}
+\pard\plain \s3\sb240\sa60\keepn\widctlpar\adjustright \b\f1\cgrid 
+Variables\par
+\pard\plain 
+
+{
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.df} = pd.read_csv('russian_passenger_air_service_2.csv', parse_dates=['Month'])\par
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid {\i {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Load dataset from CSV with appropriate error handling. }{
+}\par
+}\par}
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+list {\b AirPassengerscode_doxygen_full.monthly_data} = []\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.month_name} = pd.to_datetime(str(month_num), {\b format}='%m').strftime('%B')\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.month_df} = {\b df}[['Airport name', 'Year', {\b month_name}]].copy()\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.format}\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.errors}\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.figsize}\par
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid {\i {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Visualization block. }{
+}\par
+}\par}
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.bins}{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid {\i {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Visualization block. }{
+}\par
+}\par}
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.airport_data} = {\b df}[{\b df}['Airport name'] == airport]\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.label}\par
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid {\i {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Visualization block. }{
+}\par
+}\par}
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.rotation}{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid {\i {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Visualization block. }{
+}\par
+}\par}
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.result} = seasonal_decompose({\b df}['Passengers'], {\b model}='additive', period=12)\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.train}\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.test}\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.test_size}\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.shuffle}\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+tuple {\b AirPassengerscode_doxygen_full.order} = (1, 1, 1)\par
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid {\i {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+SARIMA model non-seasonal order (p, d, q). }{
+}\par
+}\par}
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+tuple {\b AirPassengerscode_doxygen_full.seasonal_order} = (1, 1, 1, 12)\par
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid {\i {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+SARIMA model seasonal order (P, D, Q, s). }{
+}\par
+}\par}
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.model} = SARIMAX({\b train}['Passengers_diff'], {\b order}={\b order}, {\b seasonal_order}={\b seasonal_order})\par
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid {\i {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Define and instantiate the SARIMAX model. }{
+}\par
+}\par}
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.results} = model.fit(maxiter=100)\par
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid {\i {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Fit the SARIMA model to training data. }{
+}\par
+}\par}
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+list {\b AirPassengerscode_doxygen_full.p} = [0, 1, 2]\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+list {\b AirPassengerscode_doxygen_full.d} = [0, 1]\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+list {\b AirPassengerscode_doxygen_full.q} = [0, 1, 2]\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+list {\b AirPassengerscode_doxygen_full.P} = [0, 1]\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+list {\b AirPassengerscode_doxygen_full.D} = [0, 1]\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+list {\b AirPassengerscode_doxygen_full.Q} = [0, 1]\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+list {\b AirPassengerscode_doxygen_full.s} = [12]\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.pdq} = list(itertools.product({\b p}, {\b d}, {\b q}))\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+list {\b AirPassengerscode_doxygen_full.seasonal_pdq} = [({\b x}[0], {\b x}[1], {\b x}[2], 12) for {\b x} in list(itertools.product({\b P}, {\b D}, {\b Q}))]\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.best_params} = None\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.best_rmse} = float('inf')\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.pred} = results.get_prediction(start=len({\b train}), end=len({\b df})-1)\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.predictions} = pred.predicted_mean\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.rmse} = np.sqrt(mean_squared_error({\b test}['Passengers_diff'], {\b predictions}))\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+dict {\b AirPassengerscode_doxygen_full.data}\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.kde}\par
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid {\i {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Visualization block. }{
+}\par
+}\par}
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.True}{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid {\i {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Visualization block. }{
+}\par
+}\par}
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.color}\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.x}\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.palette}\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.fig1}\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.ax1}\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.ax}\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.fig2}\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.ax2}\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.fig3} = result.plot()\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.y}\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.rect}\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.fig4}\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.ax4}\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.train_data} = {\b df}['Passengers']\par
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid {\i {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Suppress warnings during model fitting or processing. }{
+}\par
+}\par}
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.fitted_model} = model.fit(disp=False)\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.forecast_1_year} = fitted_model.get_forecast(steps=12)\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.forecast_3_years} = fitted_model.get_forecast(steps=36)\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.forecast_5_years} = fitted_model.get_forecast(steps=60)\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.freq} = df.index.freq\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.forecast_start} = pd.Timestamp('2020-01-01')\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.forecast_dates_1yr} = pd.date_range(start={\b forecast_start}, periods=12, {\b freq}={\b freq})\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.forecast_dates_3yr} = pd.date_range(start={\b forecast_start}, periods=36, {\b freq}={\b freq})\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.forecast_dates_5yr} = pd.date_range(start={\b forecast_start}, periods=60, {\b freq}={\b freq})\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.fig}\par
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid {\i {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Visualization block. }{
+}\par
+}\par}
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.axes}{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid {\i {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Visualization block. }{
+}\par
+}\par}
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.fontsize}{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid {\i {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Visualization block. }{
+}\par
+}\par}
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.fontweight}\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.recent_data} = df.loc[df.index >= '2015-01-01'] if any(df.index >= '2015-01-01') else df.iloc[-60:]\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.linewidth}\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.linestyle}\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.alpha}\par
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid {\i {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Visualization block. }{
+}\par
+}\par}
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.markersize}\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.axis}\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.dpi}\par
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid {\i {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Visualization block. }{
+}\par
+}\par}
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.bbox_inches}\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.forecast_2021_2022} = forecast_3_years.predicted_mean[12:36]\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.forecast_2023_2024} = forecast_5_years.predicted_mean[36:60]\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+dict {\b AirPassengerscode_doxygen_full.yearly_forecasts}\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+list {\b AirPassengerscode_doxygen_full.png_files}\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.dashboard_file} = {\b create_dashboard}({\b png_files})\par
+{
+\pard\plain \s61\li360\sa60\sb30\qj\widctlpar\qj\adjustright \fs20\cgrid {\i {\s17\sa60\sb30\widctlpar\qj \fs22\cgrid 
+Generate an interactive HTML dashboard from saved plot images. }{
+}\par
+}\par}
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.encoding}\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.html_content} = f.read()\par
+\pard\plain \s120\fi-360\li360\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec }\ls1\adjustright \fs20\cgrid 
+{\b AirPassengerscode_doxygen_full.file_path} = os.path.abspath({\b dashboard_file})\par
+}
+\par \pard\plain 
+
+\pard\plain \sect\sbkpage
+\s2\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs28\kerning28\cgrid 
+\pard\plain \s2\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs28\kerning28\cgrid 
+AirPassengerscode_doxygen_full.py\par \pard\plain 
+{\bkmkstart AAAAAAAAAA}
+{\bkmkend AAAAAAAAAA}
+Go to the documentation of this file.\par
+{
+\par
+\pard\plain \s40\li0\widctlpar\adjustright \shading1000\cbpat8 \f2\fs16\cgrid 00001 \par
+00005 \par
+00006 \par
+00007 {\cf17 import} pandas {\cf17 as} pd\par
+00008 \par
+00009 {\cf19 try}:\par
+00010 \par
+00011     df = pd.read_csv({\cf22 'russian_passenger_air_service_2.csv'}, parse_dates=[{\cf22 'Month'}])\par
+00012     display(df.head())\par
+00013     print(df.info())\par
+00014 {\cf19 except} FileNotFoundError:\par
+00015     print({\cf22 "Error: 'russian_passenger_air_service_2.csv' not found."})\par
+00016 {\cf19 except} KeyError:\par
+00017     print({\cf22 "Error: 'Month' column not found or cannot be parsed as dates."})\par
+00018 {\cf19 except} Exception {\cf17 as} e:\par
+00019     print(f{\cf22 "An unexpected error occurred: \{e\}"})\par
+00020 \par
+00021 \par
+00022 {\cf17 import} pandas {\cf17 as} pd\par
+00023 \par
+00024 {\cf19 try}:\par
+00025     {\cf20 # Attempt to read the CSV without specifying parse_dates initially}\par
+00026 \par
+00027     df = pd.read_csv({\cf22 'russian_passenger_air_service_2.csv'})\par
+00028     print(df.columns) {\cf20 # Print column names to identify the correct date column}\par
+00029 \par
+00030     {\cf20 # Now, try loading the data again with the correct date column name.}\par
+00031     {\cf20 # Replace 'YOUR_DATE_COLUMN' with the actual column name from the printed list above}\par
+00032 \par
+00033     df = pd.read_csv({\cf22 'russian_passenger_air_service_2.csv'}, parse_dates=[{\cf22 'YOUR_DATE_COLUMN'}])\par
+00034     display(df.head())\par
+00035     print(df.info())\par
+00036 {\cf19 except} FileNotFoundError:\par
+00037     print({\cf22 "Error: 'russian_passenger_air_service_2.csv' not found."})\par
+00038 {\cf19 except} KeyError {\cf17 as} e:\par
+00039     print(f{\cf22 "Error: Column '\{e\}' not found or cannot be parsed as dates."})\par
+00040 {\cf19 except} Exception {\cf17 as} e:\par
+00041     print(f{\cf22 "An unexpected error occurred: \{e\}"})\par
+00042 \par
+00043 \par
+00044 \par
+00045 {\cf17 import} pandas {\cf17 as} pd\par
+00046 \par
+00047 {\cf19 try}:\par
+00048 \par
+00049     df = pd.read_csv({\cf22 'russian_passenger_air_service_2.csv'})\par
+00050 \par
+00051     monthly_data = []\par
+00052     {\cf19 for} month_num {\cf19 in} range(1, 13):\par
+00053         month_name = pd.to_datetime(str(month_num), format={\cf22 '%m'}).strftime({\cf22 '%B'})\par
+00054         month_df = df[[{\cf22 'Airport name'}, {\cf22 'Year'}, month_name]].copy()\par
+00055         month_df[{\cf22 'Month'}] = pd.to_datetime(month_df[{\cf22 'Year'}].astype(str) + {\cf22 '-'} + month_df[month_name].astype(str), format={\cf22 '%Y-%m'})\par
+00056         month_df = month_df.rename(columns=\{month_name : {\cf22 'Passengers'}\})\par
+00057         monthly_data.append(month_df)\par
+00058 \par
+00059 \par
+00060     df = pd.concat(monthly_data, ignore_index={\cf17 True})\par
+00061     df = df[[{\cf22 'Airport name'}, {\cf22 'Month'}, {\cf22 'Passengers'}]]\par
+00062     display(df.head())\par
+00063     print(df.info())\par
+00064 \par
+00065 {\cf19 except} FileNotFoundError:\par
+00066     print({\cf22 "Error: 'russian_passenger_air_service_2.csv' not found."})\par
+00067 {\cf19 except} Exception {\cf17 as} e:\par
+00068     print(f{\cf22 "An unexpected error occurred: \{e\}"})\par
+00069 \par
+00070 \par
+00071 \par
+00072 {\cf17 import} pandas {\cf17 as} pd\par
+00073 \par
+00074 {\cf19 try}:\par
+00075 \par
+00076     df = pd.read_csv({\cf22 'russian_passenger_air_service_2.csv'})\par
+00077 \par
+00078     monthly_data = []\par
+00079     {\cf19 for} month_num {\cf19 in} range(1, 13):\par
+00080         month_name = pd.to_datetime(str(month_num), format={\cf22 '%m'}).strftime({\cf22 '%B'})\par
+00081         month_df = df[[{\cf22 'Airport name'}, {\cf22 'Year'}, month_name]].copy()\par
+00082 \par
+00083         {\cf20 # Convert 'Year' and month columns to numeric, coercing errors to NaN}\par
+00084         month_df[{\cf22 'Year'}] = pd.to_numeric(month_df[{\cf22 'Year'}], errors={\cf22 'coerce'})\par
+00085         month_df[month_name] = pd.to_numeric(month_df[month_name], errors={\cf22 'coerce'})\par
+00086 \par
+00087         {\cf20 # Handle potential NaN values}\par
+00088         month_df = month_df.dropna(subset=[{\cf22 'Year'}, month_name])\par
+00089 \par
+00090         month_df[{\cf22 'Year'}] = month_df[{\cf22 'Year'}].astype(int)\par
+00091         month_df[month_name] = month_df[month_name].astype(int)\par
+00092 \par
+00093         {\cf20 # Construct the 'Month' column}\par
+00094         month_df[{\cf22 'Month'}] = pd.to_datetime(month_df[{\cf22 'Year'}].astype(str) + {\cf22 '-'} + month_df[month_name].astype(str).str.zfill(2), format={\cf22 '%Y-%m'}, errors={\cf22 'coerce'})\par
+00095 \par
+00096         month_df = month_df.rename(columns=\{month_name : {\cf22 'Passengers'}\})\par
+00097         monthly_data.append(month_df)\par
+00098 \par
+00099 \par
+00100     df = pd.concat(monthly_data, ignore_index={\cf17 True})\par
+00101     df = df[[{\cf22 'Airport name'}, {\cf22 'Month'}, {\cf22 'Passengers'}]]\par
+00102     display(df.head())\par
+00103     print(df.info())\par
+00104 \par
+00105 {\cf19 except} FileNotFoundError:\par
+00106     print({\cf22 "Error: 'russian_passenger_air_service_2.csv' not found."})\par
+00107 {\cf19 except} Exception {\cf17 as} e:\par
+00108     print(f{\cf22 "An unexpected error occurred: \{e\}"})\par
+00109 \par
+00110 \par
+00111 \par
+00112 {\cf17 import} matplotlib.pyplot {\cf17 as} plt\par
+00113 \par
+00114 {\cf20 # Check for missing values}\par
+00115 print(df.isnull().sum())\par
+00116 \par
+00117 {\cf20 # Handle missing values in 'Month' column - remove rows with NaT values}\par
+00118 df = df.dropna(subset=[{\cf22 'Month'}])\par
+00119 \par
+00120 {\cf20 # Check data types again}\par
+00121 print(df.info())\par
+00122 \par
+00123 {\cf20 # Explore the distribution of 'Passengers'}\par
+00124 \par
+00125 plt.figure(figsize=(10, 6))\par
+00126 \par
+00127 plt.hist(df[{\cf22 'Passengers'}], bins=30)\par
+00128 \par
+00129 plt.title({\cf22 'Distribution of Passengers'})\par
+00130 \par
+00131 plt.xlabel({\cf22 'Number of Passengers'})\par
+00132 \par
+00133 plt.ylabel({\cf22 'Frequency'})\par
+00134 \par
+00135 plt.show()\par
+00136 \par
+00137 {\cf20 # Visualize the time series data}\par
+00138 \par
+00139 plt.figure(figsize=(15, 8))\par
+00140 {\cf19 for} airport {\cf19 in} df[{\cf22 'Airport name'}].unique():\par
+00141     airport_data = df[df[{\cf22 'Airport name'}] == airport]\par
+00142 \par
+00143     plt.plot(airport_data[{\cf22 'Month'}], airport_data[{\cf22 'Passengers'}], label=airport)\par
+00144 \par
+00145 \par
+00146 plt.title({\cf22 'Passenger Count Over Time'})\par
+00147 \par
+00148 plt.xlabel({\cf22 'Month'})\par
+00149 \par
+00150 plt.ylabel({\cf22 'Number of Passengers'})\par
+00151 \par
+00152 plt.legend()\par
+00153 \par
+00154 plt.xticks(rotation=45)\par
+00155 \par
+00156 plt.tight_layout()\par
+00157 \par
+00158 plt.show()\par
+00159 \par
+00160 \par
+00161 {\cf20 # Summarize observations}\par
+00162 print({\cf22 "Summary of Observations:"})\par
+00163 {\cf20 # Add summary observations here about data quality, distribution, trends, and seasonality.}\par
+00164 \par
+00165 \par
+00166 \par
+00167 print({\cf22 "Summary of Observations:"})\par
+00168 print({\cf22 "The initial data contained a significant number of missing values in the 'Month' column. These rows have been removed for further analysis, resulting in a dataset of 88 entries."})\par
+00169 print({\cf22 "The 'Passengers' column shows a varied distribution with some potential outliers (very high or low passenger numbers). A more in-depth analysis of these outliers is recommended."})\par
+00170 print({\cf22 "The time series plot reveals some trends in passenger numbers over time for different airports.  The trend is not immediately obvious from this visualization but provides a preliminary view of temporal patterns."})\par
+00171 print({\cf22 "Seasonality might be present but is not clear from the current visualization. Further investigation including decomposition analysis could be beneficial."})\par
+00172 print({\cf22 "Some airports show a higher passenger count compared to others. Airport-specific analysis will likely reveal more nuanced trends and patterns."})\par
+00173 print({\cf22 "The Month column was successfully converted to datetime type after removing the rows with invalid dates."})\par
+00174 \par
+00175 \par
+00176 {\cf17 import} matplotlib.pyplot {\cf17 as} plt\par
+00177 \par
+00178 {\cf17 from} statsmodels.tsa.seasonal {\cf17 import} seasonal_decompose\par
+00179 \par
+00180 {\cf20 # 1. Handle missing values in 'Passengers' (already handled in previous step)}\par
+00181 {\cf20 # Check for missing values again after previous steps}\par
+00182 print(df.isnull().sum())\par
+00183 \par
+00184 {\cf20 # 2. Set 'Month' as the index}\par
+00185 df = df.set_index({\cf22 'Month'})\par
+00186 \par
+00187 {\cf20 # 3. Transform 'Passengers' for stationarity (example: differencing)}\par
+00188 {\cf20 # Check for stationarity using seasonal decompose}\par
+00189 result = seasonal_decompose(df[{\cf22 'Passengers'}], model={\cf22 'additive'}, period=12)\par
+00190 result.plot()\par
+00191 \par
+00192 plt.show()\par
+00193 \par
+00194 df[{\cf22 'Passengers_diff'}] = df[{\cf22 'Passengers'}].diff(12) {\cf20 # Seasonal differencing with a period of 12}\par
+00195 df = df.dropna() {\cf20 # Drop rows with NaN values after differencing}\par
+00196 \par
+00197 {\cf20 # Visualize the differenced data}\par
+00198 \par
+00199 plt.figure(figsize=(15, 6))\par
+00200 \par
+00201 plt.plot(df[{\cf22 'Passengers_diff'}])\par
+00202 \par
+00203 plt.title({\cf22 'Differenced Passenger Count Over Time'})\par
+00204 \par
+00205 plt.xlabel({\cf22 'Month'})\par
+00206 \par
+00207 plt.ylabel({\cf22 'Difference in Passengers'})\par
+00208 \par
+00209 plt.show()\par
+00210 \par
+00211 \par
+00212 {\cf17 from} sklearn.model_selection {\cf17 import} train_test_split\par
+00213 \par
+00214 {\cf20 # Split the data into training and testing sets (80/20 split)}\par
+00215 train, test = train_test_split(df, test_size=0.2, shuffle={\cf17 False})\par
+00216 \par
+00217 {\cf20 # Print the shapes of the resulting sets}\par
+00218 print({\cf22 "Train shape:"}, train.shape)\par
+00219 print({\cf22 "Test shape:"}, test.shape)\par
+00220 \par
+00221 \par
+00222 {\cf17 from} statsmodels.tsa.statespace.sarimax {\cf17 import} SARIMAX\par
+00223 \par
+00224 {\cf20 # Define the (p, d, q) and (P, D, Q, s) order for the SARIMA model}\par
+00225 {\cf20 # You might need to adjust these parameters based on ACF/PACF analysis from previous steps}\par
+00226 \par
+00227 order = (1, 1, 1)\par
+00228 \par
+00229 seasonal_order = (1, 1, 1, 12)\par
+00230 \par
+00231 {\cf20 # Instantiate the SARIMA model}\par
+00232 {\cf19 try}:\par
+00233 \par
+00234     model = SARIMAX(train[{\cf22 'Passengers_diff'}], order=order, seasonal_order=seasonal_order)\par
+00235 \par
+00236     {\cf20 # Fit the model}\par
+00237 \par
+00238     results = model.fit(maxiter=100)  {\cf20 # Increase maxiter if needed}\par
+00239 \par
+00240     {\cf20 # Print model summary}\par
+00241     print(results.summary())\par
+00242 \par
+00243 {\cf19 except} Exception {\cf17 as} e:\par
+00244     print(f{\cf22 "An error occurred during model training: \{e\}"})\par
+00245 \par
+00246 \par
+00247 {\cf17 import} itertools\par
+00248 \par
+00249 {\cf17 from} sklearn.metrics {\cf17 import} mean_squared_error\par
+00250 \par
+00251 {\cf17 import} numpy {\cf17 as} np\par
+00252 \par
+00253 {\cf17 import} warnings {\cf20 # Import the warnings module}\par
+00254 \par
+00255 {\cf20 # Define the parameter grid}\par
+00256 p = [0, 1, 2]\par
+00257 d = [0, 1]\par
+00258 q = [0, 1, 2]\par
+00259 P = [0, 1]\par
+00260 D = [0, 1]\par
+00261 Q = [0, 1]\par
+00262 s = [12]\par
+00263 \par
+00264 {\cf20 # Create all possible combinations of parameters}\par
+00265 pdq = list(itertools.product(p, d, q))\par
+00266 seasonal_pdq = [(x[0], x[1], x[2], 12) {\cf19 for} x {\cf19 in} list(itertools.product(P, D, Q))]\par
+00267 \par
+00268 best_params = {\cf18 None}\par
+00269 best_rmse = float({\cf22 'inf'})\par
+00270 \par
+00271 {\cf20 # Suppress warnings during model fitting}\par
+00272 \par
+00273 warnings.filterwarnings({\cf22 "ignore"})\par
+00274 \par
+00275 \par
+00276 {\cf19 for} param {\cf19 in} pdq:\par
+00277     {\cf19 for} param_seasonal {\cf19 in} seasonal_pdq:\par
+00278         {\cf19 try}:\par
+00279 \par
+00280             model = SARIMAX(train[{\cf22 'Passengers_diff'}], order=param, seasonal_order=param_seasonal)\par
+00281 \par
+00282             results = model.fit(disp={\cf17 False})\par
+00283 \par
+00284             {\cf20 # Make predictions on the test set}\par
+00285             pred = results.get_prediction(start=len(train), end=len(df)-1)\par
+00286             predictions = pred.predicted_mean\par
+00287 \par
+00288             {\cf20 # Calculate RMSE}\par
+00289             rmse = np.sqrt(mean_squared_error(test[{\cf22 'Passengers_diff'}], predictions))\par
+00290 \par
+00291             {\cf19 if} rmse < best_rmse:\par
+00292                 best_rmse = rmse\par
+00293                 best_params = (param, param_seasonal)\par
+00294                 print(f{\cf22 "New best RMSE: \{rmse\}, Params: \{param\}, \{param_seasonal\}"})\par
+00295 \par
+00296         {\cf19 except} Exception {\cf17 as} e:\par
+00297             print(f{\cf22 "Error with parameters \{param\} and \{param_seasonal\}: \{e\}"})\par
+00298             {\cf19 continue}\par
+00299 \par
+00300 {\cf20 # Reset warnings to their default behavior after the loop}\par
+00301 \par
+00302 warnings.filterwarnings({\cf22 "default"})\par
+00303 \par
+00304 print(f{\cf22 "Best parameters: \{best_params\}"})\par
+00305 print(f{\cf22 "Lowest RMSE: \{best_rmse\}"})\par
+00306 \par
+00307 \par
+00308 {\cf17 import} pandas {\cf17 as} pd\par
+00309 \par
+00310 {\cf17 import} matplotlib.pyplot {\cf17 as} plt\par
+00311 \par
+00312 {\cf17 import} seaborn {\cf17 as} sns\par
+00313 \par
+00314 {\cf20 # Load the dataset}\par
+00315 {\cf19 try}:\par
+00316 \par
+00317     df = pd.read_csv({\cf22 '/tmp/data.csv'})\par
+00318 {\cf19 except} FileNotFoundError:\par
+00319     print({\cf22 "Error: The file '/tmp/data.csv' was not found."})\par
+00320     df = pd.DataFrame() {\cf20 # Create an empty DataFrame to avoid further errors}\par
+00321 {\cf19 except} pd.errors.ParserError:\par
+00322     print({\cf22 "Error: Could not parse the CSV file."})\par
+00323     df = pd.DataFrame() {\cf20 # Create an empty DataFrame to avoid further errors}\par
+00324 \par
+00325 \par
+00326 \par
+00327 {\cf17 import} pandas {\cf17 as} pd\par
+00328 \par
+00329 {\cf17 import} numpy {\cf17 as} np\par
+00330 \par
+00331 {\cf20 # Create a sample DataFrame}\par
+00332 data = \{{\cf22 'col1'}: np.random.rand(100),\par
+00333         {\cf22 'col2'}: np.random.randint(0, 10, 100),\par
+00334         {\cf22 'col3'}: np.random.choice([{\cf22 'A'}, {\cf22 'B'}, {\cf22 'C'}], 100)\}\par
+00335 df = pd.DataFrame(data)\par
+00336 \par
+00337 display(df.head())\par
+00338 \par
+00339 \par
+00340 {\cf20 # Check for missing values}\par
+00341 print({\cf22 "Missing values:\\n"}, df.isnull().sum())\par
+00342 \par
+00343 {\cf20 # Check for duplicate rows}\par
+00344 print({\cf22 "\\nNumber of duplicate rows:"}, df.duplicated().sum())\par
+00345 \par
+00346 {\cf20 # Create visualizations}\par
+00347 \par
+00348 plt.figure(figsize=(12, 5))\par
+00349 \par
+00350 \par
+00351 plt.subplot(1, 2, 1)\par
+00352 sns.histplot(df[{\cf22 'col1'}], kde={\cf17 True}, color={\cf22 'skyblue'})\par
+00353 \par
+00354 plt.title({\cf22 'Distribution of col1'})\par
+00355 \par
+00356 \par
+00357 plt.subplot(1, 2, 2)\par
+00358 sns.histplot(df[{\cf22 'col2'}], kde={\cf17 True}, color={\cf22 'salmon'})\par
+00359 \par
+00360 plt.title({\cf22 'Distribution of col2'})\par
+00361 \par
+00362 \par
+00363 plt.tight_layout()\par
+00364 \par
+00365 plt.show()\par
+00366 \par
+00367 \par
+00368 plt.figure(figsize=(6, 4))\par
+00369 sns.countplot(x={\cf22 'col3'}, data=df, palette={\cf22 'viridis'})\par
+00370 \par
+00371 plt.title({\cf22 'Counts of Categories in col3'})\par
+00372 \par
+00373 plt.show()\par
+00374 \par
+00375 {\cf20 # prompt: clean the data and do it again}\par
+00376 \par
+00377 {\cf19 try}:\par
+00378 \par
+00379     df = pd.read_csv({\cf22 'russian_passenger_air_service_2.csv'})\par
+00380 \par
+00381     monthly_data = []\par
+00382     {\cf19 for} month_num {\cf19 in} range(1, 13):\par
+00383         month_name = pd.to_datetime(str(month_num), format={\cf22 '%m'}).strftime({\cf22 '%B'})\par
+00384 \par
+00385         {\cf20 # Check if the month_name column exists before trying to access it}\par
+00386         {\cf19 if} month_name {\cf19 not} {\cf19 in} df.columns:\par
+00387             print(f{\cf22 "Warning: Month column '\{month_name\}' not found in the data. Skipping."})\par
+00388             {\cf19 continue}\par
+00389 \par
+00390         month_df = df[[{\cf22 'Airport name'}, {\cf22 'Year'}, month_name]].copy()\par
+00391 \par
+00392         {\cf20 # Convert 'Year' and month columns to numeric, coercing errors to NaN}\par
+00393         month_df[{\cf22 'Year'}] = pd.to_numeric(month_df[{\cf22 'Year'}], errors={\cf22 'coerce'})\par
+00394         month_df[month_name] = pd.to_numeric(month_df[month_name], errors={\cf22 'coerce'})\par
+00395 \par
+00396         {\cf20 # Handle potential NaN values created by coercion}\par
+00397         month_df = month_df.dropna(subset=[{\cf22 'Year'}, month_name])\par
+00398 \par
+00399         {\cf20 # Ensure 'Year' is integer before combining}\par
+00400         month_df[{\cf22 'Year'}] = month_df[{\cf22 'Year'}].astype(int)\par
+00401 \par
+00402         {\cf20 # Construct the 'Month' column}\par
+00403         {\cf20 # Handle potential issues where month_name column might contain non-numeric strings after coercion}\par
+00404         month_df[{\cf22 'Month'}] = pd.to_datetime(month_df[{\cf22 'Year'}].astype(str) + {\cf22 '-'} + month_df[month_name].astype(int).astype(str).str.zfill(2), format={\cf22 '%Y-%m'}, errors={\cf22 'coerce'})\par
+00405 \par
+00406         month_df = month_df.rename(columns=\{month_name : {\cf22 'Passengers'}\})\par
+00407         monthly_data.append(month_df)\par
+00408 \par
+00409 \par
+00410     df = pd.concat(monthly_data, ignore_index={\cf17 True})\par
+00411 \par
+00412     {\cf20 # Handle rows where 'Month' conversion resulted in NaT}\par
+00413     df = df.dropna(subset=[{\cf22 'Month'}])\par
+00414 \par
+00415     df = df[[{\cf22 'Airport name'}, {\cf22 'Month'}, {\cf22 'Passengers'}]]\par
+00416 \par
+00417     {\cf20 # Ensure 'Passengers' is numeric after concatenation}\par
+00418     df[{\cf22 'Passengers'}] = pd.to_numeric(df[{\cf22 'Passengers'}], errors={\cf22 'coerce'})\par
+00419 \par
+00420     {\cf20 # Drop rows where 'Passengers' became NaN after coercion}\par
+00421     df = df.dropna(subset=[{\cf22 'Passengers'}])\par
+00422 \par
+00423     display(df.head())\par
+00424     print(df.info())\par
+00425 \par
+00426 {\cf19 except} FileNotFoundError:\par
+00427     print({\cf22 "Error: 'russian_passenger_air_service_2.csv' not found."})\par
+00428 {\cf19 except} Exception {\cf17 as} e:\par
+00429     print(f{\cf22 "An unexpected error occurred during data loading and cleaning: \{e\}"})\par
+00430 \par
+00431 {\cf20 # Data exploration - check for missing values after cleaning}\par
+00432 print({\cf22 "\\nMissing values after cleaning:\\n"}, df.isnull().sum())\par
+00433 \par
+00434 {\cf20 # Explore the distribution of 'Passengers' after cleaning}\par
+00435 \par
+00436 plt.figure(figsize=(10, 6))\par
+00437 sns.histplot(df[{\cf22 'Passengers'}], bins=30, kde={\cf17 True})\par
+00438 \par
+00439 plt.title({\cf22 'Distribution of Passengers After Cleaning'})\par
+00440 \par
+00441 plt.xlabel({\cf22 'Number of Passengers'})\par
+00442 \par
+00443 plt.ylabel({\cf22 'Frequency'})\par
+00444 \par
+00445 plt.show()\par
+00446 \par
+00447 {\cf20 # Visualize the time series data after cleaning}\par
+00448 \par
+00449 plt.figure(figsize=(15, 8))\par
+00450 {\cf19 for} airport {\cf19 in} df[{\cf22 'Airport name'}].unique():\par
+00451     airport_data = df[df[{\cf22 'Airport name'}] == airport].sort_values(by={\cf22 'Month'})\par
+00452 \par
+00453     plt.plot(airport_data[{\cf22 'Month'}], airport_data[{\cf22 'Passengers'}], label=airport)\par
+00454 \par
+00455 \par
+00456 plt.title({\cf22 'Passenger Count Over Time (After Cleaning)'})\par
+00457 \par
+00458 plt.xlabel({\cf22 'Month'})\par
+00459 \par
+00460 plt.ylabel({\cf22 'Number of Passengers'})\par
+00461 \par
+00462 plt.legend()\par
+00463 \par
+00464 plt.xticks(rotation=45)\par
+00465 \par
+00466 plt.tight_layout()\par
+00467 \par
+00468 plt.show()\par
+00469 \par
+00470 {\cf20 # Summarize observations after cleaning}\par
+00471 print({\cf22 "\\nSummary of Observations After Cleaning:"})\par
+00472 print(f{\cf22 "The dataset now contains \{len(df)\} entries after handling missing values and cleaning."})\par
+00473 print({\cf22 "The 'Passengers' column is now numeric and free of missing values."})\par
+00474 print({\cf22 "The distribution of 'Passengers' appears to be right-skewed, indicating that most passenger counts are lower, with fewer instances of very high passenger numbers."})\par
+00475 print({\cf22 "The time series plot shows the trend of passenger counts for each airport over time."})\par
+00476 print({\cf22 "The data is now ready for time series analysis."})\par
+00477 \par
+00478 {\cf20 # prompt: implement tkinter for the above codes showing only the plots}\par
+00479 \par
+00480 \par
+00481 {\cf17 import} tkinter {\cf17 as} tk\par
+00482 {\cf17 from} matplotlib.backends.backend_tkagg {\cf17 import} FigureCanvasTkAgg\par
+00483 \par
+00484 {\cf17 import} matplotlib.pyplot {\cf17 as} plt\par
+00485 \par
+00486 {\cf17 import} pandas {\cf17 as} pd\par
+00487 \par
+00488 {\cf17 import} seaborn {\cf17 as} sns\par
+00489 \par
+00490 {\cf17 from} statsmodels.tsa.seasonal {\cf17 import} seasonal_decompose\par
+00491 \par
+00492 {\cf17 from} sklearn.model_selection {\cf17 import} train_test_split\par
+00493 \par
+00494 {\cf17 from} statsmodels.tsa.statespace.sarimax {\cf17 import} SARIMAX\par
+00495 {\cf17 import} itertools\par
+00496 \par
+00497 {\cf17 from} sklearn.metrics {\cf17 import} mean_squared_error\par
+00498 \par
+00499 {\cf17 import} numpy {\cf17 as} np\par
+00500 \par
+00501 {\cf20 # Set the backend to 'Agg' which is a non-interactive backend that doesn't require a display}\par
+00502 {\cf17 import} matplotlib\par
+00503 matplotlib.use({\cf22 'Agg'})\par
+00504 \par
+00505 \par
+00506 {\cf20 # --- Data Loading and Cleaning (from preceding code) ---}\par
+00507 {\cf19 try}:\par
+00508 \par
+00509     df = pd.read_csv({\cf22 'russian_passenger_air_service_2.csv'})\par
+00510 \par
+00511     monthly_data = []\par
+00512     {\cf19 for} month_num {\cf19 in} range(1, 13):\par
+00513         month_name = pd.to_datetime(str(month_num), format={\cf22 '%m'}).strftime({\cf22 '%B'})\par
+00514 \par
+00515         {\cf19 if} month_name {\cf19 not} {\cf19 in} df.columns:\par
+00516             {\cf20 # print(f"Warning: Month column '\{month_name\}' not found in the data. Skipping.")}\par
+00517             {\cf19 continue}\par
+00518 \par
+00519         month_df = df[[{\cf22 'Airport name'}, {\cf22 'Year'}, month_name]].copy()\par
+00520 \par
+00521         month_df[{\cf22 'Year'}] = pd.to_numeric(month_df[{\cf22 'Year'}], errors={\cf22 'coerce'})\par
+00522         month_df[month_name] = pd.to_numeric(month_df[month_name], errors={\cf22 'coerce'})\par
+00523 \par
+00524         month_df = month_df.dropna(subset=[{\cf22 'Year'}, month_name])\par
+00525 \par
+00526         month_df[{\cf22 'Year'}] = month_df[{\cf22 'Year'}].astype(int)\par
+00527 \par
+00528         month_df[{\cf22 'Month'}] = pd.to_datetime(month_df[{\cf22 'Year'}].astype(str) + {\cf22 '-'} + month_df[month_name].astype(int).astype(str).str.zfill(2), format={\cf22 '%Y-%m'}, errors={\cf22 'coerce'})\par
+00529 \par
+00530         month_df = month_df.rename(columns=\{month_name : {\cf22 'Passengers'}\})\par
+00531         monthly_data.append(month_df)\par
+00532 \par
+00533 \par
+00534     df = pd.concat(monthly_data, ignore_index={\cf17 True})\par
+00535 \par
+00536     df = df.dropna(subset=[{\cf22 'Month'}])\par
+00537 \par
+00538     df = df[[{\cf22 'Airport name'}, {\cf22 'Month'}, {\cf22 'Passengers'}]]\par
+00539 \par
+00540     df[{\cf22 'Passengers'}] = pd.to_numeric(df[{\cf22 'Passengers'}], errors={\cf22 'coerce'})\par
+00541 \par
+00542     df = df.dropna(subset=[{\cf22 'Passengers'}])\par
+00543 \par
+00544 {\cf19 except} FileNotFoundError:\par
+00545     print({\cf22 "Error: 'russian_passenger_air_service_2.csv' not found."})\par
+00546     df = pd.DataFrame() {\cf20 # Create an empty DataFrame to prevent errors}\par
+00547 {\cf19 except} Exception {\cf17 as} e:\par
+00548     print(f{\cf22 "An unexpected error occurred during data loading and cleaning: \{e\}"})\par
+00549 \par
+00550 {\cf20 # --- Data Preparation (from preceding code) ---}\par
+00551 {\cf19 if} {\cf19 not} df.empty:\par
+00552     df = df.set_index({\cf22 'Month'})\par
+00553     {\cf19 try}:\par
+00554         result = seasonal_decompose(df[{\cf22 'Passengers'}], model={\cf22 'additive'}, period=12)\par
+00555         df[{\cf22 'Passengers_diff'}] = df[{\cf22 'Passengers'}].diff(12)\par
+00556         df = df.dropna()\par
+00557     {\cf19 except} Exception {\cf17 as} e:\par
+00558         print(f{\cf22 "Error during seasonal decomposition or differencing: \{e\}"})\par
+00559         df = pd.DataFrame() {\cf20 # Clear df if preparation fails}\par
+00560 \par
+00561 \par
+00562 {\cf20 # --- Create Tkinter GUI ---}\par
+00563 {\cf20 # In a non-interactive environment, creating a Tkinter window will still cause issues}\par
+00564 {\cf20 # if a graphical display is truly unavailable.}\par
+00565 {\cf20 # Instead of trying to open a Tkinter window, we can save the plots to files.}\par
+00566 \par
+00567 {\cf20 # Create plots but do not display them using Tkinter}\par
+00568 {\cf19 if} {\cf19 not} df.empty:\par
+00569     {\cf20 # Plot 1: Distribution of Passengers After Cleaning}\par
+00570     fig1, ax1 = plt.subplots(figsize=(10, 6))\par
+00571     sns.histplot(df[{\cf22 'Passengers'}], bins=30, kde={\cf17 True}, ax=ax1)\par
+00572     ax1.set_title({\cf22 'Distribution of Passengers After Cleaning'})\par
+00573     ax1.set_xlabel({\cf22 'Number of Passengers'})\par
+00574     ax1.set_ylabel({\cf22 'Frequency'})\par
+00575     fig1.savefig({\cf22 'distribution_of_passengers_after_cleaning.png'}) {\cf20 # Save the plot}\par
+00576 \par
+00577     {\cf20 # Plot 2: Passenger Count Over Time (After Cleaning)}\par
+00578     fig2, ax2 = plt.subplots(figsize=(15, 8))\par
+00579     {\cf19 for} airport {\cf19 in} df[{\cf22 'Airport name'}].unique():\par
+00580         airport_data = df[df[{\cf22 'Airport name'}] == airport].sort_values(by={\cf22 'Month'})\par
+00581         ax2.plot(airport_data.index, airport_data[{\cf22 'Passengers'}], label=airport) {\cf20 # Use index for Month}\par
+00582     ax2.set_title({\cf22 'Passenger Count Over Time (After Cleaning)'})\par
+00583     ax2.set_xlabel({\cf22 'Month'})\par
+00584     ax2.set_ylabel({\cf22 'Number of Passengers'})\par
+00585     ax2.legend()\par
+00586     fig2.autofmt_xdate(rotation=45) {\cf20 # Auto-format x-axis dates}\par
+00587     fig2.tight_layout()\par
+00588     fig2.savefig({\cf22 'passenger_count_over_time_after_cleaning.png'}) {\cf20 # Save the plot}\par
+00589 \par
+00590     {\cf20 # Plot 3: Seasonal Decomposition}\par
+00591     {\cf19 if} {\cf22 'result'} {\cf19 in} locals(): {\cf20 # Check if decomposition was successful}\par
+00592         fig3 = result.plot()\par
+00593         fig3.suptitle({\cf22 'Seasonal Decomposition'}, y=1.02) {\cf20 # Add a title to the decomposition plot}\par
+00594         fig3.tight_layout(rect=[0, 0.03, 1, 0.95]) {\cf20 # Adjust layout to make space for title}\par
+00595         fig3.savefig({\cf22 'seasonal_decomposition.png'}) {\cf20 # Save the plot}\par
+00596 \par
+00597     {\cf20 # Plot 4: Differenced Passenger Count Over Time}\par
+00598     fig4, ax4 = plt.subplots(figsize=(15, 6))\par
+00599     ax4.plot(df.index, df[{\cf22 'Passengers_diff'}]) {\cf20 # Use index for Month}\par
+00600     ax4.set_title({\cf22 'Differenced Passenger Count Over Time'})\par
+00601     ax4.set_xlabel({\cf22 'Month'})\par
+00602     ax4.set_ylabel({\cf22 'Difference in Passengers'})\par
+00603     fig4.autofmt_xdate(rotation=45) {\cf20 # Auto-format x-axis dates}\par
+00604     fig4.tight_layout()\par
+00605     fig4.savefig({\cf22 'differenced_passenger_count_over_time.png'}) {\cf20 # Save the plot}\par
+00606 \par
+00607 {\cf20 # Close the plots to free up memory}\par
+00608 \par
+00609 plt.close({\cf22 'all'})\par
+00610 \par
+00611 {\cf20 # The Tkinter part is removed as it is not suitable for a headless environment.}\par
+00612 {\cf20 # The plots are now saved as PNG files in the same directory as the script.}\par
+00613 \par
+00614 \par
+00615 {\cf17 import} warnings\par
+00616 \par
+00617 {\cf17 import} matplotlib.pyplot {\cf17 as} plt\par
+00618 \par
+00619 {\cf17 import} pandas {\cf17 as} pd\par
+00620 \par
+00621 {\cf17 from} statsmodels.tsa.statespace.sarimax {\cf17 import} SARIMAX\par
+00622 \par
+00623 {\cf17 import} numpy {\cf17 as} np\par
+00624 \par
+00625 \par
+00626 warnings.filterwarnings({\cf22 "ignore"})\par
+00627 \par
+00628 {\cf19 if} {\cf19 not} df.empty:\par
+00629     print({\cf22 "DataFrame info:"})\par
+00630     print(f{\cf22 "Shape: \{df.shape\}"})\par
+00631     print(f{\cf22 "Date range: \{df.index[0]\} to \{df.index[-1]\}"})\par
+00632     print(f{\cf22 "Data ends at: \{df.index[-1].year if hasattr(df.index[-1], 'year') else 'Unknown'\}"})\par
+00633     \par
+00634     {\cf19 try}:\par
+00635         {\cf20 # Use all historical data for training (assuming data goes up to 2019 or early 2020)}\par
+00636         {\cf20 # We'll forecast FROM 2020 onwards}\par
+00637         train_data = df[{\cf22 'Passengers'}]\par
+00638         \par
+00639         print(f{\cf22 "Training on \{len(train_data)\} data points"})\par
+00640         print(f{\cf22 "Last training data point: \{df.index[-1]\}"})\par
+00641         \par
+00642         {\cf20 # Fit SARIMA model on all available historical data}\par
+00643 \par
+00644         model = SARIMAX(train_data, order=best_params[0], seasonal_order=best_params[1])\par
+00645         fitted_model = model.fit(disp={\cf17 False})\par
+00646         \par
+00647         {\cf20 # Create forecast periods from 2020}\par
+00648         {\cf20 # Assuming monthly data - adjust periods as needed}\par
+00649         forecast_1_year = fitted_model.get_forecast(steps=12)   {\cf20 # 2020 (1 year)}\par
+00650         forecast_3_years = fitted_model.get_forecast(steps=36)  {\cf20 # 2020-2022 (3 years) }\par
+00651         forecast_5_years = fitted_model.get_forecast(steps=60)  {\cf20 # 2020-2024 (5 years)}\par
+00652         \par
+00653         {\cf20 # Create future dates starting from 2020}\par
+00654         {\cf20 # Determine the frequency of your data}\par
+00655         {\cf19 if} hasattr(df.index, {\cf22 'freq'}) {\cf19 and} df.index.freq {\cf19 is} {\cf19 not} {\cf18 None}:\par
+00656             freq = df.index.freq\par
+00657         {\cf19 else}:\par
+00658             freq = pd.infer_freq(df.index) {\cf19 or} {\cf22 'MS'}  {\cf20 # Default to month start}\par
+00659         \par
+00660         {\cf20 # Create forecast date ranges starting from 2020}\par
+00661         forecast_start = pd.Timestamp({\cf22 '2020-01-01'})\par
+00662         forecast_dates_1yr = pd.date_range(start=forecast_start, periods=12, freq=freq)\par
+00663         forecast_dates_3yr = pd.date_range(start=forecast_start, periods=36, freq=freq)\par
+00664         forecast_dates_5yr = pd.date_range(start=forecast_start, periods=60, freq=freq)\par
+00665         \par
+00666         print(f{\cf22 "Forecast periods:"})\par
+00667         print(f{\cf22 "1-year: \{forecast_dates_1yr[0]\} to \{forecast_dates_1yr[-1]\}"})\par
+00668         print(f{\cf22 "3-year: \{forecast_dates_3yr[0]\} to \{forecast_dates_3yr[-1]\}"})\par
+00669         print(f{\cf22 "5-year: \{forecast_dates_5yr[0]\} to \{forecast_dates_5yr[-1]\}"})\par
+00670         \par
+00671         {\cf20 # Create the visualization}\par
+00672 \par
+00673         fig, axes = plt.subplots(2, 2, figsize=(20, 12))\par
+00674         fig.suptitle({\cf22 'SARIMA Forecasting: 2020-2025 Predictions'}, fontsize=16, fontweight={\cf22 'bold'})\par
+00675         \par
+00676         {\cf20 # Plot 1: Historical data (recent years) + 1-year forecast (2020)}\par
+00677         recent_data = df.loc[df.index >= {\cf22 '2015-01-01'}] {\cf19 if} any(df.index >= {\cf22 '2015-01-01'}) {\cf19 else} df.iloc[-60:]\par
+00678         axes[0, 0].plot(recent_data.index, recent_data[{\cf22 'Passengers'}], \par
+00679                        label={\cf22 'Historical Data (2015-2019)'}, color={\cf22 'blue'}, linewidth=2)\par
+00680         axes[0, 0].plot(forecast_dates_1yr, forecast_1_year.predicted_mean, \par
+00681                        label={\cf22 '2020 Forecast'}, color={\cf22 'orange'}, linewidth=3, linestyle={\cf22 '--'})\par
+00682         axes[0, 0].fill_between(forecast_dates_1yr,\par
+00683                                forecast_1_year.conf_int().iloc[:, 0],\par
+00684                                forecast_1_year.conf_int().iloc[:, 1],\par
+00685                                color={\cf22 'orange'}, alpha=0.3, label={\cf22 'Confidence Interval'})\par
+00686         axes[0, 0].set_title({\cf22 '1-Year Forecast: 2020'})\par
+00687         axes[0, 0].set_xlabel({\cf22 'Date'})\par
+00688         axes[0, 0].set_ylabel({\cf22 'Passengers'})\par
+00689         axes[0, 0].legend()\par
+00690         axes[0, 0].grid({\cf17 True}, alpha=0.3)\par
+00691         axes[0, 0].axvline(x=pd.Timestamp({\cf22 '2020-01-01'}), color={\cf22 'red'}, linestyle={\cf22 ':'}, alpha=0.7, label={\cf22 'Forecast Start'})\par
+00692         \par
+00693         {\cf20 # Plot 2: 3-year forecast (2020-2022)}\par
+00694         axes[0, 1].plot(recent_data.index, recent_data[{\cf22 'Passengers'}], \par
+00695                        label={\cf22 'Historical Data'}, color={\cf22 'blue'}, linewidth=2)\par
+00696         axes[0, 1].plot(forecast_dates_3yr, forecast_3_years.predicted_mean, \par
+00697                        label={\cf22 '2020-2022 Forecast'}, color={\cf22 'green'}, linewidth=3, linestyle={\cf22 '--'})\par
+00698         axes[0, 1].fill_between(forecast_dates_3yr,\par
+00699                                forecast_3_years.conf_int().iloc[:, 0],\par
+00700                                forecast_3_years.conf_int().iloc[:, 1],\par
+00701                                color={\cf22 'green'}, alpha=0.3, label={\cf22 'Confidence Interval'})\par
+00702         axes[0, 1].set_title({\cf22 '3-Year Forecast: 2020-2022'})\par
+00703         axes[0, 1].set_xlabel({\cf22 'Date'})\par
+00704         axes[0, 1].set_ylabel({\cf22 'Passengers'})\par
+00705         axes[0, 1].legend()\par
+00706         axes[0, 1].grid({\cf17 True}, alpha=0.3)\par
+00707         axes[0, 1].axvline(x=pd.Timestamp({\cf22 '2020-01-01'}), color={\cf22 'red'}, linestyle={\cf22 ':'}, alpha=0.7)\par
+00708         \par
+00709         {\cf20 # Plot 3: 5-year forecast (2020-2024)}\par
+00710         axes[1, 0].plot(recent_data.index, recent_data[{\cf22 'Passengers'}], \par
+00711                        label={\cf22 'Historical Data'}, color={\cf22 'blue'}, linewidth=2)\par
+00712         axes[1, 0].plot(forecast_dates_5yr, forecast_5_years.predicted_mean, \par
+00713                        label={\cf22 '2020-2024 Forecast'}, color={\cf22 'red'}, linewidth=3, linestyle={\cf22 '--'})\par
+00714         axes[1, 0].fill_between(forecast_dates_5yr,\par
+00715                                forecast_5_years.conf_int().iloc[:, 0],\par
+00716                                forecast_5_years.conf_int().iloc[:, 1],\par
+00717                                color={\cf22 'red'}, alpha=0.3, label={\cf22 'Confidence Interval'})\par
+00718         axes[1, 0].set_title({\cf22 '5-Year Forecast: 2020-2024'})\par
+00719         axes[1, 0].set_xlabel({\cf22 'Date'})\par
+00720         axes[1, 0].set_ylabel({\cf22 'Passengers'})\par
+00721         axes[1, 0].legend()\par
+00722         axes[1, 0].grid({\cf17 True}, alpha=0.3)\par
+00723         axes[1, 0].axvline(x=pd.Timestamp({\cf22 '2020-01-01'}), color={\cf22 'red'}, linestyle={\cf22 ':'}, alpha=0.7)\par
+00724         \par
+00725         {\cf20 # Plot 4: All forecasts comparison (2020-2025)}\par
+00726         axes[1, 1].plot(forecast_dates_1yr, forecast_1_year.predicted_mean, \par
+00727                        {\cf22 'o-'}, label={\cf22 '2020 (1-Year)'}, color={\cf22 'orange'}, linewidth=2, markersize=4)\par
+00728         axes[1, 1].plot(forecast_dates_3yr, forecast_3_years.predicted_mean, \par
+00729                        {\cf22 's-'}, label={\cf22 '2020-2022 (3-Year)'}, color={\cf22 'green'}, linewidth=2, markersize=3)\par
+00730         axes[1, 1].plot(forecast_dates_5yr, forecast_5_years.predicted_mean, \par
+00731                        {\cf22 '^-'}, label={\cf22 '2020-2024 (5-Year)'}, color={\cf22 'red'}, linewidth=2, markersize=3)\par
+00732         axes[1, 1].set_title({\cf22 'Forecast Comparison: 2020-2025'})\par
+00733         axes[1, 1].set_xlabel({\cf22 'Date'})\par
+00734         axes[1, 1].set_ylabel({\cf22 'Passengers'})\par
+00735         axes[1, 1].legend()\par
+00736         axes[1, 1].grid({\cf17 True}, alpha=0.3)\par
+00737         axes[1, 1].set_xlim(pd.Timestamp({\cf22 '2020-01-01'}), pd.Timestamp({\cf22 '2025-01-01'}))\par
+00738         \par
+00739         {\cf20 # Format x-axis dates}\par
+00740         {\cf19 for} ax {\cf19 in} axes.flat:\par
+00741             ax.tick_params(axis={\cf22 'x'}, rotation=45)\par
+00742         \par
+00743 \par
+00744         plt.tight_layout()\par
+00745 \par
+00746         plt.savefig({\cf22 'sarima_forecast_2020_2025.png'}, dpi=300, bbox_inches={\cf22 'tight'})\par
+00747         print({\cf22 "SARIMA forecast 2020-2025 plot saved as 'sarima_forecast_2020_2025.png'"})\par
+00748         \par
+00749         {\cf20 # Create a focused plot showing only the forecast period (2020-2025)}\par
+00750 \par
+00751         plt.figure(figsize=(15, 8))\par
+00752 \par
+00753         plt.plot(forecast_dates_1yr, forecast_1_year.predicted_mean, \par
+00754                 {\cf22 'o-'}, label={\cf22 '2020 Forecast'}, color={\cf22 'orange'}, linewidth=3, markersize=6)\par
+00755 \par
+00756         plt.plot(forecast_dates_3yr[:12], forecast_3_years.predicted_mean[:12], \par
+00757                 {\cf22 'o-'}, label={\cf22 '2020 (from 3-year)'}, color={\cf22 'green'}, linewidth=2, markersize=4, alpha=0.7)\par
+00758 \par
+00759         plt.plot(forecast_dates_5yr[:12], forecast_5_years.predicted_mean[:12], \par
+00760                 {\cf22 'o-'}, label={\cf22 '2020 (from 5-year)'}, color={\cf22 'red'}, linewidth=2, markersize=4, alpha=0.7)\par
+00761         \par
+00762         {\cf20 # Show extended forecasts}\par
+00763 \par
+00764         plt.plot(forecast_dates_3yr[12:], forecast_3_years.predicted_mean[12:], \par
+00765                 {\cf22 's--'}, label={\cf22 '2021-2022'}, color={\cf22 'green'}, linewidth=2, markersize=4)\par
+00766 \par
+00767         plt.plot(forecast_dates_5yr[36:], forecast_5_years.predicted_mean[36:], \par
+00768                 {\cf22 '^--'}, label={\cf22 '2023-2024'}, color={\cf22 'red'}, linewidth=2, markersize=4)\par
+00769         \par
+00770         {\cf20 # Add confidence intervals for 1-year forecast}\par
+00771 \par
+00772         plt.fill_between(forecast_dates_1yr,\par
+00773                         forecast_1_year.conf_int().iloc[:, 0],\par
+00774                         forecast_1_year.conf_int().iloc[:, 1],\par
+00775                         alpha=0.3, color={\cf22 'orange'}, label={\cf22 '2020 Confidence Interval'})\par
+00776         \par
+00777 \par
+00778         plt.title({\cf22 'SARIMA Forecasts: 2020-2025 Focus'}, fontsize=14, fontweight={\cf22 'bold'})\par
+00779 \par
+00780         plt.xlabel({\cf22 'Date'})\par
+00781 \par
+00782         plt.ylabel({\cf22 'Number of Passengers'})\par
+00783 \par
+00784         plt.legend()\par
+00785 \par
+00786         plt.grid({\cf17 True}, alpha=0.3)\par
+00787 \par
+00788         plt.xticks(rotation=45)\par
+00789 \par
+00790         plt.xlim(pd.Timestamp({\cf22 '2020-01-01'}), pd.Timestamp({\cf22 '2025-01-01'}))\par
+00791 \par
+00792         plt.tight_layout()\par
+00793 \par
+00794         plt.savefig({\cf22 'sarima_forecast_focus_2020_2025.png'}, dpi=300, bbox_inches={\cf22 'tight'})\par
+00795         print({\cf22 "Focused SARIMA forecast plot saved as 'sarima_forecast_focus_2020_2025.png'"})\par
+00796         \par
+00797         {\cf20 # Print detailed forecast summary}\par
+00798         print({\cf22 "\\n"} + {\cf22 "="}*50)\par
+00799         print({\cf22 "FORECAST SUMMARY: 2020-2025"})\par
+00800         print({\cf22 "="}*50)\par
+00801         \par
+00802         {\cf20 # 2020 Forecast}\par
+00803         print(f{\cf22 "\\n\'F0\'9F\'93\'8A 2020 FORECAST:"})\par
+00804         print(f{\cf22 "   Average: \{forecast_1_year.predicted_mean.mean():.0f\} passengers"})\par
+00805         print(f{\cf22 "   Range: \{forecast_1_year.predicted_mean.min():.0f\} - \{forecast_1_year.predicted_mean.max():.0f\}"})\par
+00806         print(f{\cf22 "   Trend: \{'\'F0\'9F\'93\'88 Increasing' if forecast_1_year.predicted_mean.iloc[-1] > forecast_1_year.predicted_mean.iloc[0] else '\'F0\'9F\'93\'89 Decreasing'\}"})\par
+00807         \par
+00808         {\cf20 # 2021-2022 Forecast (from 3-year)}\par
+00809         forecast_2021_2022 = forecast_3_years.predicted_mean[12:36]\par
+00810         print(f{\cf22 "\\n\'F0\'9F\'93\'8A 2021-2022 FORECAST:"})\par
+00811         print(f{\cf22 "   Average: \{forecast_2021_2022.mean():.0f\} passengers"})\par
+00812         print(f{\cf22 "   Range: \{forecast_2021_2022.min():.0f\} - \{forecast_2021_2022.max():.0f\}"})\par
+00813         \par
+00814         {\cf20 # 2023-2024 Forecast (from 5-year)}\par
+00815         forecast_2023_2024 = forecast_5_years.predicted_mean[36:60]\par
+00816         print(f{\cf22 "\\n\'F0\'9F\'93\'8A 2023-2024 FORECAST:"})\par
+00817         print(f{\cf22 "   Average: \{forecast_2023_2024.mean():.0f\} passengers"})\par
+00818         print(f{\cf22 "   Range: \{forecast_2023_2024.min():.0f\} - \{forecast_2023_2024.max():.0f\}"})\par
+00819         \par
+00820         {\cf20 # Year-by-year breakdown}\par
+00821         print(f{\cf22 "\\n\'F0\'9F\'93\'85 YEAR-BY-YEAR FORECAST AVERAGES:"})\par
+00822         yearly_forecasts = \{\par
+00823             2020: forecast_1_year.predicted_mean.mean(),\par
+00824             2021: forecast_3_years.predicted_mean[12:24].mean(),\par
+00825             2022: forecast_3_years.predicted_mean[24:36].mean(),\par
+00826             2023: forecast_5_years.predicted_mean[36:48].mean(),\par
+00827             2024: forecast_5_years.predicted_mean[48:60].mean()\par
+00828         \}\par
+00829         \par
+00830         {\cf19 for} year, avg {\cf19 in} yearly_forecasts.items():\par
+00831             print(f{\cf22 "   \{year\}: \{avg:.0f\} passengers"})\par
+00832         \par
+00833 \par
+00834         plt.show()\par
+00835         \par
+00836     {\cf19 except} Exception {\cf17 as} e:\par
+00837         print(f{\cf22 "Error in forecasting: \{e\}"})\par
+00838         print(f{\cf22 "Error type: \{type(e).__name__\}"})\par
+00839         {\cf17 import} traceback\par
+00840         traceback.print_exc()\par
+00841         \par
+00842 {\cf19 else}:\par
+00843     print({\cf22 "DataFrame is empty. Cannot perform forecasting."})\par
+00844 \par
+00845 \par
+00846 warnings.filterwarnings({\cf22 "default"})\par
+00847 \par
+00848 {\cf17 import} base64\par
+00849 {\cf17 import} os\par
+00850 {\cf17 from} pathlib {\cf17 import} Path\par
+00851 \par
+00852 \par
+00857 {\cf17 def }create_dashboard(png_files, output_file='passenger_analysis_dashboard.html'):\par
+00858     {\cf22 """}\par
+00859 {\cf22     Creates an interactive dashboard HTML file displaying PNG images}\par
+00860 {\cf22     }\par
+00861 {\cf22     Args:}\par
+00862 {\cf22         png_files (list): List of PNG file paths}\par
+00863 {\cf22         output_file (str): Output HTML file name}\par
+00864 {\cf22     """}\par
+00865     \par
+00866     {\cf20 # Convert images to base64 for embedding}\par
+00867     image_data = \{\}\par
+00868     {\cf19 for} png_file {\cf19 in} png_files:\par
+00869         {\cf19 if} os.path.exists(png_file):\par
+00870             {\cf17 with} open(png_file, {\cf22 'rb'}) {\cf17 as} f:\par
+00871                 encoded = base64.b64encode(f.read()).decode()\par
+00872                 image_data[png_file] = encoded\par
+00873         {\cf19 else}:\par
+00874             print(f{\cf22 "Warning: \{png_file\} not found"})\par
+00875     \par
+00876     {\cf20 # Create the HTML dashboard}\par
+00877     html_content = f{\cf22 '''}\par
+00878 {\cf22 <!DOCTYPE html>}\par
+00879 {\cf22 <html lang="en">}\par
+00880 {\cf22 <head>}\par
+00881 {\cf22     <meta charset="UTF-8">}\par
+00882 {\cf22     <meta name="viewport" content="width=device-width, initial-scale=1.0">}\par
+00883 {\cf22     <title>Passenger Data Analysis Dashboard</title>}\par
+00884 {\cf22     <style>}\par
+00885 {\cf22         * \{\{}\par
+00886 {\cf22             margin: 0;}\par
+00887 {\cf22             padding: 0;}\par
+00888 {\cf22             box-sizing: border-box;}\par
+00889 {\cf22         \}\}}\par
+00890 {\cf22         }\par
+00891 {\cf22         body \{\{}\par
+00892 {\cf22             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;}\par
+00893 {\cf22             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);}\par
+00894 {\cf22             min-height: 100vh;}\par
+00895 {\cf22             padding: 20px;}\par
+00896 {\cf22         \}\}}\par
+00897 {\cf22         }\par
+00898 {\cf22         .container \{\{}\par
+00899 {\cf22             max-width: 1400px;}\par
+00900 {\cf22             margin: 0 auto;}\par
+00901 {\cf22             background: rgba(255, 255, 255, 0.95);}\par
+00902 {\cf22             border-radius: 20px;}\par
+00903 {\cf22             backdrop-filter: blur(10px);}\par
+00904 {\cf22             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);}\par
+00905 {\cf22             overflow: hidden;}\par
+00906 {\cf22         \}\}}\par
+00907 {\cf22         }\par
+00908 {\cf22         .header \{\{}\par
+00909 {\cf22             background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);}\par
+00910 {\cf22             color: white;}\par
+00911 {\cf22             padding: 30px;}\par
+00912 {\cf22             text-align: center;}\par
+00913 {\cf22             position: relative;}\par
+00914 {\cf22             overflow: hidden;}\par
+00915 {\cf22         \}\}}\par
+00916 {\cf22         }\par
+00917 {\cf22         .header::before \{\{}\par
+00918 {\cf22             content: '';}\par
+00919 {\cf22             position: absolute;}\par
+00920 {\cf22             top: -50%;}\par
+00921 {\cf22             left: -50%;}\par
+00922 {\cf22             width: 200%;}\par
+00923 {\cf22             height: 200%;}\par
+00924 {\cf22             background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>') repeat;}\par
+00925 {\cf22             animation: float 20s linear infinite;}\par
+00926 {\cf22             pointer-events: none;}\par
+00927 {\cf22         \}\}}\par
+00928 {\cf22         }\par
+00929 {\cf22         @keyframes float \{\{}\par
+00930 {\cf22             0% \{\{ transform: translate(-50%, -50%) rotate(0deg); \}\}}\par
+00931 {\cf22             100% \{\{ transform: translate(-50%, -50%) rotate(360deg); \}\}}\par
+00932 {\cf22         \}\}}\par
+00933 {\cf22         }\par
+00934 {\cf22         .header h1 \{\{}\par
+00935 {\cf22             font-size: 2.5rem;}\par
+00936 {\cf22             margin-bottom: 10px;}\par
+00937 {\cf22             position: relative;}\par
+00938 {\cf22             z-index: 1;}\par
+00939 {\cf22         \}\}}\par
+00940 {\cf22         }\par
+00941 {\cf22         .header p \{\{}\par
+00942 {\cf22             font-size: 1.1rem;}\par
+00943 {\cf22             opacity: 0.9;}\par
+00944 {\cf22             position: relative;}\par
+00945 {\cf22             z-index: 1;}\par
+00946 {\cf22         \}\}}\par
+00947 {\cf22         }\par
+00948 {\cf22         .nav-tabs \{\{}\par
+00949 {\cf22             display: flex;}\par
+00950 {\cf22             background: #f8f9fa;}\par
+00951 {\cf22             border-bottom: 2px solid #e9ecef;}\par
+00952 {\cf22             overflow-x: auto;}\par
+00953 {\cf22             scrollbar-width: none;}\par
+00954 {\cf22             -ms-overflow-style: none;}\par
+00955 {\cf22         \}\}}\par
+00956 {\cf22         }\par
+00957 {\cf22         .nav-tabs::-webkit-scrollbar \{\{}\par
+00958 {\cf22             display: none;}\par
+00959 {\cf22         \}\}}\par
+00960 {\cf22         }\par
+00961 {\cf22         .tab-button \{\{}\par
+00962 {\cf22             flex: 1;}\par
+00963 {\cf22             min-width: 200px;}\par
+00964 {\cf22             padding: 15px 20px;}\par
+00965 {\cf22             background: transparent;}\par
+00966 {\cf22             border: none;}\par
+00967 {\cf22             cursor: pointer;}\par
+00968 {\cf22             font-size: 1rem;}\par
+00969 {\cf22             font-weight: 500;}\par
+00970 {\cf22             color: #6c757d;}\par
+00971 {\cf22             transition: all 0.3s ease;}\par
+00972 {\cf22             position: relative;}\par
+00973 {\cf22             white-space: nowrap;}\par
+00974 {\cf22         \}\}}\par
+00975 {\cf22         }\par
+00976 {\cf22         .tab-button:hover \{\{}\par
+00977 {\cf22             background: rgba(102, 126, 234, 0.1);}\par
+00978 {\cf22             color: #667eea;}\par
+00979 {\cf22         \}\}}\par
+00980 {\cf22         }\par
+00981 {\cf22         .tab-button.active \{\{}\par
+00982 {\cf22             color: #667eea;}\par
+00983 {\cf22             background: rgba(102, 126, 234, 0.1);}\par
+00984 {\cf22         \}\}}\par
+00985 {\cf22         }\par
+00986 {\cf22         .tab-button.active::after \{\{}\par
+00987 {\cf22             content: '';}\par
+00988 {\cf22             position: absolute;}\par
+00989 {\cf22             bottom: 0;}\par
+00990 {\cf22             left: 0;}\par
+00991 {\cf22             right: 0;}\par
+00992 {\cf22             height: 3px;}\par
+00993 {\cf22             background: linear-gradient(90deg, #667eea, #764ba2);}\par
+00994 {\cf22             animation: slideIn 0.3s ease;}\par
+00995 {\cf22         \}\}}\par
+00996 {\cf22         }\par
+00997 {\cf22         @keyframes slideIn \{\{}\par
+00998 {\cf22             from \{\{ transform: scaleX(0); \}\}}\par
+00999 {\cf22             to \{\{ transform: scaleX(1); \}\}}\par
+01000 {\cf22         \}\}}\par
+01001 {\cf22         }\par
+01002 {\cf22         .tab-content \{\{}\par
+01003 {\cf22             padding: 30px;}\par
+01004 {\cf22             min-height: 600px;}\par
+01005 {\cf22         \}\}}\par
+01006 {\cf22         }\par
+01007 {\cf22         .chart-container \{\{}\par
+01008 {\cf22             display: none;}\par
+01009 {\cf22             text-align: center;}\par
+01010 {\cf22             animation: fadeIn 0.5s ease;}\par
+01011 {\cf22         \}\}}\par
+01012 {\cf22         }\par
+01013 {\cf22         .chart-container.active \{\{}\par
+01014 {\cf22             display: block;}\par
+01015 {\cf22         \}\}}\par
+01016 {\cf22         }\par
+01017 {\cf22         @keyframes fadeIn \{\{}\par
+01018 {\cf22             from \{\{ opacity: 0; transform: translateY(20px); \}\}}\par
+01019 {\cf22             to \{\{ opacity: 1; transform: translateY(0); \}\}}\par
+01020 {\cf22         \}\}}\par
+01021 {\cf22         }\par
+01022 {\cf22         .chart-image \{\{}\par
+01023 {\cf22             max-width: 100%;}\par
+01024 {\cf22             height: auto;}\par
+01025 {\cf22             border-radius: 12px;}\par
+01026 {\cf22             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);}\par
+01027 {\cf22             transition: transform 0.3s ease;}\par
+01028 {\cf22         \}\}}\par
+01029 {\cf22         }\par
+01030 {\cf22         .chart-image:hover \{\{}\par
+01031 {\cf22             transform: scale(1.02);}\par
+01032 {\cf22         \}\}}\par
+01033 {\cf22         }\par
+01034 {\cf22         .chart-title \{\{}\par
+01035 {\cf22             font-size: 1.5rem;}\par
+01036 {\cf22             margin-bottom: 20px;}\par
+01037 {\cf22             color: #2c3e50;}\par
+01038 {\cf22             font-weight: 600;}\par
+01039 {\cf22         \}\}}\par
+01040 {\cf22         }\par
+01041 {\cf22         .chart-description \{\{}\par
+01042 {\cf22             max-width: 800px;}\par
+01043 {\cf22             margin: 20px auto 0;}\par
+01044 {\cf22             color: #6c757d;}\par
+01045 {\cf22             line-height: 1.6;}\par
+01046 {\cf22             font-size: 1rem;}\par
+01047 {\cf22         \}\}}\par
+01048 {\cf22         }\par
+01049 {\cf22         .stats-grid \{\{}\par
+01050 {\cf22             display: grid;}\par
+01051 {\cf22             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));}\par
+01052 {\cf22             gap: 20px;}\par
+01053 {\cf22             margin-bottom: 30px;}\par
+01054 {\cf22         \}\}}\par
+01055 {\cf22         }\par
+01056 {\cf22         .stat-card \{\{}\par
+01057 {\cf22             background: linear-gradient(135deg, #667eea, #764ba2);}\par
+01058 {\cf22             color: white;}\par
+01059 {\cf22             padding: 20px;}\par
+01060 {\cf22             border-radius: 12px;}\par
+01061 {\cf22             text-align: center;}\par
+01062 {\cf22             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);}\par
+01063 {\cf22         \}\}}\par
+01064 {\cf22         }\par
+01065 {\cf22         .stat-number \{\{}\par
+01066 {\cf22             font-size: 2rem;}\par
+01067 {\cf22             font-weight: bold;}\par
+01068 {\cf22             margin-bottom: 5px;}\par
+01069 {\cf22         \}\}}\par
+01070 {\cf22         }\par
+01071 {\cf22         .stat-label \{\{}\par
+01072 {\cf22             font-size: 0.9rem;}\par
+01073 {\cf22             opacity: 0.9;}\par
+01074 {\cf22         \}\}}\par
+01075 {\cf22         }\par
+01076 {\cf22         .footer \{\{}\par
+01077 {\cf22             background: #2c3e50;}\par
+01078 {\cf22             color: white;}\par
+01079 {\cf22             text-align: center;}\par
+01080 {\cf22             padding: 20px;}\par
+01081 {\cf22             font-size: 0.9rem;}\par
+01082 {\cf22         \}\}}\par
+01083 {\cf22         }\par
+01084 {\cf22         @media (max-width: 768px) \{\{}\par
+01085 {\cf22             .container \{\{}\par
+01086 {\cf22                 margin: 10px;}\par
+01087 {\cf22                 border-radius: 15px;}\par
+01088 {\cf22             \}\}}\par
+01089 {\cf22             }\par
+01090 {\cf22             .header \{\{}\par
+01091 {\cf22                 padding: 20px;}\par
+01092 {\cf22             \}\}}\par
+01093 {\cf22             }\par
+01094 {\cf22             .header h1 \{\{}\par
+01095 {\cf22                 font-size: 2rem;}\par
+01096 {\cf22             \}\}}\par
+01097 {\cf22             }\par
+01098 {\cf22             .tab-content \{\{}\par
+01099 {\cf22                 padding: 20px;}\par
+01100 {\cf22             \}\}}\par
+01101 {\cf22             }\par
+01102 {\cf22             .stats-grid \{\{}\par
+01103 {\cf22                 grid-template-columns: 1fr;}\par
+01104 {\cf22             \}\}}\par
+01105 {\cf22         \}\}}\par
+01106 {\cf22     </style>}\par
+01107 {\cf22 </head>}\par
+01108 {\cf22 <body>}\par
+01109 {\cf22     <div class="container">}\par
+01110 {\cf22         <div class="header">}\par
+01111 {\cf22             <h1>\'F0\'9F\'93\'8A Passenger Data Analysis Dashboard</h1>}\par
+01112 {\cf22             <p>Interactive visualization of passenger trends and forecasting results</p>}\par
+01113 {\cf22         </div>}\par
+01114 {\cf22         }\par
+01115 {\cf22         <div class="nav-tabs">}\par
+01116 {\cf22             <button class="tab-button active" onclick="showTab(0)">Distribution Analysis</button>}\par
+01117 {\cf22             <button class="tab-button" onclick="showTab(1)">Time Series</button>}\par
+01118 {\cf22             <button class="tab-button" onclick="showTab(2)">Seasonal Patterns</button>}\par
+01119 {\cf22             <button class="tab-button" onclick="showTab(3)">Differenced Data</button>}\par
+01120 {\cf22             <button class="tab-button" onclick="showTab(4)">SARIMA Forecast</button>}\par
+01121 {\cf22             <button class="tab-button" onclick="showTab(5)">Forecast Focus</button>}\par
+01122 {\cf22         </div>}\par
+01123 {\cf22         }\par
+01124 {\cf22         <div class="tab-content">}\par
+01125 {\cf22             <div class="stats-grid">}\par
+01126 {\cf22                 <div class="stat-card">}\par
+01127 {\cf22                     <div class="stat-number">\{len(image_data)\}</div>}\par
+01128 {\cf22                     <div class="stat-label">Analysis Charts</div>}\par
+01129 {\cf22                 </div>}\par
+01130 {\cf22                 <div class="stat-card">}\par
+01131 {\cf22                     <div class="stat-number">6</div>}\par
+01132 {\cf22                     <div class="stat-label">Visualization Types</div>}\par
+01133 {\cf22                 </div>}\par
+01134 {\cf22                 <div class="stat-card">}\par
+01135 {\cf22                     <div class="stat-number">SARIMA</div>}\par
+01136 {\cf22                     <div class="stat-label">Forecasting Model</div>}\par
+01137 {\cf22                 </div>}\par
+01138 {\cf22                 <div class="stat-card">}\par
+01139 {\cf22                     <div class="stat-number">\'F0\'9F\'93\'88</div>}\par
+01140 {\cf22                     <div class="stat-label">Trend Analysis</div>}\par
+01141 {\cf22                 </div>}\par
+01142 {\cf22             </div>}\par
+01143 {\cf22 '''}\par
+01144     \par
+01145     {\cf20 # Add chart containers}\par
+01146     chart_info = [\par
+01147         \{\par
+01148             {\cf22 'title'}: {\cf22 'Distribution of Passengers After Cleaning'},\par
+01149             {\cf22 'description'}: {\cf22 'This chart shows the statistical distribution of passenger counts after data cleaning and preprocessing. It helps identify the range, central tendency, and spread of the passenger data. The Y-axis represents the logarithm of the number of passengers, rather than their raw counts. This transformation compresses the range of values, making it easier to visualize patterns in data that spans multiple orders of magnitude.'}\par
+01150         \},\par
+01151         \{\par
+01152             {\cf22 'title'}: {\cf22 'Passenger Count Over Time After Cleaning'},\par
+01153             {\cf22 'description'}: {\cf22 'Time series visualization showing how passenger counts have changed over time. This cleaned dataset provides a clear view of trends and patterns in passenger traffic. The Y-axis represents the logarithm of the number of passengers, rather than their raw counts. This transformation compresses the range of values, making it easier to visualize patterns in data that spans multiple orders of magnitude.'}\par
+01154         \},\par
+01155         \{\par
+01156             {\cf22 'title'}: {\cf22 'Seasonal Decomposition Analysis'},\par
+01157             {\cf22 'description'}: {\cf22 'Decomposition of the time series into trend, seasonal, and residual components. This analysis helps understand underlying patterns and cyclical behavior in passenger data. The Y-axis represents the logarithm of the number of passengers, rather than their raw counts. This transformation compresses the range of values, making it easier to visualize patterns in data that spans multiple orders of magnitude.'}\par
+01158         \},\par
+01159         \{\par
+01160             {\cf22 'title'}: {\cf22 'Differenced Passenger Count Over Time'},\par
+01161             {\cf22 'description'}: {\cf22 'Shows the differenced time series data, which removes trends to make the data stationary. This is a crucial step in preparing data for SARIMA modeling. The Y-axis represents the logarithm of the number of passengers, rather than their raw counts. This transformation compresses the range of values, making it easier to visualize patterns in data that spans multiple orders of magnitude.'}\par
+01162         \},\par
+01163         \{\par
+01164             {\cf22 'title'}: {\cf22 'SARIMA Forecast 2020-2025'},\par
+01165             {\cf22 'description'}: {\cf22 'Comprehensive SARIMA forecasting results showing predictions from 2020 to 2025. This chart displays historical data, model fit, and future projections with confidence intervals. The Y-axis represents the logarithm of the number of passengers, rather than their raw counts. This transformation compresses the range of values, making it easier to visualize patterns in data that spans multiple orders of magnitude.'}\par
+01166         \},\par
+01167         \{\par
+01168             {\cf22 'title'}: {\cf22 'SARIMA Forecast Focus 2020-2025'},\par
+01169             {\cf22 'description'}: {\cf22 'Focused view of the SARIMA forecasting results highlighting the prediction period. This detailed visualization emphasizes the forecast accuracy and confidence bands for the projection period. The Y-axis represents the logarithm of the number of passengers, rather than their raw counts. This transformation compresses the range of values, making it easier to visualize patterns in data that spans multiple orders of magnitude.'}\par
+01170         \}\par
+01171     ]\par
+01172     \par
+01173     {\cf19 for} i, (png_file, info) {\cf19 in} enumerate(zip(png_files, chart_info)):\par
+01174         active_class = {\cf22 'active'} {\cf19 if} i == 0 {\cf19 else} {\cf22 ''}\par
+01175         {\cf19 if} png_file {\cf19 in} image_data:\par
+01176             html_content += f{\cf22 '''}\par
+01177 {\cf22             <div class="chart-container \{active_class\}" id="chart-\{i\}">}\par
+01178 {\cf22                 <h2 class="chart-title">\{info['title']\}</h2>}\par
+01179 {\cf22                 <img src="data:image/png;base64,\{image_data[png_file]\}" }\par
+01180 {\cf22                      alt="\{info['title']\}" }\par
+01181 {\cf22                      class="chart-image">}\par
+01182 {\cf22                 <p class="chart-description">\{info['description']\}</p>}\par
+01183 {\cf22             </div>}\par
+01184 {\cf22             '''}\par
+01185         {\cf19 else}:\par
+01186             html_content += f{\cf22 '''}\par
+01187 {\cf22             <div class="chart-container \{active_class\}" id="chart-\{i\}">}\par
+01188 {\cf22                 <h2 class="chart-title">\{info['title']\}</h2>}\par
+01189 {\cf22                 <div style="padding: 60px; background: #f8f9fa; border-radius: 12px; color: #6c757d;">}\par
+01190 {\cf22                     <h3>\'E2\'9A\'A0\'EF\'B8\'8F Image not found</h3>}\par
+01191 {\cf22                     <p>The file "\{png_file\}" could not be loaded.</p>}\par
+01192 {\cf22                 </div>}\par
+01193 {\cf22             </div>}\par
+01194 {\cf22             '''}\par
+01195     \par
+01196     html_content += {\cf22 '''}\par
+01197 {\cf22         </div>}\par
+01198 {\cf22         }\par
+01199 {\cf22         <div class="footer">}\par
+01200 {\cf22             <p>Generated automatically from Jupyter Notebook | Data Analysis Dashboard \'A9 2025</p>}\par
+01201 {\cf22         </div>}\par
+01202 {\cf22     </div>}\par
+01203 {\cf22     }\par
+01204 {\cf22     <script>}\par
+01205 {\cf22         function showTab(index) \{}\par
+01206 {\cf22             // Hide all chart containers}\par
+01207 {\cf22             const containers = document.querySelectorAll('.chart-container');}\par
+01208 {\cf22             containers.forEach(container => \{}\par
+01209 {\cf22                 container.classList.remove('active');}\par
+01210 {\cf22             \});}\par
+01211 {\cf22             }\par
+01212 {\cf22             // Remove active class from all buttons}\par
+01213 {\cf22             const buttons = document.querySelectorAll('.tab-button');}\par
+01214 {\cf22             buttons.forEach(button => \{}\par
+01215 {\cf22                 button.classList.remove('active');}\par
+01216 {\cf22             \});}\par
+01217 {\cf22             }\par
+01218 {\cf22             // Show selected chart and activate button}\par
+01219 {\cf22             document.getElementById(`chart-$\{index\}`).classList.add('active');}\par
+01220 {\cf22             buttons[index].classList.add('active');}\par
+01221 {\cf22         \}}\par
+01222 {\cf22         }\par
+01223 {\cf22         // Add keyboard navigation}\par
+01224 {\cf22         document.addEventListener('keydown', function(e) \{}\par
+01225 {\cf22             const activeButton = document.querySelector('.tab-button.active');}\par
+01226 {\cf22             const buttons = Array.from(document.querySelectorAll('.tab-button'));}\par
+01227 {\cf22             const currentIndex = buttons.indexOf(activeButton);}\par
+01228 {\cf22             }\par
+01229 {\cf22             if (e.key === 'ArrowLeft' && currentIndex > 0) \{}\par
+01230 {\cf22                 showTab(currentIndex - 1);}\par
+01231 {\cf22             \} else if (e.key === 'ArrowRight' && currentIndex < buttons.length - 1) \{}\par
+01232 {\cf22                 showTab(currentIndex + 1);}\par
+01233 {\cf22             \}}\par
+01234 {\cf22         \});}\par
+01235 {\cf22         }\par
+01236 {\cf22         // Add smooth scrolling for mobile}\par
+01237 {\cf22         document.querySelector('.nav-tabs').addEventListener('wheel', function(e) \{}\par
+01238 {\cf22             if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) \{}\par
+01239 {\cf22                 e.preventDefault();}\par
+01240 {\cf22                 this.scrollLeft += e.deltaX;}\par
+01241 {\cf22             \}}\par
+01242 {\cf22         \});}\par
+01243 {\cf22     </script>}\par
+01244 {\cf22 </body>}\par
+01245 {\cf22 </html>}\par
+01246 {\cf22 '''}\par
+01247     \par
+01248     {\cf20 # Write the HTML file}\par
+01249     {\cf17 with} open(output_file, {\cf22 'w'}, encoding={\cf22 'utf-8'}) {\cf17 as} f:\par
+01250         f.write(html_content)\par
+01251     \par
+01252     print(f{\cf22 "\'E2\'9C\'85 Dashboard created successfully: \{output_file\}"})\par
+01253     print(f{\cf22 "\'F0\'9F\'93\'81 File size: \{os.path.getsize(output_file) / 1024:.1f\} KB"})\par
+01254     {\cf19 return} output_file\par
+01255 \par
+01256 {\cf20 # Usage example - Updated with new PNG files}\par
+01257 png_files = [\par
+01258     {\cf22 'distribution_of_passengers_after_cleaning.png'},\par
+01259     {\cf22 'passenger_count_over_time_after_cleaning.png'},\par
+01260     {\cf22 'seasonal_decomposition.png'},\par
+01261     {\cf22 'differenced_passenger_count_over_time.png'},\par
+01262     {\cf22 'sarima_forecast_2020_2025.png'},        {\cf20 # New comprehensive forecast plot}\par
+01263     {\cf22 'sarima_forecast_focus_2020_2025.png'}   {\cf20 # New focused forecast plot}\par
+01264 ]\par
+01265 \par
+01266 {\cf20 # Create the dashboard}\par
+01267 \par
+01268 dashboard_file = create_dashboard(png_files)\par
+01269 \par
+01270 {\cf20 # Display the dashboard in Jupyter (optional)}\par
+01271 {\cf19 try}:\par
+01272     {\cf17 from} IPython.display {\cf17 import} HTML, display\par
+01273     print({\cf22 "\\n\'F0\'9F\'9A\'80 Opening dashboard in Jupyter..."})\par
+01274     {\cf17 with} open(dashboard_file, {\cf22 'r'}, encoding={\cf22 'utf-8'}) {\cf17 as} f:\par
+01275         html_content = f.read()\par
+01276     display(HTML(html_content))\par
+01277 {\cf19 except} ImportError:\par
+01278     print({\cf22 "\\n\'F0\'9F\'92\'A1 To view in Jupyter, run: from IPython.display import HTML, display"})\par
+01279     print(f{\cf22 "\'F0\'9F\'92\'A1 Or open the file directly: \{dashboard_file\}"})\par
+01280 \par
+01281 {\cf20 # Alternative: Open in browser}\par
+01282 {\cf17 import} webbrowser\par
+01283 {\cf19 try}:\par
+01284     file_path = os.path.abspath(dashboard_file)\par
+01285     webbrowser.open(f{\cf22 'file://\{file_path\}'})\par
+01286     print(f{\cf22 "\\n\'F0\'9F\'8C\'90 Dashboard opened in browser: file://\{file_path\}"})\par
+01287 {\cf19 except} Exception {\cf17 as} e:\par
+01288     print(f{\cf22 "\\n\'F0\'9F\'93\'82 Dashboard saved as: \{dashboard_file\}"})\par
+01289     print({\cf22 "Double-click the HTML file to open it in your browser"})\par
+01290 \par
+01291     \par
+}
+
+\pard\plain \sect\sbkpage
+\s1\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs36\kerning36\cgrid 
+\s1\sb240\sa60\keepn\widctlpar\adjustright \b\f1\fs36\kerning36\cgrid Index\par 
+\pard\plain 
+{\tc \v Index}
+{\field\fldedit {\*\fldinst INDEX \\c2 \\*MERGEFORMAT}{\fldrslt INDEX}}
+}

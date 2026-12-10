@@ -1,0 +1,194 @@
+%%%%%%
+%
+% $Autor: Wings $
+% $Datum: 2020-01-18 11:15:45Z $
+% $Pfad: githubtemplate/Template/Presentations/Template/slides/rename.tex $
+% $Version: 4620 $
+%
+%
+% !TeX encoding = utf8
+% !TeX root = Rename
+%
+%%%%%%
+
+
+\Mysection{Introduction}
+\begin{frame}
+	\frametitle{Slide 1: Introduction}
+	\begin{itemize}
+		\item Forecasting air passenger traffic is crucial for strategic decision-making in aviation and infrastructure.
+		\item This project models Russian air traffic from 2007–2020 using time series techniques.
+		\item ARIMA captures trends; SARIMA extends this to seasonality.
+		\item Goals: Improve forecast accuracy, enhance planning, and apply interpretable models.
+	\end{itemize}\cite{Hyndman:2021}
+\end{frame}
+
+
+
+\Mysection{Problem's Description}
+\begin{frame}{Problem Description}
+	\begin{itemize}
+		\item Air passenger demand is affected by complex seasonal patterns and economic fluctuations.
+		\item Accurate forecasting is challenging but essential for operational efficiency.
+		\item Poor demand forecasts can lead to inefficient flight scheduling, under- or over-utilized fleets, and misallocated resources.
+		\item The goal is to model monthly demand trends to support better decision-making in the aviation industry.
+	\end{itemize}\cite{Mal21}
+
+\end{frame}
+
+\begin{frame}{Flowchart of Airpassenger forecast}
+	\centering
+	\begin{tikzpicture}[node distance=0.8cm]
+		
+		\node (load) [process] {Load Data};
+		\node (clean) [process, below of=load] {Clean \& Prepare Data};
+		\node (stationary) [process, below of=clean] {Ensure Stationarity};
+		\node (split) [process, below of=stationary] {Split: Train \& Test};
+		\node (model) [process, below of=split] {Build SARIMA Model};
+		\node (forecast) [process, below of=model] {Generate Forecast};
+		\node (evaluate) [process, below of=forecast] {Evaluate Performance};
+		\node (predict) [process, below of=evaluate] {Make Predictions};
+		
+		\draw [arrow] (load) -- (clean);
+		\draw [arrow] (clean) -- (stationary);
+		\draw [arrow] (stationary) -- (split);
+		\draw [arrow] (split) -- (model);
+		\draw [arrow] (model) -- (forecast);
+		\draw [arrow] (forecast) -- (evaluate);
+		\draw [arrow] (evaluate) -- (predict);
+		
+	\end{tikzpicture}
+	
+	\vspace{0.2cm}
+	\textbf{Fig 1: Flowchart of Airpassenger forecast}
+\end{frame}
+
+\Mysection{Air Passengers Forecasting Application- GUI}
+\begin{frame}
+	\frametitle{Slide 3: Forecasting Application – GUI}
+	\begin{itemize}
+		\item The application is a browser-based, standalone dashboard built using HTML and Python.
+		\item Named the \textbf{Passenger Forecasting Portal}, it presents interactive SARIMA-based forecasts.
+		\item Accessible by opening the dashboard in Chrome, Firefox, or Edge.
+		\item No installation required – all visualizations are pre-rendered and embedded in a single HTML file.
+		\item Designed for planners and analysts to explore time series insights with zero coding.
+	\end{itemize}
+\end{frame}
+
+\begin{frame}{Dashboard}
+	Click the button 
+	\vspace{1cm}
+	
+	\href{run:C:/Users/lavan/OneDrive/Documents/GitHub/BA25-03-Time-Series/Presentations/}{%
+		\fcolorbox{black}{gray!20}{\textbf{Open Folder}}
+	}
+	
+	
+\end{frame}
+
+
+
+\Mysection{Application Description}
+\begin{frame}
+	\frametitle{Slide 4: Application Description}
+	\begin{itemize}
+		\item The dashboard contains six tabs for intuitive navigation:
+		\begin{itemize}
+			\item \textbf{Distribution Analysis} – Shows cleaned passenger data spread.
+			\item \textbf{Time Series} – Plots monthly passenger trends over time.
+			\item \textbf{Seasonal Patterns} – Reveals recurring cycles (e.g., summer peaks).
+			\item \textbf{Differenced Data} – Visualizes data prepared for SARIMA.
+			\item \textbf{SARIMA Forecast} – Displays 12-month predictions with confidence bands.
+			\item \textbf{Forecast Focus} – Zooms into short-term future values vs actuals.
+		\end{itemize}
+		\item Forecast model used: \textbf{SARIMA}, with parameters optimized during development.
+		\item Output: Visual forecasts, RMSE scores, and easy-to-read confidence intervals.
+	\end{itemize}
+\end{frame}
+
+
+
+
+\Mysection{Challenges}
+\begin{frame}
+	\frametitle{Slide 3: Challenges}
+	\begin{itemize}
+		\item Data complexity: variability, missing values, inconsistencies.
+		\item Stationarity: required transformations like differencing.
+		\item Hyperparameter tuning: SARIMA order selection needed expertise.
+		\item Anomalies: COVID-19 introduced disruptive patterns.
+	\end{itemize}\cite{Jenkins:2015}
+\end{frame}
+
+
+
+\Mysection{Solutions}
+\begin{frame}
+	\frametitle{Slide 4: Solutions Implemented}
+	\begin{itemize}
+		\item Used seasonal decomposition to isolate trend, seasonality, and noise.
+		\item ADF test ensured stationarity of the time series.
+		\item SARIMA orders selected using grid search and AIC/BIC.
+		\item Outliers handled using z-scores and visual review.
+	\end{itemize}\cite{Shumway:2017}
+\end{frame}
+
+
+
+\Mysection{Drawbacks}
+\begin{frame}
+	\frametitle{Slide 11: Drawbacks}
+	\begin{itemize}
+		\item Limited to linear assumptions; nonlinear trends poorly captured.
+		\item Manual tuning of parameters is time-consuming.
+		\item Not designed for real-time or streaming data applications.
+		\item Sensitive to outliers and major disruptions.
+	\end{itemize}\cite{Shumway:2017}
+\end{frame}
+
+
+
+\Mysection{Results}
+\begin{frame}
+	\frametitle{Slide 9: Forecasting Output}
+	\begin{itemize}
+		\item Forecasts generated for a 12-month horizon.
+		\item Forecasted values aligned with seasonal peaks.
+		\item Confidence intervals (~95\%) used to express forecast uncertainty.
+		\item Plots showed good match between actual and predicted values.
+	\end{itemize}\cite{Malcev:2021}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Slide 10: Results Summary}
+	\begin{itemize}
+		\item Accurately predicted peak seasons like summer.
+		\item Partial representation of COVID-19 disruptions.
+		\item Residuals confirmed model stability and no visible bias.
+	\end{itemize}\cite{Jenkins:2015}
+\end{frame}
+
+
+
+\Mysection{Future Enhancements}
+\begin{frame}
+	\frametitle{Slide 12: Future Enhancements}
+	\begin{itemize}
+		\item Combine SARIMA with LSTM or Prophet for hybrid modeling.
+		\item Include exogenous variables (e.g., fuel cost, holidays).
+		\item Automate tuning using AutoML techniques.
+		\item Build dashboards for real-time forecasting visualization.
+	\end{itemize}\cite{Garcia:2021}
+\end{frame}
+\begin{frame}{Run the GUI}
+	Click the button below to launch the Streamlit GUI:
+	\vspace{1cm}
+	
+\href{run:C:/Users/lavan/OneDrive/Documents/GitHub/BA25-03-Time-Series/Presentations/}{%
+	\fcolorbox{black}{gray!20}{\textbf{Open Folder}}
+}
+
+	
+\end{frame}
+
+

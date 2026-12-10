@@ -1,0 +1,116 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Subash Karapparambu Suresh Kumar $
+% $Datum: 2025-05-31 06:28:07Z $
+% $Pfad: D:/Github SS Main/BA25-06-Time-Series/report/Contents/en/IntroductionTimeSeries.tex $
+% $Version: 1 $
+%
+% !TeX encoding = utf8
+% !TeX root = Rename
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\subsection{Data Processing}
+
+\subsubsection{One Database}
+The Russian air passenger dataset from Kaggle \cite{Rosaviatsiya:2021} originally existed in separate tables by year or region. These disparate sources were consolidated into a unified database to ensure uniformity and consistency across all records. The merging process involved aligning schemas, standardizing column names, and reformatting date fields into a consistent structure. A centralized database not only simplifies the querying and transformation process but also ensures integrity across temporal dimensions. Redundant and deprecated entries were removed during this step to avoid inconsistencies during modeling.
+
+\subsubsection{Properties}
+Several statistical properties of the dataset were examined before modeling:
+\begin{itemize}
+	\item \textbf{Seasonality:} Most airports exhibit clear seasonality, especially during summer months (June–August), which are peak travel seasons in Russia. A drop is often seen in January and February.
+	\item \textbf{Trend:} A steady growth trend was observed between 2007 and 2019, followed by a drastic decline in 2020 due to the COVID-19 pandemic, with gradual recovery in later years.
+	\item \textbf{Volatility:} Certain regional airports showed unpredictable spikes, likely due to tourism or event-driven travel, introducing heteroscedasticity.
+	\item \textbf{Correlation:} Passenger volumes are often correlated across geographically close airports, especially in metropolitan areas like Moscow where multiple airports serve overlapping demand.
+\end{itemize}
+Understanding these properties helped us design appropriate features and choose SARIMA as a modeling approach due to its strength in handling seasonality and autocorrelation.
+
+\subsubsection{Outliers}
+Outliers were detected using statistical techniques such as z-score thresholds and interquartile range (IQR). Many of these outliers corresponded to actual global or national events, such as the COVID-19 pandemic or extreme weather events that affected flight operations. These contextual outliers were preserved, as they provide meaningful information about system disruptions. However, outliers resulting from data entry errors—such as inflated monthly counts due to duplicated rows—were removed or corrected. For example, an unusually high number for a small regional airport in an off-season month was replaced with the rolling mean of neighboring months \cite{Aggarwal:2015}.
+
+\subsubsection{Anomalies}
+Anomalies include inconsistencies and irregularities in data patterns that do not qualify as statistical outliers but still pose challenges. Examples include duplicate records for the same airport-month combination, months with zero passenger volume during normal travel seasons, and mismatched airport-region mappings. These were resolved by:
+\begin{itemize}
+	\item Removing duplicate rows.
+	\item Filling in gaps using forward fill or interpolation.
+	\item Cross-verifying airport metadata with official sources to fix mismatches.
+\end{itemize}
+Detecting and resolving these anomalies was crucial to avoid introducing noise into the forecasting model.
+
+\subsubsection{Augmentation}
+To enhance the predictive power of our model and compensate for the limited size of some regional time series, we implemented several data augmentation strategies:
+\begin{itemize}
+	\item \textbf{Lag Features:} Features like \texttt{lag\_1}, \texttt{lag\_3}, and \texttt{lag\_12} were created to capture short- and long-term dependencies.
+	\item \textbf{Rolling Statistics:} Rolling means and standard deviations were computed to smooth temporal fluctuations and detect momentum shifts.
+	\item \textbf{Calendar Features:} New columns such as month, quarter, and a binary indicator for holiday seasons were added to reflect known seasonal effects.
+	\item \textbf{Synthetic Noise:} Gaussian noise was introduced in non-volatile months to improve model robustness and prevent overfitting.
+\end{itemize}
+These enhancements improved the model’s ability to generalize across different time periods and airport categories.
+
+
+\section{Exploratory Data Analysis (EDA)}
+
+Before finalizing preprocessing strategies and training forecasting models, exploratory data analysis (EDA) was conducted to uncover initial trends, seasonal effects, and variability across different airports and flight types. Key EDA techniques applied include:
+
+\begin{itemize}
+	\item \textbf{Line Plots:} Monthly passenger trends were plotted for each airport, which revealed clear peaks during summer months and dips during winter, consistent with tourism cycles \cite{Hyndman:2018}.
+	\item \textbf{Boxplots:} Used to compare domestic vs international flight passenger distributions, helping identify airports with disproportionate international traffic.
+	\item \textbf{Heatmaps:} Correlation matrices were generated to examine linear dependencies among variables, such as economic indicators and passenger counts \cite{Aggarwal:2015}.
+	\item \textbf{Histograms:} Assessed the distribution of passenger volumes across airports, highlighting outliers like Moscow and Saint Petersburg hubs \cite{Rosaviatsiya:2021}.
+\end{itemize}
+
+Figure \ref{fig:trend} below shows an example of monthly passenger trends for two major airports.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.9\textwidth]{Images/eda_airport_trend.png}
+	\caption{Monthly Passenger Trends: Sheremetyevo vs Sochi Airport (2008--2023)}
+	\label{fig:trend}
+\end{figure}
+
+These analyses guided feature engineering decisions such as introducing rolling averages, binary holiday flags, and distinguishing between hub and regional airport behaviors. EDA also confirmed that certain anomalies during 2020--2021 aligned with known pandemic disruptions, which were retained as valid observations \cite{BiasMitigation:2020}.
+
+\section{Geospatial Distribution and Temporal Coverage}
+
+A critical factor in modeling national-scale air traffic is ensuring spatial and temporal representativeness across regions and time periods. Russia's expansive geography and diverse airport infrastructure---from international hubs to remote regional airfields---necessitate a thorough evaluation of location-based patterns.
+
+\subsection{Geospatial Representation}
+
+The dataset includes airports from a wide range of Russian federal districts such as:
+
+\begin{itemize}
+	\item \textbf{Central District:} Major airports like Sheremetyevo, Vnukovo.
+	\item \textbf{Southern District:} Sochi, Krasnodar.
+	\item \textbf{Siberian and Far East Districts:} Irkutsk, Khabarovsk, Vladivostok.
+\end{itemize}
+
+Mapping airport frequencies and traffic volumes on a choropleth or bubble map reveals spatial inequalities in air traffic density. Figure \ref{fig:geo_airports} illustrates this distribution \cite{MinTrans:2020}.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.9\textwidth]{Images/geospatial_airports_russia.png}
+	\caption{Geographic Distribution of Russian Airports by Passenger Volume}
+	\label{fig:geo_airports}
+\end{figure}
+
+This diversity ensures that the forecasting model generalizes well across regions with varying climatic, economic, and tourism conditions.
+
+\subsection{Temporal Continuity}
+
+The time span of over 15 years (2008--2023) enables the model to learn from:
+
+\begin{itemize}
+	\item \textbf{Cyclical patterns:} Recurring summer and winter travel booms.
+	\item \textbf{External shocks:} Effects of global financial crises and the COVID-19 pandemic \cite{Goodfellow:2016}.
+	\item \textbf{Policy changes:} Visa-free entry events or fuel subsidies for regional travel \cite{Chen:2016}.
+\end{itemize}
+
+This long temporal coverage enhances the robustness of trend estimation and allows for backtesting of forecasting performance over multiple time slices.
+
+\subsection{Missing Coverage and Limitations}
+
+A few smaller airports exhibit sporadic reporting or missing years, especially in early periods. These airports are either filtered out or supplemented via data interpolation. In some cases, regional airport metadata from open aviation repositories was merged manually to maintain completeness \cite{Rosstat:2021}.
+
+\noindent This spatial and temporal diversity strengthens the dataset's capacity for national-scale passenger traffic forecasting and allows for disaggregated insights at both macro and micro levels.
